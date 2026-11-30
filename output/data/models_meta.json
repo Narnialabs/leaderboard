@@ -16,7 +16,7 @@
     "pointmlp_elite_scalar":           { "year": 2022, "venue": "ICLR",     "family": "MLP",          "paper_url": "https://arxiv.org/abs/2202.07123" },
     "transolver":                      { "year": 2024, "venue": "ICML",     "family": "Transformer", "paper_url": "https://arxiv.org/abs/2402.02366" },
     "transolver_pp":                   { "year": 2024, "venue": "ICML",     "family": "Transformer", "paper_url": "https://arxiv.org/abs/2402.02366" },
-    "geofno":                          { "year": 2022, "venue": "arXiv",    "family": "FNO",          "paper_url": "https://arxiv.org/abs/2207.05209" },
+    "geofno":                          { "year": 2023, "venue": "JMLR",     "family": "FNO",          "paper_url": "https://arxiv.org/abs/2207.05209" },
     "linearno":                        { "year": 2026, "venue": "AAAI",     "family": "Neural Operator", "paper_url": "https://arxiv.org/abs/2511.06294" },
     "geotransolver":                   { "year": 2025, "venue": "arXiv",    "family": "Transformer", "paper_url": "https://arxiv.org/abs/2512.20399" },
     "geoflare":                        { "year": 2026, "venue": "arXiv",    "family": "Transformer", "paper_url": "https://arxiv.org/abs/2605.27758" },

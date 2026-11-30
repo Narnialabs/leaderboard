@@ -441,7 +441,7 @@ function copyEmail(el) {
 // Stable across page loads so the browser cache is actually used for the
 // hundreds of PNG/bin/JSON assets each session touches. Bump on deploy when
 // the underlying data regenerates (kept in sync across explorer/benchmark/analysis).
-const PAGE_CACHE_BUST = 'v20261116a';
+const PAGE_CACHE_BUST = 'v20261129a';
 
 // ── Sticky filter strip — narrows the gallery to a Task / Dim / Dataset
 // subset and sets the default Size used when opening a card.
@@ -622,8 +622,8 @@ const _STAT_DETAIL = {
   },
   '3d-pred': {
     color: '#38bdf8',
-    title: '22 × 3D Prediction models',
-    body: '12 field-prediction networks (point-cloud → per-point displacement / pressure / velocity) + 10 scalar-prediction networks (point-cloud → mass / natural frequency).',
+    title: '21 × 3D Prediction models',
+    body: '11 field-prediction networks (point-cloud → per-point displacement / pressure / velocity) + 10 scalar-prediction networks (point-cloud → mass / natural frequency).',
     groups: [
       { label: 'Field', sub: 'point-cloud → per-point', chips: ['Transolver++', 'Transolver', 'Transolver-3', 'HNO', 'GeoTransolver', 'GeoFLARE', 'DoMINO', 'LinearNO', 'PointNet', 'RegDGCNN', 'GeoFNO'] },
       { label: 'Scalar', sub: 'point-cloud → 1 value', chips: ['PointNet', 'PointNet++', 'PointNet++ Lite', 'DGCNN', 'PCT', 'PCT-Small', 'Point Transformer', 'PT-Small', 'PointMLP', 'PointMLP-Elite'] },
@@ -755,13 +755,13 @@ const EXPERIMENTS = {
       { name: 'hno',           sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
       { name: 'pointnet',      sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
       { name: 'regdgcnn',      sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
-      { name: 'geofno',        sizes: [20, 50, 100, 200], datasets: ['drivaernet_3d_2d_centerplane'] },
+      { name: 'geofno',        sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
       { name: 'linearno',      sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
-      { name: 'geotransolver', sizes: [20, 50, 100, 200], datasets: ['drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume'] },
+      { name: 'geotransolver', sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
       // geoflare = geotransolver with FLARE self-attention; same vendored repo, so
-      // same DrivAerML-only coverage and the same 528 published bins as its sibling.
-      { name: 'geoflare',      sizes: [20, 50, 100, 200], datasets: ['drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume'] },
-      { name: 'domino',        sizes: [20, 50, 100, 200], datasets: ['drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume'] },
+      // the same coverage and the same published bins as its sibling.
+      { name: 'geoflare',      sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
+      { name: 'domino',        sizes: [20, 50, 100, 200], datasets: ['drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume'] },
     ],
     datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'],
     type: '3d',

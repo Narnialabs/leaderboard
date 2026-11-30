@@ -1,12 +1,12 @@
-﻿Rank,Metric,Weight,Rank 1,Rank 2,Rank 3,Rank 4,Rank 5,Rank 6,Rank 7
-1,Sign Agree,0.155,transolver3,hno,linearno,transolver,transolver_pp,regdgcnn,pointnet
-2,Extremal Agree,0.1282,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,pointnet
-3,RMSE,0.1264,transolver3,linearno,transolver,hno,transolver_pp,regdgcnn,pointnet
-4,Rel-L2,0.1247,transolver3,transolver,regdgcnn,hno,linearno,transolver_pp,pointnet
-5,R²,0.1247,transolver3,transolver,hno,linearno,regdgcnn,transolver_pp,pointnet
-6,MAPE (%),0.1226,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,pointnet
-7,MAE,0.1164,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,pointnet
-8,MAC,0.1019,transolver3,linearno,transolver,hno,transolver_pp,regdgcnn,pointnet
-9,Inference Time (s),0.0,linearno,pointnet,transolver,regdgcnn,transolver_pp,hno,transolver3
-10,Parameters (M),0.0,pointnet,regdgcnn,transolver_pp,linearno,transolver,hno,transolver3
-11,Training Time (s),0.0,pointnet,regdgcnn,hno,linearno,transolver_pp,transolver,transolver3
+﻿Rank,Metric,Weight,Rank 1,Rank 2,Rank 3,Rank 4,Rank 5,Rank 6,Rank 7,Rank 8,Rank 9,Rank 10
+1,Sign Agree,0.1497,transolver3,geoflare,hno,linearno,transolver,geotransolver,transolver_pp,geofno,regdgcnn,pointnet
+2,Extremal Agree,0.1432,geoflare,transolver3,hno,geotransolver,transolver,linearno,transolver_pp,geofno,regdgcnn,pointnet
+3,RMSE,0.1262,geoflare,transolver3,geotransolver,geofno,linearno,transolver,hno,transolver_pp,regdgcnn,pointnet
+4,Rel-L2,0.1255,geoflare,geofno,transolver3,transolver,regdgcnn,hno,linearno,geotransolver,transolver_pp,pointnet
+5,R²,0.1255,geoflare,transolver3,geofno,transolver,hno,linearno,regdgcnn,geotransolver,transolver_pp,pointnet
+6,MAPE (%),0.1205,transolver3,geoflare,hno,geotransolver,transolver,linearno,transolver_pp,geofno,regdgcnn,pointnet
+7,MAE,0.114,geoflare,transolver3,geotransolver,hno,transolver,linearno,geofno,transolver_pp,regdgcnn,pointnet
+8,MAC,0.0955,transolver3,geoflare,linearno,transolver,hno,transolver_pp,geotransolver,regdgcnn,geofno,pointnet
+9,Inference Time (s),0.0,geotransolver,geoflare,linearno,pointnet,transolver,geofno,regdgcnn,transolver_pp,hno,transolver3
+10,Parameters (M),0.0,pointnet,regdgcnn,transolver_pp,linearno,transolver,hno,geoflare,geotransolver,transolver3,geofno
+11,Training Time (s),0.0,pointnet,regdgcnn,geofno,hno,linearno,transolver_pp,transolver,geoflare,geotransolver,transolver3

@@ -1,12 +1,12 @@
-﻿Rank,Metric,Weight,Rank 1,Rank 2,Rank 3,Rank 4,Rank 5,Rank 6,Rank 7,Rank 8,Rank 9,Rank 10
-1,MAC,0.1344,hno,transolver3,geotransolver,geoflare,transolver,linearno,transolver_pp,regdgcnn,pointnet,domino
-2,MAPE (%),0.1249,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,domino,regdgcnn,pointnet
-3,Sign Agree,0.1249,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,domino,regdgcnn,pointnet
-4,Rel-L2,0.1232,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,pointnet,domino
-5,R²,0.1232,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,pointnet,domino
-6,Extremal Agree,0.1232,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,pointnet,domino
-7,RMSE,0.1232,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,pointnet,domino
-8,MAE,0.1232,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,domino,pointnet
-9,Inference Time (s),0.0,transolver_pp,pointnet,transolver,linearno,transolver3,hno,regdgcnn,geoflare,geotransolver,domino
-10,Parameters (M),0.0,pointnet,regdgcnn,transolver_pp,linearno,transolver,hno,domino,transolver3,geoflare,geotransolver
-11,Training Time (s),0.0,pointnet,transolver_pp,linearno,hno,transolver,regdgcnn,transolver3,domino,geotransolver,geoflare
+﻿Rank,Metric,Weight,Rank 1,Rank 2,Rank 3,Rank 4,Rank 5,Rank 6,Rank 7,Rank 8,Rank 9,Rank 10,Rank 11
+1,MAC,0.1315,hno,transolver3,geotransolver,geoflare,transolver,linearno,transolver_pp,regdgcnn,pointnet,geofno,domino
+2,MAPE (%),0.1261,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,domino,regdgcnn,geofno,pointnet
+3,Sign Agree,0.1261,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,domino,regdgcnn,geofno,pointnet
+4,MAE,0.1235,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,domino,pointnet,geofno
+5,R²,0.1232,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,pointnet,geofno,domino
+6,Rel-L2,0.1232,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,pointnet,geofno,domino
+7,RMSE,0.1232,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,pointnet,geofno,domino
+8,Extremal Agree,0.1232,geotransolver,geoflare,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,pointnet,geofno,domino
+9,Inference Time (s),0.0,transolver_pp,pointnet,geofno,transolver,linearno,transolver3,hno,regdgcnn,geoflare,geotransolver,domino
+10,Parameters (M),0.0,pointnet,regdgcnn,transolver_pp,linearno,transolver,hno,geofno,domino,transolver3,geoflare,geotransolver
+11,Training Time (s),0.0,pointnet,geofno,transolver_pp,linearno,hno,transolver,regdgcnn,transolver3,domino,geotransolver,geoflare

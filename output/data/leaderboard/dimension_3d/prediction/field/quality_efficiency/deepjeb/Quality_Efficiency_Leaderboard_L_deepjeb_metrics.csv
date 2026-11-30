@@ -1,12 +1,12 @@
-﻿Rank,Metric,Weight,Rank 1,Rank 2,Rank 3,Rank 4,Rank 5,Rank 6,Rank 7
-1,Inference Time (s),0.1942,hno,pointnet,linearno,regdgcnn,transolver,transolver3,transolver_pp
-2,Training Time (s),0.0993,pointnet,regdgcnn,hno,linearno,transolver,transolver_pp,transolver3
-3,R²,0.0831,hno,transolver3,linearno,transolver,transolver_pp,regdgcnn,pointnet
-4,Rel-L2,0.0831,hno,transolver3,linearno,transolver,transolver_pp,regdgcnn,pointnet
-5,RMSE,0.0831,hno,transolver3,transolver,transolver_pp,linearno,regdgcnn,pointnet
-6,Extremal Agree,0.0802,hno,transolver3,transolver,linearno,transolver_pp,regdgcnn,pointnet
-7,Parameters (M),0.08,pointnet,regdgcnn,transolver_pp,linearno,transolver,hno,transolver3
-8,Sign Agree,0.079,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,pointnet
-9,MAPE (%),0.0779,transolver3,hno,transolver,linearno,transolver_pp,regdgcnn,pointnet
-10,MAE,0.0772,transolver3,hno,transolver,transolver_pp,linearno,regdgcnn,pointnet
-11,MAC,0.0628,hno,transolver3,transolver,transolver_pp,linearno,regdgcnn,pointnet
+﻿Rank,Metric,Weight,Rank 1,Rank 2,Rank 3,Rank 4,Rank 5,Rank 6,Rank 7,Rank 8,Rank 9,Rank 10
+1,Inference Time (s),0.1641,geotransolver,geoflare,hno,pointnet,linearno,regdgcnn,transolver,transolver3,transolver_pp,geofno
+2,Parameters (M),0.163,pointnet,regdgcnn,transolver_pp,linearno,transolver,hno,geoflare,geotransolver,transolver3,geofno
+3,Training Time (s),0.1019,geofno,geoflare,pointnet,regdgcnn,hno,linearno,geotransolver,transolver,transolver_pp,transolver3
+4,RMSE,0.0747,hno,transolver3,transolver,transolver_pp,linearno,geofno,geoflare,regdgcnn,geotransolver,pointnet
+5,R²,0.0744,hno,transolver3,linearno,transolver,transolver_pp,geoflare,geofno,geotransolver,regdgcnn,pointnet
+6,Rel-L2,0.0744,hno,transolver3,linearno,transolver,transolver_pp,geoflare,geofno,geotransolver,regdgcnn,pointnet
+7,Sign Agree,0.0735,transolver3,hno,transolver,linearno,geoflare,transolver_pp,geotransolver,geofno,regdgcnn,pointnet
+8,Extremal Agree,0.073,hno,transolver3,transolver,linearno,transolver_pp,geoflare,geotransolver,geofno,regdgcnn,pointnet
+9,MAPE (%),0.0721,transolver3,hno,transolver,linearno,geoflare,transolver_pp,geotransolver,geofno,regdgcnn,pointnet
+10,MAE,0.0714,transolver3,hno,transolver,transolver_pp,linearno,geoflare,geofno,geotransolver,regdgcnn,pointnet
+11,MAC,0.0575,hno,transolver3,transolver,transolver_pp,linearno,geoflare,geofno,geotransolver,regdgcnn,pointnet
