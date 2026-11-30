@@ -33,6 +33,7 @@ const EVAL3D_CHANNELS = {
   'drivaerml_3d_3d_volume':   { 'volume_coupled': ['totalpcoeff', 'velocity_x', 'velocity_y', 'velocity_z',
                                                    'vorticity_x', 'vorticity_y', 'vorticity_z'] },
   'drivaernet_3d_2d_surface': { 'body_pressure': ['body_pressure'] },
+  'hiliftaeroml_3d_2d_surface': { 'cpcf_coupled': ['pressure_coeff', 'cf_x', 'cf_y', 'cf_z'] },
 };
 
 // ── Shared 3D-viewer camera elevation (one knob for every point-cloud viewer) ──

@@ -276,6 +276,7 @@
       <button class="filter-pill"        data-explorer-dataset="deepwheel"  onclick="explorerSetFilter('dataset','deepwheel',this)">DeepWheel</button>
       <button class="filter-pill"        data-explorer-dataset="drivaernet" onclick="explorerSetFilter('dataset','drivaernet',this)">DrivAerNet</button>
       <button class="filter-pill"        data-explorer-dataset="drivaerml"  onclick="explorerSetFilter('dataset','drivaerml',this)">DrivAerML</button>
+      <button class="filter-pill"        data-explorer-dataset="hiliftaeroml" onclick="explorerSetFilter('dataset','hiliftaeroml',this)">HiLiftAeroML</button>
       <button class="filter-pill"        data-explorer-dataset="airfrans"   onclick="explorerSetFilter('dataset','airfrans',this)">AirfRANS</button>
       <button class="filter-pill"        data-explorer-dataset="darcy"      onclick="explorerSetFilter('dataset','darcy',this)">Darcy</button>
       <button class="filter-pill"        data-explorer-dataset="concrete"   onclick="explorerSetFilter('dataset','concrete',this)">Concrete</button>
@@ -441,7 +442,7 @@ function copyEmail(el) {
 // Stable across page loads so the browser cache is actually used for the
 // hundreds of PNG/bin/JSON assets each session touches. Bump on deploy when
 // the underlying data regenerates (kept in sync across explorer/benchmark/analysis).
-const PAGE_CACHE_BUST = 'v20261129a';
+const PAGE_CACHE_BUST = 'v20261130a';
 
 // ── Sticky filter strip — narrows the gallery to a Task / Dim / Dataset
 // subset and sets the default Size used when opening a card.
@@ -661,9 +662,9 @@ const _STAT_DETAIL = {
   },
   datasets: {
     color: '#f472b6',
-    title: '9 dataset families',
+    title: '10 dataset families',
     body: 'Real-world engineering data, not toy shapes — CAD-derived geometry plus tabular/timeseries benchmarks. Each family emphasises a different physics or analysis regime.',
-    chips: ['DeepJEB — engine bracket topology', 'DeepWheel — wheel rim modal analysis', 'DrivAerNet — automotive aerodynamics', 'DrivAerML — automotive surface/volume CFD', 'AirfRANS — airfoil RANS flow', 'Darcy — PDEBench Darcy flow', 'Concrete — mix-design strength', 'Airfoil — self-noise', 'CMAPSS — turbofan RUL'],
+    chips: ['DeepJEB — engine bracket topology', 'DeepWheel — wheel rim modal analysis', 'DrivAerNet — automotive aerodynamics', 'DrivAerML — automotive surface/volume CFD', 'HiLiftAeroML — high-lift aircraft CFD', 'AirfRANS — airfoil RANS flow', 'Darcy — PDEBench Darcy flow', 'Concrete — mix-design strength', 'Airfoil — self-noise', 'CMAPSS — turbofan RUL'],
   },
 };
 let _activeStatKey = null;
@@ -749,21 +750,21 @@ const EXPERIMENTS = {
     // drivaer{ml,net} surface/volume remain metrics-only where bins are absent
     // (model-aware gate via ensureEval3DManifestData).
     models: [
-      { name: 'transolver_pp', sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
-      { name: 'transolver',    sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
-      { name: 'transolver3',   sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
-      { name: 'hno',           sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
-      { name: 'pointnet',      sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
-      { name: 'regdgcnn',      sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
+      { name: 'transolver_pp', sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface', 'hiliftaeroml_3d_2d_surface'] },
+      { name: 'transolver',    sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface', 'hiliftaeroml_3d_2d_surface'] },
+      { name: 'transolver3',   sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface', 'hiliftaeroml_3d_2d_surface'] },
+      { name: 'hno',           sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface', 'hiliftaeroml_3d_2d_surface'] },
+      { name: 'pointnet',      sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface', 'hiliftaeroml_3d_2d_surface'] },
+      { name: 'regdgcnn',      sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface', 'hiliftaeroml_3d_2d_surface'] },
       { name: 'geofno',        sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
-      { name: 'linearno',      sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
+      { name: 'linearno',      sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface', 'hiliftaeroml_3d_2d_surface'] },
       { name: 'geotransolver', sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
       // geoflare = geotransolver with FLARE self-attention; same vendored repo, so
       // the same coverage and the same published bins as its sibling.
       { name: 'geoflare',      sizes: [20, 50, 100, 200], datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'] },
       { name: 'domino',        sizes: [20, 50, 100, 200], datasets: ['drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume'] },
     ],
-    datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'],
+    datasets: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface', 'hiliftaeroml_3d_2d_surface'],
     type: '3d',
     variantsByDataset: {
       'deepjeb_3d_2d_vertical':   ['vertical'],
@@ -775,11 +776,12 @@ const EXPERIMENTS = {
       'drivaerml_3d_2d_surface':  ['pwss_coupled'],
       'drivaerml_3d_3d_volume':   ['volume_coupled'],
       'drivaernet_3d_2d_surface': ['body_pressure'],
+      'hiliftaeroml_3d_2d_surface': ['cpcf_coupled'],
     },
     // All 3d-field inference run-names are now tokenless ({model}_{size}/{dataset});
     // selectExperiment uses this to build the perf.json path with no variant suffix.
-    noRunVariant: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface'],
-    variants: ['vertical', 'horizontal', 'torsion', 'diagonal', 'mode_shape_1', 'mode_shape_2', 'pv_coupled', 'pwss_coupled', 'volume_coupled', 'body_pressure'],
+    noRunVariant: ['deepjeb_3d_2d_vertical', 'deepjeb_3d_2d_horizontal', 'deepjeb_3d_2d_torsion', 'deepjeb_3d_2d_diagonal', 'deepjeb_3d_2d_modal', 'drivaernet_3d_2d_centerplane', 'drivaerml_3d_2d_surface', 'drivaerml_3d_3d_volume', 'drivaernet_3d_2d_surface', 'hiliftaeroml_3d_2d_surface'],
+    variants: ['vertical', 'horizontal', 'torsion', 'diagonal', 'mode_shape_1', 'mode_shape_2', 'pv_coupled', 'pwss_coupled', 'volume_coupled', 'body_pressure', 'cpcf_coupled'],
   },
   '2d-pred-field': {
     basePath: 'output/data/inference/dimension_2d/prediction/field',
@@ -863,15 +865,16 @@ const EXPERIMENTS = {
       { name: 'pointmlp_scalar',                sizes: [20, 50, 100, 200] },
       { name: 'pointmlp_elite_scalar',          sizes: [20, 50, 100, 200] },
     ],
-    datasets: ['deepwheel_3d_1d', 'deepjeb_3d_1d_structural'],
+    datasets: ['deepwheel_3d_1d', 'deepjeb_3d_1d_structural', 'hiliftaeroml_3d_1d_loads'],
     type: 'scalar',
     variants: ['mass', 'mode_freq_7', 'mode_freq_11'],
     variantsByDataset: {
       deepwheel_3d_1d: ['mass', 'mode_freq_7', 'mode_freq_11'],
       deepjeb_3d_1d_structural: ['displacement', 'stress'],
+      hiliftaeroml_3d_1d_loads: ['lift_coeff', 'drag_coeff', 'moment_coeff'],
     },
     // See the 2d-pred-scalar note: coupled → tokenless run-name, deepwheel excluded.
-    noRunVariant: ['deepjeb_3d_1d_structural'],
+    noRunVariant: ['deepjeb_3d_1d_structural', 'hiliftaeroml_3d_1d_loads'],
     // See the 2d-pred-scalar note: mass is tokened, the two modal components share one
     // tokenless run under the `_modal` dataset dir.
     perfRunByVariant: {
@@ -1833,6 +1836,7 @@ function _datasetTokens(treeId, modelName) {
     if (l.includes('deepwheel')) tokens.add('deepwheel');
     if (l.includes('drivaernet')) tokens.add('drivaernet');
     if (l.includes('drivaerml')) tokens.add('drivaerml');
+    if (l.includes('hiliftaeroml')) tokens.add('hiliftaeroml');
     if (l.includes('airfrans')) tokens.add('airfrans');
     if (l.includes('darcy')) tokens.add('darcy');           // pdebenchdarcy_2d_2d_pressure
     if (l.includes('concrete')) tokens.add('concrete');
@@ -1845,7 +1849,7 @@ function _datasetCaption(treeId, modelName) {
   const t = _datasetTokens(treeId, modelName).split(',').filter(Boolean);
   if (!t.length) return '';
   const map = { deepjeb: 'DeepJEB', drivaernet: 'DrivAerNet', deepwheel: 'DeepWheel',
-                drivaerml: 'DrivAerML', airfrans: 'AirfRANS', darcy: 'Darcy',
+                drivaerml: 'DrivAerML', hiliftaeroml: 'HiLiftAeroML', airfrans: 'AirfRANS', darcy: 'Darcy',
                 concrete: 'Concrete', airfoil: 'Airfoil', cmapss: 'CMAPSS' };
   return t.map(x => map[x] || x).join(' + ');
 }

@@ -795,6 +795,81 @@
     "task": "generation",
     "vector_groups": []
   },
+  "hiliftaeroml_3d_1d_loads": {
+    "components": [
+      {
+        "axis": null,
+        "component": "lift_coeff",
+        "index": 0
+      },
+      {
+        "axis": null,
+        "component": "drag_coeff",
+        "index": 1
+      },
+      {
+        "axis": null,
+        "component": "moment_coeff",
+        "index": 2
+      }
+    ],
+    "coupling": "coupled",
+    "discipline": "aerodynamics",
+    "input_dim": "3d",
+    "modality": "point_cloud",
+    "nas_dir": "HiLiftAeroML_3D_1D_Loads",
+    "out_dim": 3,
+    "output_dim": "1d",
+    "output_support": "scalar",
+    "scenario": "loads",
+    "source": "HiLiftAeroML",
+    "target_label": "lift_coeff+drag_coeff+moment_coeff",
+    "task": "scalar_regression",
+    "vector_groups": []
+  },
+  "hiliftaeroml_3d_2d_surface": {
+    "components": [
+      {
+        "axis": null,
+        "component": "pressure_coeff",
+        "index": 0
+      },
+      {
+        "axis": "x",
+        "component": "skin_friction",
+        "index": 1
+      },
+      {
+        "axis": "y",
+        "component": "skin_friction",
+        "index": 2
+      },
+      {
+        "axis": "z",
+        "component": "skin_friction",
+        "index": 3
+      }
+    ],
+    "coupling": "coupled",
+    "discipline": "aerodynamics",
+    "input_dim": "3d",
+    "modality": "point_cloud",
+    "nas_dir": "HiLiftAeroML_3D_2D_Surface",
+    "out_dim": 4,
+    "output_dim": "2d",
+    "output_support": "surface",
+    "scenario": "surface",
+    "source": "HiLiftAeroML",
+    "target_label": "pressure_coeff+skin_friction",
+    "task": "field_prediction",
+    "vector_groups": [
+      [
+        1,
+        2,
+        3
+      ]
+    ]
+  },
   "pdebenchdarcy_2d_2d_pressure": {
     "components": [
       {

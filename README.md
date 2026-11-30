@@ -38,8 +38,8 @@ If you use PhysicsBench, its rankings, or its released per-run results in your r
 | Domain | Task | Description |
 |--------|------|-------------|
 | **3D Geometry Generation** | Generation | Evaluates generative models that produce 3D point cloud geometries for engineering components |
-| **3D Field Prediction** | Prediction (point cloud → field) | Per-point engineering fields — displacement, stress & mode shapes (DeepJEB), automotive aero surface/center-plane fields (DrivAerNet), and surface + volume CFD fields (DrivAerML) |
-| **3D Scalar Prediction** | Prediction (point cloud → scalar) | Global engineering scalars from 3D geometries — mass & modal frequencies (DeepWheel), peak stress & displacement (DeepJEB) |
+| **3D Field Prediction** | Prediction (point cloud → field) | Per-point engineering fields — displacement, stress & mode shapes (DeepJEB), automotive aero surface/center-plane fields (DrivAerNet), surface + volume CFD fields (DrivAerML), and high-lift aircraft surface pressure & skin friction (HiLiftAeroML) |
+| **3D Scalar Prediction** | Prediction (point cloud → scalar) | Global engineering scalars from 3D geometries — mass & modal frequencies (DeepWheel), peak stress & displacement (DeepJEB), aircraft lift, drag & pitching-moment coefficients (HiLiftAeroML) |
 | **2D Image Generation** | Generation | Evaluates generative models on engineering image synthesis tasks |
 | **2D Field Prediction** | Prediction (image → image) | Per-pixel engineering fields from images — z-buffer depth (DeepWheel), FEA stress & displacement (DeepJEB), steady Darcy pressure (PDEBench), and RANS flow (AirfRANS) |
 | **2D Scalar Prediction** | Prediction (image → scalar) | Global engineering scalars from rendered views — mass & modal frequencies (DeepWheel), peak stress & displacement (DeepJEB) |
@@ -124,11 +124,14 @@ This benchmark utilizes the following research datasets. All datasets are used s
 | **DeepJEB** | [Narnia Labs](https://dataset.narnia.ai/) | [ODC-By v1.0](https://opendatacommons.org/licenses/by/1-0/) |
 | **DeepWheel** | [Narnia Labs](https://dataset.narnia.ai/) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | **DrivAerML** | [caemldatasets.org/drivaerml](https://caemldatasets.org/drivaerml/) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| **HiLiftAeroML** | [nvidia/HiLiftAeroML](https://huggingface.co/datasets/nvidia/HiLiftAeroML) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | **DrivAerNet / DrivAerNet++** | [Mohamedelrefaie/DrivAerNet](https://github.com/Mohamedelrefaie/DrivAerNet) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | **AirfRANS** | [Bonnet et al., NeurIPS 2022](https://airfrans.readthedocs.io/) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/) |
 | **PDEBench (Darcy)** | [pdebench/PDEBench, NeurIPS 2022](https://github.com/pdebench/PDEBench) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | **UCI Concrete / Airfoil Self-Noise** | [UCI ML Repository](https://archive.ics.uci.edu/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | **NASA C-MAPSS** | [NASA Prognostics Data Repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/) | U.S. Gov — Public Domain |
+
+> Ashton et al. *HiLiftAeroML.* arXiv:2605.19565, 2026.
 
 > Mohamed Elrefaie, Angela Dai, Florian Padberg. *DrivAerNet++: A Large-Scale Multimodal Car Dataset with Computational Fluid Dynamics Simulations and Deep Learning Benchmarks.* NeurIPS 2024 Datasets and Benchmarks Track.
 

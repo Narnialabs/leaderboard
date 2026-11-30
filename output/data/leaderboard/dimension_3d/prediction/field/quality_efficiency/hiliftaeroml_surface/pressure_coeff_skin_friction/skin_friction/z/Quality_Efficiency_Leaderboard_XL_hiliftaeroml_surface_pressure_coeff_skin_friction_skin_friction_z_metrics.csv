@@ -1,0 +1,12 @@
+﻿Rank,Metric,Weight,Rank 1,Rank 2,Rank 3,Rank 4,Rank 5,Rank 6,Rank 7
+1,Inference Time (s),0.2446,pointnet,hno,transolver_pp,linearno,transolver,transolver3,regdgcnn
+2,Training Time (s),0.1115,transolver,pointnet,transolver_pp,linearno,hno,regdgcnn,transolver3
+3,Parameters (M),0.0754,pointnet,regdgcnn,transolver_pp,linearno,transolver,hno,transolver3
+4,RMSE,0.0751,transolver3,hno,linearno,transolver_pp,transolver,pointnet,regdgcnn
+5,MAE,0.0742,hno,linearno,transolver3,transolver,transolver_pp,regdgcnn,pointnet
+6,R²,0.0715,transolver3,hno,linearno,transolver_pp,transolver,pointnet,regdgcnn
+7,Rel-L2,0.0715,transolver3,hno,linearno,transolver_pp,transolver,pointnet,regdgcnn
+8,MAPE (%),0.069,transolver3,hno,linearno,transolver_pp,transolver,regdgcnn,pointnet
+9,MAC,0.069,transolver3,hno,linearno,transolver_pp,transolver,regdgcnn,pointnet
+10,Sign Agree,0.069,transolver3,hno,linearno,transolver_pp,transolver,regdgcnn,pointnet
+11,Extremal Agree,0.069,transolver3,hno,linearno,transolver_pp,transolver,regdgcnn,pointnet

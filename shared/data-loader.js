@@ -4,7 +4,7 @@
  */
 
 const DATA_BASE = 'output/data';
-const DATA_BUILD = '20261129-1';
+const DATA_BUILD = '20261130-1';
 
 /**
  * Display labels and metadata for target keys, keyed by dataset.
@@ -108,6 +108,14 @@ const TARGET_KEY_META = {
     'wallshearstress':            { label: 'Wall Shear Stress',            category: 'CFD Field', unit: 'Pa' },
     'pwss_coupled':               { label: 'Pressure + WSS Coupled',       category: 'CFD Field', unit: null },
     'pressure+wall_shear_stress': { label: 'Pressure + Wall Shear Stress', category: 'CFD Field', unit: null },  // published Target Key
+  },
+  // HiLiftAeroML (NVIDIA CRM-HL WMLES): one solve per (geometry, AoA) case. Loads = the three
+  // force/moment coefficients (coupled, Components lift/drag/moment); Surface = Cp + skin friction.
+  'hiliftaeroml_3d_1d_loads': {
+    'lift_coeff+drag_coeff+moment_coeff': { label: 'Force & Moment Coefficients', category: 'CFD Loads', unit: null },
+  },
+  'hiliftaeroml_3d_2d_surface': {
+    'pressure_coeff+skin_friction': { label: 'Pressure + Skin Friction Coeff.', category: 'CFD Field', unit: null },
   },
   'drivaerml_3d_3d_volume': {
     'totalpcoeff':    { label: 'Total Pressure Coeff.',      category: 'CFD Volume', unit: null  },
@@ -577,6 +585,8 @@ const TARGET_KEY_ORDER = {
   // lives in Component (ordered displacement→stress by DIMENSION_ORDER).
   'deepjeb_3d_1d_structural': ['displacement+stress'],
   'deepjeb_2d_1d_structural': ['displacement+stress'],
+  'hiliftaeroml_3d_1d_loads': ['lift_coeff+drag_coeff+moment_coeff'],
+  'hiliftaeroml_3d_2d_surface': ['pressure_coeff+skin_friction'],
   'pdebenchdarcy_2d_2d_pressure': ['pressure'],
   'airfrans_2d_2d_flow': ['u', 'v', 'p_over_rho', 'nu_t'],
   'deepwheel_3d_1d': ['mass', 'mode7', 'mode11'],
@@ -599,6 +609,8 @@ const DIMENSION_ORDER = [
   'mode_shape_1', 'mode_shape_2',
   'pressure', 'wall_shear_stress', 'body_pressure',
   'totalpcoeff', 'velocity', 'vorticity',
+  'pressure_coeff', 'skin_friction',
+  'lift_coeff', 'drag_coeff', 'moment_coeff',
   // scalar quantities (deepwheel_*_1d) — mass first, then numeric mode order (7 before 11),
   // so the Target=All scalar gallery strips order as mass → mode7 → mode11 (filter order).
   'mass',
@@ -751,6 +763,8 @@ const DATASET_DISPLAY = {
   'drivaerml_3d_2d_surface': 'DrivAerML',
   'drivaerml_3d_3d_surface': 'DrivAerML',     // pre-rename id still used by the published inference tree
   'drivaerml_3d_3d_volume': 'DrivAerML',
+  'hiliftaeroml_3d_1d_loads': 'HiLiftAeroML',
+  'hiliftaeroml_3d_2d_surface': 'HiLiftAeroML',
   'deepwheel_3d_1d': 'DeepWheel',
   'deepwheel_3d_1d_mass': 'DeepWheel',
   'deepwheel_3d_1d_modal': 'DeepWheel',
@@ -791,9 +805,9 @@ function displayDataset(id) {
 // first, then the 1D tabular/timeseries set (airfoil → concrete → cmapss, the
 // timeseries one last). Extend here to place a new source.
 const _DATASET_RANK = {
-  deepjeb: 0, deepwheel: 1, drivaerml: 2, drivaernet: 3,
-  airfrans: 4, pdebenchdarcy: 5,
-  airfoil: 6, concrete: 7, cmapss: 8,
+  deepjeb: 0, deepwheel: 1, drivaerml: 2, drivaernet: 3, hiliftaeroml: 4,
+  airfrans: 5, pdebenchdarcy: 6,
+  airfoil: 7, concrete: 8, cmapss: 9,
 };
 function _datasetFamily(id) {
   const s = (id || '').toLowerCase();
@@ -843,7 +857,7 @@ const SCENARIO_DISPLAY = {
   vertical: 'Vertical', horizontal: 'Horizontal', torsion: 'Torsion', diagonal: 'Diagonal',
   modal: 'Modal', centerplane: 'Center Plane', surface: 'Surface', volume: 'Volume',
   mass: 'Mass', flow: 'Flow', depth: 'Depth', structural: 'Structural',
-  pressure: 'Pressure', strength: 'Strength', noise: 'Noise', rul: 'RUL',
+  pressure: 'Pressure', strength: 'Strength', noise: 'Noise', rul: 'RUL', loads: 'Loads',
 };
 function scenarioLabel(tok) {
   if (!tok) return tok;
@@ -857,7 +871,7 @@ function scenarioLabel(tok) {
 const SCENARIO_ORDER = [
   'vertical', 'horizontal', 'diagonal', 'torsion',
   'mass', 'surface', 'volume', 'centerplane', 'modal',
-  'flow', 'depth', 'structural', 'pressure', 'strength', 'noise', 'rul',
+  'flow', 'depth', 'structural', 'pressure', 'strength', 'noise', 'rul', 'loads',
 ];
 function scenarioRank(tok) {
   const i = SCENARIO_ORDER.indexOf(tok);
@@ -874,6 +888,8 @@ const COMPONENT_DISPLAY = {
   pressure: 'Pressure', velocity: 'Velocity', turbulence: 'Turbulence', wall_shear_stress: 'Wall Shear Stress',
   totalpcoeff: 'Total-p Coeff.', vorticity: 'Vorticity', body_pressure: 'Surface Pressure',
   mode_freq_7: 'Mode 7', mode_freq_11: 'Mode 11', mass: 'Mass',
+  pressure_coeff: 'Pressure Coeff.', skin_friction: 'Skin Friction',
+  lift_coeff: 'Lift Coeff.', drag_coeff: 'Drag Coeff.', moment_coeff: 'Pitching Moment Coeff.',
 };
 const COMPONENT_TOOLTIP = {
   stress: 'FEA stress field (signed: tension +, compression −)',
@@ -960,6 +976,8 @@ const _COMPONENT_AXIS_CHANNEL = {
   totalpcoeff: () => 'totalpcoeff',
   vorticity: a => `vorticity_${a}`,
   body_pressure: () => 'body_pressure',
+  pressure_coeff: () => 'pressure_coeff',
+  skin_friction: a => `cf_${a}`,
 };
 function componentAxisToChannel(component, axis) {
   const fn = _COMPONENT_AXIS_CHANNEL[component];

@@ -1,0 +1,147 @@
+{
+  "dataset": "hiliftaeroml_3d_1d_loads",
+  "num_samples": 12,
+  "kind": "pointcloud",
+  "samples": [
+    {
+      "slot": 0,
+      "sample_index": 0,
+      "source_file": "geo_LHC006_AoA_10.npy",
+      "gt": {
+        "lift_coeff": 1.851334,
+        "drag_coeff": 0.197744,
+        "moment_coeff": -0.380744
+      }
+    },
+    {
+      "slot": 1,
+      "sample_index": 1,
+      "source_file": "geo_LHC006_AoA_12.npy",
+      "gt": {
+        "lift_coeff": 2.012884,
+        "drag_coeff": 0.23119,
+        "moment_coeff": -0.438387
+      }
+    },
+    {
+      "slot": 2,
+      "sample_index": 2,
+      "source_file": "geo_LHC006_AoA_14.npy",
+      "gt": {
+        "lift_coeff": 2.12115,
+        "drag_coeff": 0.261754,
+        "moment_coeff": -0.481866
+      }
+    },
+    {
+      "slot": 3,
+      "sample_index": 3,
+      "source_file": "geo_LHC006_AoA_16.npy",
+      "gt": {
+        "lift_coeff": 2.192572,
+        "drag_coeff": 0.296048,
+        "moment_coeff": -0.486409
+      }
+    },
+    {
+      "slot": 4,
+      "sample_index": 4,
+      "source_file": "geo_LHC006_AoA_18.npy",
+      "gt": {
+        "lift_coeff": 2.050304,
+        "drag_coeff": 0.35534,
+        "moment_coeff": -0.719506
+      }
+    },
+    {
+      "slot": 5,
+      "sample_index": 5,
+      "source_file": "geo_LHC006_AoA_20.npy",
+      "gt": {
+        "lift_coeff": 1.868978,
+        "drag_coeff": 0.437313,
+        "moment_coeff": -0.899767
+      }
+    },
+    {
+      "slot": 6,
+      "sample_index": 6,
+      "source_file": "geo_LHC006_AoA_22.npy",
+      "gt": {
+        "lift_coeff": 1.867411,
+        "drag_coeff": 0.48759,
+        "moment_coeff": -0.970123
+      }
+    },
+    {
+      "slot": 7,
+      "sample_index": 7,
+      "source_file": "geo_LHC006_AoA_4.npy",
+      "gt": {
+        "lift_coeff": 1.28248,
+        "drag_coeff": 0.118008,
+        "moment_coeff": -0.20668
+      }
+    },
+    {
+      "slot": 8,
+      "sample_index": 8,
+      "source_file": "geo_LHC006_AoA_6.npy",
+      "gt": {
+        "lift_coeff": 1.477024,
+        "drag_coeff": 0.140322,
+        "moment_coeff": -0.264602
+      }
+    },
+    {
+      "slot": 9,
+      "sample_index": 9,
+      "source_file": "geo_LHC006_AoA_8.npy",
+      "gt": {
+        "lift_coeff": 1.6729,
+        "drag_coeff": 0.167638,
+        "moment_coeff": -0.323039
+      }
+    },
+    {
+      "slot": 10,
+      "sample_index": 10,
+      "source_file": "geo_LHC009_AoA_10.npy",
+      "gt": {
+        "lift_coeff": 1.649927,
+        "drag_coeff": 0.162401,
+        "moment_coeff": -0.206818
+      }
+    },
+    {
+      "slot": 11,
+      "sample_index": 11,
+      "source_file": "geo_LHC009_AoA_12.npy",
+      "gt": {
+        "lift_coeff": 1.808268,
+        "drag_coeff": 0.192916,
+        "moment_coeff": -0.258454
+      }
+    }
+  ],
+  "target_ranges": {
+    "lift_coeff": {
+      "min": 0.834337,
+      "max": 2.297671,
+      "p05": 1.2418015999999998,
+      "p95": 2.1328463
+    },
+    "drag_coeff": {
+      "min": 0.062623,
+      "max": 0.654112,
+      "p05": 0.10673275,
+      "p95": 0.5830009
+    },
+    "moment_coeff": {
+      "min": -1.007207,
+      "max": -0.010439,
+      "p05": -0.65201255,
+      "p95": -0.08971654999999999
+    }
+  }
+}
