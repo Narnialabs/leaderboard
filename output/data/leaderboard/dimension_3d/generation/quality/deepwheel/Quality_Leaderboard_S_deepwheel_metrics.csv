@@ -1,16 +1,16 @@
 ﻿Rank,Metric,Weight,Rank 1,Rank 2,Rank 3,Rank 4,Rank 5,Rank 6
-1,COV-CD,0.1541,pointflow,atlasnet,deepsdf,shapegf,gan3d,diffusionpointcloud
-2,Uniformity-Δ,0.0949,deepsdf,pointflow,diffusionpointcloud,gan3d,atlasnet,shapegf
-3,MS-SSIM,0.077,deepsdf,atlasnet,pointflow,gan3d,diffusionpointcloud,shapegf
-4,Manifold-Δ,0.077,deepsdf,atlasnet,pointflow,shapegf,gan3d,diffusionpointcloud
-5,MV-FID,0.0761,deepsdf,atlasnet,pointflow,diffusionpointcloud,gan3d,shapegf
-6,1-NNA-CD,0.0759,deepsdf,atlasnet,diffusionpointcloud,gan3d,pointflow,shapegf
-7,Density,0.0759,deepsdf,atlasnet,diffusionpointcloud,gan3d,pointflow,shapegf
-8,Coverage,0.0759,deepsdf,atlasnet,diffusionpointcloud,gan3d,pointflow,shapegf
-9,Precision,0.0759,deepsdf,atlasnet,diffusionpointcloud,gan3d,pointflow,shapegf
-10,Recall,0.0736,deepsdf,pointflow,atlasnet,diffusionpointcloud,gan3d,shapegf
-11,FPD,0.072,deepsdf,pointflow,atlasnet,diffusionpointcloud,gan3d,shapegf
-12,MMD-CD,0.072,deepsdf,pointflow,atlasnet,diffusionpointcloud,gan3d,shapegf
-13,Training Time (s),0.0,shapegf,diffusionpointcloud,atlasnet,deepsdf,gan3d,pointflow
-14,Inference Time (s),0.0,diffusionpointcloud,atlasnet,pointflow,gan3d,shapegf,deepsdf
+1,MV-FID,0.098,atlasnet,deepsdf,pointflow,diffusionpointcloud,gan3d,shapegf
+2,FPD,0.0968,pointflow,atlasnet,deepsdf,diffusionpointcloud,gan3d,shapegf
+3,COV-CD,0.0935,pointflow,atlasnet,gan3d,deepsdf,shapegf,diffusionpointcloud
+4,Manifold-Δ,0.0927,atlasnet,deepsdf,pointflow,gan3d,shapegf,diffusionpointcloud
+5,MS-SSIM,0.0858,atlasnet,pointflow,gan3d,deepsdf,diffusionpointcloud,shapegf
+6,MMD-CD,0.0847,pointflow,atlasnet,diffusionpointcloud,gan3d,deepsdf,shapegf
+7,Uniformity-Δ,0.0841,deepsdf,pointflow,diffusionpointcloud,gan3d,atlasnet,shapegf
+8,Recall,0.0765,deepsdf,pointflow,atlasnet,diffusionpointcloud,gan3d,shapegf
+9,1-NNA-CD,0.0765,deepsdf,pointflow,atlasnet,diffusionpointcloud,gan3d,shapegf
+10,Density,0.0705,deepsdf,atlasnet,diffusionpointcloud,gan3d,pointflow,shapegf
+11,Precision,0.0705,deepsdf,atlasnet,diffusionpointcloud,gan3d,pointflow,shapegf
+12,Coverage,0.0705,deepsdf,atlasnet,diffusionpointcloud,gan3d,pointflow,shapegf
+13,Training Time (s),0.0,shapegf,diffusionpointcloud,gan3d,atlasnet,deepsdf,pointflow
+14,Inference Time (s),0.0,atlasnet,diffusionpointcloud,pointflow,gan3d,shapegf,deepsdf
 15,Parameters (M),0.0,pointflow,deepsdf,diffusionpointcloud,shapegf,atlasnet,gan3d

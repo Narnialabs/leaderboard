@@ -1,16 +1,16 @@
 ﻿Rank,Metric,Weight,Rank 1,Rank 2,Rank 3,Rank 4,Rank 5,Rank 6
-1,Inference Time (s),0.1152,atlasnet,diffusionpointcloud,pointflow,gan3d,shapegf,deepsdf
-2,MS-SSIM,0.0935,gan3d,deepsdf,pointflow,shapegf,atlasnet,diffusionpointcloud
-3,MMD-CD,0.0739,atlasnet,pointflow,deepsdf,diffusionpointcloud,gan3d,shapegf
-4,Training Time (s),0.0736,shapegf,diffusionpointcloud,atlasnet,deepsdf,gan3d,pointflow
-5,Parameters (M),0.0724,pointflow,deepsdf,diffusionpointcloud,shapegf,atlasnet,gan3d
-6,Manifold-Δ,0.0681,deepsdf,atlasnet,pointflow,diffusionpointcloud,shapegf,gan3d
-7,1-NNA-CD,0.0633,deepsdf,atlasnet,pointflow,diffusionpointcloud,gan3d,shapegf
-8,COV-CD,0.0593,pointflow,deepsdf,atlasnet,shapegf,gan3d,diffusionpointcloud
-9,Uniformity-Δ,0.0593,deepsdf,pointflow,gan3d,diffusionpointcloud,atlasnet,shapegf
-10,FPD,0.0552,pointflow,deepsdf,atlasnet,gan3d,diffusionpointcloud,shapegf
-11,Recall,0.0548,pointflow,deepsdf,atlasnet,diffusionpointcloud,gan3d,shapegf
-12,MV-FID,0.0536,deepsdf,pointflow,atlasnet,gan3d,diffusionpointcloud,shapegf
-13,Precision,0.0526,deepsdf,pointflow,atlasnet,diffusionpointcloud,gan3d,shapegf
-14,Density,0.0526,deepsdf,pointflow,atlasnet,diffusionpointcloud,gan3d,shapegf
-15,Coverage,0.0526,deepsdf,pointflow,atlasnet,diffusionpointcloud,gan3d,shapegf
+1,MS-SSIM,0.0971,pointflow,gan3d,atlasnet,diffusionpointcloud,deepsdf,shapegf
+2,MMD-CD,0.0878,pointflow,atlasnet,diffusionpointcloud,gan3d,deepsdf,shapegf
+3,Inference Time (s),0.0818,atlasnet,diffusionpointcloud,gan3d,pointflow,shapegf,deepsdf
+4,FPD,0.0716,pointflow,atlasnet,diffusionpointcloud,deepsdf,gan3d,shapegf
+5,Parameters (M),0.0692,pointflow,deepsdf,diffusionpointcloud,shapegf,atlasnet,gan3d
+6,Training Time (s),0.0681,shapegf,diffusionpointcloud,atlasnet,deepsdf,gan3d,pointflow
+7,Uniformity-Δ,0.0623,deepsdf,pointflow,gan3d,diffusionpointcloud,atlasnet,shapegf
+8,Manifold-Δ,0.0615,deepsdf,pointflow,atlasnet,diffusionpointcloud,shapegf,gan3d
+9,MV-FID,0.0604,pointflow,atlasnet,deepsdf,gan3d,diffusionpointcloud,shapegf
+10,Density,0.0574,deepsdf,pointflow,atlasnet,diffusionpointcloud,gan3d,shapegf
+11,Precision,0.0574,deepsdf,pointflow,atlasnet,diffusionpointcloud,gan3d,shapegf
+12,Coverage,0.0574,deepsdf,pointflow,atlasnet,diffusionpointcloud,gan3d,shapegf
+13,1-NNA-CD,0.0572,deepsdf,pointflow,atlasnet,diffusionpointcloud,gan3d,shapegf
+14,COV-CD,0.0569,pointflow,deepsdf,atlasnet,gan3d,shapegf,diffusionpointcloud
+15,Recall,0.054,pointflow,deepsdf,atlasnet,diffusionpointcloud,gan3d,shapegf
