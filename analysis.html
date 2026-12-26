@@ -62,7 +62,7 @@
   .cmp-model-pill {
     padding: 5px 12px; border-radius: 0; font-size: 13px; font-weight: 600;
     border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04);
-    color: rgba(255,255,255,0.5); cursor: pointer; transition: all 0.15s;
+    color: var(--text-secondary); cursor: pointer; transition: all 0.15s;
   }
   .cmp-model-pill:hover { background: rgba(255,255,255,0.08); color: #fff; }
   .cmp-model-pill.active-a { background: rgba(56,189,248,0.2); border-color: rgba(56,189,248,0.5); color: #38bdf8; }
@@ -72,15 +72,15 @@
     background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); text-align: center;
   }
   .cmp-card-value { font-size: 27px; font-weight: 900; letter-spacing: -0.5px; }
-  .cmp-card-label { font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+  .cmp-card-label { font-size: 12px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
   .cmp-metric-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .cmp-metric-table th { padding: 6px 8px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255,255,255,0.4); border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
+  .cmp-metric-table th { padding: 6px 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-tertiary); border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
   .cmp-metric-table td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.04); }
-  .cmp-metric-table .metric-name { color: rgba(255,255,255,0.6); font-weight: 600; font-size: 11px; }
+  .cmp-metric-table .metric-name { color: rgba(255,255,255,0.6); font-weight: 600; font-size: 12px; }
   .cmp-metric-table .val-a { color: #38bdf8; text-align: right; font-family: 'D2 coding', D2Coding, 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
   .cmp-metric-table .val-b { color: #f472b6; text-align: right; font-family: 'D2 coding', D2Coding, 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
-  .cmp-metric-table .val-diff { text-align: right; font-family: 'D2 coding', D2Coding, 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .cmp-metric-table .cat-row td { padding: 6px 8px 3px; font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; border-bottom: none; }
+  .cmp-metric-table .val-diff { text-align: right; font-family: 'D2 coding', D2Coding, 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cmp-metric-table .cat-row td { padding: 6px 8px 3px; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; border-bottom: none; }
   /* Tap/hover affordance for Disagreement rows that deep-link to Qualitative.
      Hover stays subtle on desktop; -webkit-tap-highlight-color tints touch
      taps in the same purple hue mobile.css uses for other interactive
@@ -112,27 +112,33 @@
     .cmp-grid { flex-direction: column; }
   }
 
-  /* ── Model A/B picker (cmp-model-selector) collapsing transition ──
-        Progression and Frontier are field-wide views (every model in the task
-        family on a single chart) — Model A/B is only used as an optional
-        highlight, not as a filter.  When the user is on those tabs we hide the
-        picker entirely so the controls never feel demanded.  Switching back
-        to a head-to-head tab (Trajectory / Qualitative / Disagreement /
-        Distribution / Mathematical) restores it with the snappy site easing. */
+  /* Allow the pair controls to wrap without clipping at narrow widths. */
   #cmp-model-selector {
-    /* Explicit max-height ceiling so the collapse/expand transition is
-       deterministic. Without it the rule was max-height:0 → max-height:none,
-       which CSS cannot interpolate — producing the "sometimes doesn't open
-       all the way" glitch on fast tab switches. 480px covers the picker
-       at its tallest (mobile stack: two models boxes + wrapped pill rows). */
-    max-height: 480px;
-    transition: max-height 0.45s var(--ease-snappy),
-                opacity 0.3s ease,
+    transition: opacity 0.3s ease,
                 margin 0.45s var(--ease-snappy),
                 padding 0.45s var(--ease-snappy),
                 border-color 0.3s ease;
     overflow: hidden;
   }
+  .cmp-preset-row {
+    display: flex;
+    align-items: center;
+    gap: 8px 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #e5dff8;
+  }
+  .cmp-preset-row select {
+    color: white;
+    background: #211b30;
+    border: 1px solid #776397;
+    padding: 8px;
+    font: inherit;
+    min-height: 38px;
+    max-width: 100%;
+  }
+  #cmp-preset-note { color: #c3bed0; line-height: 1.45; }
   #cmp-model-selector.cmp-hidden {
     max-height: 0;
     opacity: 0;
@@ -225,8 +231,8 @@
     text-overflow: ellipsis;
   }
   .analysis-tab-sub {
-    font-size: 10px;
-    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+    color: var(--text-tertiary);
     margin-top: 2px;
     white-space: nowrap;
     overflow: hidden;
@@ -296,17 +302,17 @@
   .pc-viewer-container { position:relative; width:100%; border-radius:0; overflow:hidden; background:var(--bg-deep); border:1px solid rgba(255,255,255,0.08); }
   .pc-viewer-container canvas { display:block; width:100% !important; height:100% !important; }
   .pc-controls { display:flex; gap:6px; align-items:center; padding:10px 14px; background:rgba(255,255,255,0.03); border-top:1px solid rgba(255,255,255,0.06); flex-wrap:wrap; }
-  .pc-controls label { font-size:10px; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.5px; }
-  .pc-color-btn { padding:2px 8px; border-radius:4px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); color:rgba(255,255,255,0.5); font-size:10px; cursor:pointer; transition:all 0.15s; }
+  .pc-controls label { font-size:12px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.5px; }
+  .pc-color-btn { padding:2px 8px; border-radius:4px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); color:var(--text-tertiary); font-size:12px; cursor:pointer; transition:all 0.15s; }
   .pc-color-btn.active { background:rgba(56,189,248,0.2); border-color:rgba(56,189,248,0.4); color:#38bdf8; }
   .pred3d-panel { position:relative; border-radius:0; overflow:hidden; background:var(--bg-deep); border:1px solid rgba(255,255,255,0.08); }
-  .pred3d-panel-label { position:absolute; top:8px; left:10px; z-index:10; font-size:11px; font-weight:700; letter-spacing:0.5px; padding:2px 8px; border-radius:4px; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); }
-  .pred3d-panel-label.pred { color:#9961FF; }
+  .pred3d-panel-label { position:absolute; top:8px; left:10px; z-index:10; font-size:12px; font-weight:700; letter-spacing:0.5px; padding:2px 8px; border-radius:4px; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); }
+  .pred3d-panel-label.pred { color:#b794ff; }
   .pred3d-panel-label.gt { color:#34d399; }
   .pred3d-panel-label.error { color:#f59e0b; }
   /* .pred3d-canvas-wrap sizing lives in shared/style.css now (single source
      of truth for both explorer.html and analysis.html). */
-  .pred3d-stats { position:absolute; bottom:8px; right:10px; z-index:10; font-size:10px; color:rgba(255,255,255,0.5); background:rgba(0,0,0,0.5); padding:2px 8px; border-radius:4px; backdrop-filter:blur(4px); }
+  .pred3d-stats { position:absolute; bottom:8px; right:10px; z-index:10; font-size:12px; color:var(--text-secondary); background:rgba(0,0,0,0.5); padding:2px 8px; border-radius:4px; backdrop-filter:blur(4px); }
 </style>
 </head>
 <body>
@@ -318,6 +324,12 @@
 <script src="shared/data-loader.js"></script>
 <script src="shared/viz-common.js"></script>
 <script src="shared/url-state.js"></script>
+<script src="shared/filter-state.js"></script>
+<script src="shared/asset-paths.js"></script>
+<script src="shared/field-manifest.js"></script>
+<script src="shared/viewer-controls.js"></script>
+<script src="shared/metric-utils.js"></script>
+<script src="shared/field-scale.js"></script>
 
 <div class="page-content">
 
@@ -351,6 +363,7 @@
       <span class="filter-label">Output</span>
       <div id="cmp-output-pills" style="display:inline-flex; gap:4px; margin-left:6px;"></div>
     </div>
+    <div class="view-preference" id="view-preference"></div>
   </div>
   <div class="lb-filter-row" style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.06);">
     <div class="filter-group">
@@ -441,27 +454,27 @@
   </div>
 </div>
 
-<!-- Model A / B picker — its own .glass card so its conditional visibility
-     reads as "input for the selected analysis tab". Progression / Frontier
-     are field-wide views that don't need an A/B selection, so the card
-     collapses entirely (max-height + margin + padding → 0) via .cmp-hidden.
-     Default tab is field-wide → first paint starts collapsed so users don't
-     see a flash of controls that immediately fold away. Cyan / pink stripes
-     match the site-wide A/B colour convention. -->
+<!-- The model pair also controls highlights in Frontier and Progression. -->
 <div class="glass cmp-hidden" id="cmp-model-selector" style="padding:16px 20px; margin-bottom:14px;">
-  <!-- No "required" hint here — the card itself only appears for tabs that
-       need an A/B pair (Trajectory / Qualitative / Mathematical / Disagreement
-       / Distribution).  Progression / Frontier collapse the whole card via
-       .cmp-hidden, so the user never sees an "optional" prompt either way.
-       The card's visibility carries that signal — verbal redundancy removed. -->
+  <section class="cmp-preset-row">
+    <label for="cmp-preset">Compare</label>
+    <select id="cmp-preset" onchange="cmpSetPreset(this.value)" aria-describedby="cmp-preset-note">
+      <option value="baseline">Best vs Baseline</option>
+      <option value="top2">Top 2</option>
+      <option value="efficiency">Quality vs Efficiency</option>
+      <option value="extremes">Best vs Worst</option>
+      <option value="custom">Custom</option>
+    </select>
+    <span id="cmp-preset-note" role="status"></span>
+  </section>
   <div style="display:flex; gap:14px; align-items:stretch;">
     <div style="flex:1; min-width:0; border-radius:0; padding:11px 14px; border:1px solid rgba(56,189,248,0.25); background:rgba(56,189,248,0.03);">
-      <div style="font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#38bdf8; margin-bottom:7px;">Model A</div>
+      <div style="font-size:12px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#38bdf8; margin-bottom:7px;">Model A</div>
       <div id="cmp-model-a-pills" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
     </div>
     <div style="display:flex; align-items:center; font-size:18px; font-weight:900; color:rgba(255,255,255,0.18); min-width:34px; justify-content:center; letter-spacing:2px;">VS</div>
     <div style="flex:1; min-width:0; border-radius:0; padding:11px 14px; border:1px solid rgba(244,114,182,0.25); background:rgba(244,114,182,0.03);">
-      <div style="font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#f472b6; margin-bottom:7px;">Model B</div>
+      <div style="font-size:12px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#f472b6; margin-bottom:7px;">Model B</div>
       <div id="cmp-model-b-pills" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
     </div>
   </div>
@@ -487,18 +500,16 @@
 
       <!-- ═══ Qualitative Analysis Sub-View ═══ -->
       <div id="cmp-qualitative-content" style="display:none;">
-        <!-- Methodology copy — what to read here. Mirrors the inline copy on
-             non-cmp tabs so every category opens with the same kind of guide. -->
-        <div style="font-size:11px; color:rgba(255,255,255,0.55); margin:0 4px 12px; line-height:1.55;">Side-by-side renders of the same sample. Use the arrows to step through samples and spot consistent failure modes.</div>
+        <div id="cmp-visual-guide" style="font-size:12px; color:var(--text-tertiary); margin:0 4px 12px; line-height:1.55;"></div>
         <!-- Visual Inference -->
         <div class="glass" style="padding:16px 20px; margin-bottom:12px; display:none;" id="cmp-visual-section">
           <div class="flex justify-between items-center" style="margin-bottom:14px;">
             <div class="section-label section-label-green" id="cmp-visual-label">Inference Results — Side by Side</div>
             <div id="cmp-sample-nav" style="display:flex; align-items:center; gap:8px;">
               <span class="filter-label">Sample</span>
-              <button class="filter-pill" onclick="cmpPrevSample()" style="padding:3px 8px;">◀</button>
+              <button class="filter-pill" aria-label="Previous samples" onclick="cmpPrevSample()" style="padding:3px 8px;">◀</button>
               <span id="cmp-sample-idx" style="font-size:13px; font-weight:700; color:#fff; min-width:56px; text-align:center;">0</span>
-              <button class="filter-pill" onclick="cmpNextSample()" style="padding:3px 8px;">▶</button>
+              <button class="filter-pill" aria-label="Next samples" onclick="cmpNextSample()" style="padding:3px 8px;">▶</button>
             </div>
           </div>
           <div id="cmp-visual-content"></div>
@@ -508,7 +519,7 @@
       <!-- ═══ Mathematical Analysis Sub-View ═══ -->
       <div id="cmp-mathematical-content" style="display:none;">
         <!-- Methodology copy — same convention as the other tabs. -->
-        <div style="font-size:11px; color:rgba(255,255,255,0.55); margin:0 4px 12px; line-height:1.55;">Side-by-side metric table with progress bars, radar, and normalised bars. Use this when you need exact numbers, not narrative.</div>
+        <div style="font-size:12px; color:var(--text-tertiary); margin:0 4px 12px; line-height:1.55;">Side-by-side metric table with progress bars, radar, and normalised bars. Use this when you need exact numbers, not narrative.</div>
         <!-- Section order: high-impact visual → silhouette → drill-down detail.
              Headline cards first (1-glance verdict), then the bar chart
              (strongest A/B visual via length encoding), then radar (shape
@@ -536,7 +547,7 @@
         <div class="glass" style="padding:16px 20px; margin-bottom:12px; display:none;" id="cmp-metrics-section">
           <div class="flex justify-between items-center" style="margin-bottom:12px;">
             <div class="section-label" style="color:var(--amber-400);">Metric-by-Metric Comparison</div>
-            <div id="cmp-metrics-info" style="font-size:11px; color:var(--text-muted);"></div>
+            <div id="cmp-metrics-info" style="font-size:12px; color:var(--text-muted);"></div>
           </div>
           <div id="cmp-metrics-table-wrap"></div>
         </div>
@@ -1286,96 +1297,6 @@ function formatSci(v) {
   return v.toExponential(3);
 }
 
-let pred3dManifestPromise = null;
-let pred3dRepresentativeSamplesByGroup = {};
-let pred3dGlobalErrorRangesByKey = {};
-let pred3dGlobalValueRangesByKey = {};
-
-// getEval3DSizeCode(size) is defined in shared/viz-common.js (loaded above).
-
-function getEval3DGroupKey(dataset, targetKey, sizeCode) {
-  return `${dataset}::${targetKey}::${sizeCode}`;
-}
-
-function getEval3DErrorKey(dataset, targetKey, dimension, sizeCode, sampleSlot) {
-  return `${dataset}::${targetKey}::${dimension}::${sizeCode}::${sampleSlot}`;
-}
-
-function getSourceName(sourceFile) {
-  if (!sourceFile) return '';
-  const parts = String(sourceFile).split('/');
-  return parts[parts.length - 1] || sourceFile;
-}
-
-async function ensureEval3DManifestData() {
-  if (pred3dManifestPromise) return pred3dManifestPromise;
-  pred3dManifestPromise = fetch(`output/pred3d_field/manifest.json?t=${PAGE_CACHE_BUST}`)
-    .then(resp => resp.ok ? resp.json() : null)
-    .then(manifest => {
-      pred3dRepresentativeSamplesByGroup = {};
-      pred3dGlobalErrorRangesByKey = {};
-      pred3dGlobalValueRangesByKey = {};
-      if (manifest) {
-        (manifest.representative_samples || []).forEach(group => {
-          pred3dRepresentativeSamplesByGroup[
-            getEval3DGroupKey(group.dataset, group.target_key, group.size)
-          ] = group.samples || [];
-        });
-        (manifest.global_error_ranges || []).forEach(item => {
-          pred3dGlobalErrorRangesByKey[
-            getEval3DErrorKey(item.dataset, item.target_key, item.dimension, item.size, item.sample)
-          ] = item.max_error;
-        });
-        (manifest.global_value_ranges || []).forEach(item => {
-          pred3dGlobalValueRangesByKey[
-            getEval3DErrorKey(item.dataset, item.target_key, item.dimension, item.size, item.sample)
-          ] = { vmin: item.value_min, vmax: item.value_max };
-        });
-      }
-      return manifest;
-    })
-    .catch(() => { pred3dManifestPromise = null; return null; });  // clear cache so a transient fetch failure retries next call
-  return pred3dManifestPromise;
-}
-
-function getEval3DRepresentativeSamples(dataset, targetKey, sizeCode) {
-  const samples = pred3dRepresentativeSamplesByGroup[getEval3DGroupKey(dataset, targetKey, sizeCode)];
-  if (samples && samples.length) return samples;
-  return Array.from({ length: 12 }, (_, slot) => ({
-    slot,
-    sample_index: slot,
-    source_file: '',
-  }));
-}
-
-function getEval3DRepresentativeSample(dataset, targetKey, sizeCode, sampleSlot) {
-  const samples = getEval3DRepresentativeSamples(dataset, targetKey, sizeCode);
-  return samples.find(sample => sample.slot === sampleSlot) || samples[sampleSlot] || {
-    slot: sampleSlot,
-    sample_index: sampleSlot,
-    source_file: '',
-  };
-}
-
-// Expose to global scope so regular <script> (Comparisons) can call them
-window.getEval3DSizeCode = getEval3DSizeCode;
-window.getEval3DRepresentativeSamples = getEval3DRepresentativeSamples;
-window.getEval3DRepresentativeSample = getEval3DRepresentativeSample;
-
-function getEval3DGlobalErrorMax(dataset, targetKey, dimension, sizeCode, sampleSlot) {
-  const value = pred3dGlobalErrorRangesByKey[
-    getEval3DErrorKey(dataset, targetKey, dimension, sizeCode, sampleSlot)
-  ];
-  return typeof value === 'number' ? value : null;
-}
-
-function getEval3DGlobalValueRange(dataset, targetKey, dimension, sizeCode, sampleSlot) {
-  const value = pred3dGlobalValueRangesByKey[
-    getEval3DErrorKey(dataset, targetKey, dimension, sizeCode, sampleSlot)
-  ];
-  return (value && typeof value.vmin === 'number' && typeof value.vmax === 'number') ? value : null;
-}
-
 // ── Scalar Prediction Scatter Plot ──
 let _scalarChart = null;
 let _scalarPayload = null;
@@ -1792,25 +1713,6 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
 // ── Comparisons: 3D Gen Point Cloud Mini-Viewer ──
 // ══════════════════════════════════════════════════════════════════════
 
-// Sync registry: uses window._cmpPcSyncGroups / window._cmpPcSyncLock (defined in main script)
-
-function _cmpPcSync(side, fromSampleIdx) {
-  if (window._cmpPcSyncLock) return;
-  const group = window._cmpPcSyncGroups[side];
-  if (!group || group.length < 2) return;
-  const src = group.find(v => v.sampleIdx === fromSampleIdx);
-  if (!src) return;
-  window._cmpPcSyncLock = true;
-  group.forEach(dst => {
-    if (dst.sampleIdx === fromSampleIdx) return;
-    dst.camera.position.copy(src.camera.position);
-    dst.camera.quaternion.copy(src.camera.quaternion);
-    dst.controls.target.copy(src.controls.target);
-    dst.controls.update();
-  });
-  window._cmpPcSyncLock = false;
-}
-
 window.initCmpPCViewer = function(el, model, size, dataset, sampleIdx, side) {
   const id = el.id;
   // Panel height 240 on mobile too (was 200) — uniform with the field-pred
@@ -1845,14 +1747,12 @@ window.initCmpPCViewer = function(el, model, size, dataset, sampleIdx, side) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.08;
   controls.enableZoom = false;
-  controls.autoRotate = true; controls.autoRotateSpeed = -0.1875;
+  controls.autoRotate = false;
   controls.minDistance = 0.5; controls.maxDistance = 20;
-  // Slow down autoRotate to 66% after user interaction
-  controls.addEventListener('start', () => {
-    const group = window._cmpPcSyncGroups[side] || [];
-    group.forEach(g => { g.controls.autoRotateSpeed = -0.1875; });
-  });
-
+  ViewerControls.touch(renderer.domElement);
+  const rig = el.closest('#cmp-visual-content')._rig;
+  const panel = { camera, controls, sampleIdx };
+  let disposed = false;
   // Zoom activation on click — enables zoom on all synced viewers in same side
   renderer.domElement.addEventListener('pointerdown', () => {
     const group = window._cmpPcSyncGroups[side] || [];
@@ -1866,15 +1766,15 @@ window.initCmpPCViewer = function(el, model, size, dataset, sampleIdx, side) {
   let pts = null;
   let cmpPcAnimId = null;
 
-  // Register in sync group (same model/side syncs across samples)
   if (!window._cmpPcSyncGroups[side]) window._cmpPcSyncGroups[side] = [];
-  window._cmpPcSyncGroups[side].push({ camera, controls, sampleIdx });
+  const group = window._cmpPcSyncGroups[side];
+  group.push(panel);
 
-  function animate() {
+  function animate(time) {
+    if (disposed) return;
     cmpPcAnimId = requestAnimationFrame(animate);
-    controls.update();
-    _cmpPcSync(side, sampleIdx);
-    renderer.render(scene, camera);
+    rig.tick(time);
+    ViewerControls.render(THREE, renderer, scene, camera, controls);
   }
   animate();
 
@@ -1896,6 +1796,11 @@ window.initCmpPCViewer = function(el, model, size, dataset, sampleIdx, side) {
     resume: () => { if (!cmpPcAnimId) animate(); },
     isAnimating: () => !!cmpPcAnimId,
     cleanup: () => {
+      disposed = true;
+      ro.disconnect();
+      rig.remove(panel);
+      const index = group.indexOf(panel);
+      if (index >= 0) group.splice(index, 1);
       if (cmpPcAnimId) cancelAnimationFrame(cmpPcAnimId);
       // forceContextLoss + canvas removal — same pattern as benchmark.html.
       // Without this the GL context survives until <canvas> GC, and rapidly
@@ -1927,6 +1832,7 @@ window.initCmpPCViewer = function(el, model, size, dataset, sampleIdx, side) {
       const resp = await fetch(binPath);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const positions = new Float32Array(await resp.arrayBuffer());
+      if (disposed) return;
       const isDeepWheel = dataset.toLowerCase().includes('deepwheel');
       // DeepWheel's axle is along Z; skip the Y/Z swap so the wheel face
       // stays vertical (see loadPointCloud comment for the full story).
@@ -1943,25 +1849,9 @@ window.initCmpPCViewer = function(el, model, size, dataset, sampleIdx, side) {
       const c = new THREE.Vector3();
       geom.boundingBox.getCenter(c);
       controls.target.copy(c);
-      const isDriv = dataset.toLowerCase().includes('drivaernet');
-      // DeepWheel: distance = 5 × bounding radius for consistent on-screen
-      // size across generators that output at different scales.
-      // DrivAerNet: fixed 110% bigger.  DeepJEB: fixed unit.
-      // Heading + baseLen mirror benchmark.html's generation viewer EXACTLY so
-      // the same model/dataset frames identically across both pages. baseLen MUST
-      // equal |heading| so DeepWheel's "5R" distance = |heading|·(5/1.2·r/baseLen)
-      // reduces to 5/1.2·r. (No mobile pull-back: the A/B halves stack full-width
-      // on phones, so the same distance as desktop frames correctly.)
-      const baseLen = Math.hypot(2.4, 0.4, 1.6);  // ≈ 2.92 — matches the heading below
-      const radius = (geom.boundingSphere && geom.boundingSphere.radius) || 1;
-      const k = isDeepWheel
-        ? (5.0 / 1.2 * radius / baseLen)
-        : (isDriv ? (1.0 / 1.1) : 1.0);
-      // VIEW_ELEV_DEG three-quarter elevation: the (2.4,0.4,1.6) heading re-aimed
-      // to look slightly down (viz-common.js).
-      const _o = viewCamVec(2.4, 0.4, 1.6, k);
-      camera.position.set(c.x + _o.x, c.y + _o.y, c.z + _o.z);
-      controls.update();
+      const radius = geom.boundingSphere.radius || 1;
+      ViewerControls.genCamera(panel, c, radius, dataset);
+      rig.register(panel, side, radius);
     } catch {
       if (ld) ld.innerHTML = `<div style="text-align:center;color:rgba(255,255,255,0.4);font-size:11px;">Sample ${idx} N/A</div>`;
     }
@@ -1983,16 +1873,10 @@ window.initCmpEvalViewer = async function(el) {
   const id = el.id;
   const isVertical = el.dataset.layout === 'vertical';
   const vH = isVertical ? 240 : 250;
-  // DrivAer field shapes read slow at the shared angular speed (large car body), so
-  // tune their spin on this qualitative comparison viewer: surface 1.5× (large car
-  // body reads slow), volume 1.2×, center-plane 0.66× (the wide y=0 plane reads
-  // fast, so slow it below baseline). Other datasets (DeepJEB/DeepWheel) stay 1.0×.
-  // (Scoped to the qualitative tab only — benchmark/explorer keep the uniform speed.)
-  const _dsl = (ds || '').toLowerCase();
-  const _cmpSpinMult = _dsl.includes('surface') ? 1.5
-    : _dsl.includes('volume') ? 1.2
-    : _dsl.includes('centerplane') ? 0.66 : 1.0;
-
+  let disposed = false;
+  const root = el.closest('#cmp-visual-content');
+  const rig = root._rig;
+  const side = el.dataset.side;
   if (!channels.length) { el.innerHTML='<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.3);font-size:11px;">No channels</div>'; return; }
 
   const rowStyle = isVertical
@@ -2005,21 +1889,22 @@ window.initCmpEvalViewer = async function(el) {
   el.innerHTML = `
     <div style="border-radius:0;overflow:hidden;border:1px solid rgba(255,255,255,0.06);">
       <div class="lb-pred3d-row" style="${rowStyle}">
-        <div class="pred3d-panel" style="${panelStyle}">
+        <div data-field-panel="gt" class="pred3d-panel" style="${panelStyle}">
           <div class="pred3d-panel-label gt">GT</div>
           <div id="${id}-gt" style="width:100%;height:100%;position:relative;"></div>
         </div>
-        <div class="pred3d-panel" style="${panelStyle}">
+        <div data-field-panel="pred" class="pred3d-panel" style="${panelStyle}">
           <div class="pred3d-panel-label pred">PRED</div>
           <div id="${id}-pred" style="width:100%;height:100%;position:relative;"></div>
         </div>
-        <div class="pred3d-panel" style="${panelStyle}">
+        <div data-field-panel="error" class="pred3d-panel" style="${panelStyle}">
           <div class="pred3d-panel-label error">|ERROR|</div>
           <div id="${id}-error" style="width:100%;height:100%;position:relative;"></div>
           <div class="pred3d-stats" id="${id}-stats">—</div>
         </div>
       </div>
-      <div style="display:flex;gap:8px;padding:6px 12px;background:rgba(255,255,255,0.03);border-top:1px solid rgba(255,255,255,0.06);font-size:10px;color:rgba(153,97,255,0.7);font-weight:700;">
+      <div class="field-legend"></div>
+      <div class="field-scale-note" style="padding:6px 12px;">
         ${tk} · ${channels[chIdx]} · #${sampleIdx}
       </div>
     </div>`;
@@ -2041,7 +1926,9 @@ window.initCmpEvalViewer = async function(el) {
     const camDist = isMobileCmpPred ? 1.15 : 1.0;
     const cam = new THREE.PerspectiveCamera(45,w/h,0.01,100); cam.position.set(2.4*camDist,0.4*camDist,1.6*camDist);
     const ren = new THREE.WebGLRenderer({antialias:true}); ren.setSize(w,h); ren.setPixelRatio(Math.min(window.devicePixelRatio,2)); cont.appendChild(ren.domElement);
-    const ctrl = new OrbitControls(cam,ren.domElement); ctrl.enableDamping=true; ctrl.dampingFactor=0.08; ctrl.enableZoom=false; ctrl.autoRotate=true; ctrl.autoRotateSpeed=-0.1875*_cmpSpinMult; ctrl.minDistance=0.5; ctrl.maxDistance=20;
+    const ctrl = new OrbitControls(cam, ren.domElement);
+    ctrl.enableZoom = false;
+    ViewerControls.touch(ren.domElement);
     s.add(new THREE.AmbientLight(0xffffff,0.5));
     return {scene:s,camera:cam,renderer:ren,controls:ctrl,points:null,carMesh:null,container:cont};
   }
@@ -2051,7 +1938,12 @@ window.initCmpEvalViewer = async function(el) {
   if (!window._cmpEvalPanelRegistry) window._cmpEvalPanelRegistry = [];
   window._cmpEvalPanelRegistry.push(panels);
   let animId = null;
-  function animate() { animId=requestAnimationFrame(animate); panels.forEach(p=>p.controls.update()); if(panels[0].controls.autoRotate){const src=panels[0];panels.slice(1).forEach(d=>{d.camera.position.copy(src.camera.position);d.camera.quaternion.copy(src.camera.quaternion);d.controls.target.copy(src.controls.target);d.controls.update();});} panels.forEach(p=>p.renderer.render(p.scene,p.camera)); }
+  function animate(time) {
+    if (disposed) return;
+    animId = requestAnimationFrame(animate);
+    rig.tick(time);
+    panels.forEach(p => ViewerControls.render(THREE, p.renderer, p.scene, p.camera, p.controls));
+  }
   animate();
 
   // Handle WebGL context loss on each panel
@@ -2080,7 +1972,14 @@ window.initCmpEvalViewer = async function(el) {
     resume: () => { if (!animId) animate(); },
     isAnimating: () => !!animId,
     cleanup: () => {
+      disposed = true;
+      ro.disconnect();
+      panels.forEach(p => rig.remove(p));
+      const reg = window._cmpEvalPanelRegistry;
+      const index = reg.indexOf(panels);
+      if (index >= 0) reg.splice(index, 1);
       if (animId) cancelAnimationFrame(animId);
+      animId = null;
       panels.forEach(p => {
         // forceContextLoss + canvas removal — see comment near the cmp PC viewer
         // cleanup above.  Same pattern as benchmark.html.
@@ -2097,9 +1996,12 @@ window.initCmpEvalViewer = async function(el) {
     },
   };
 
-  let _sl=false;
-  function syncFrom(si){if(_sl)return;_sl=true;const src=panels[si];panels.forEach((d,i)=>{if(i===si)return;d.camera.position.copy(src.camera.position);d.camera.quaternion.copy(src.camera.quaternion);d.controls.target.copy(src.controls.target);d.controls.update();});_sl=false;}
-  panels.forEach((p,i)=>{p.controls.addEventListener('change',()=>syncFrom(i));p.controls.addEventListener('start',()=>{panels.forEach(pp=>{pp.controls.autoRotate=false;});});p.renderer.domElement.addEventListener('pointerdown',()=>{panels.forEach(pp=>{pp.controls.enableZoom=true;const w=pp.renderer.domElement.closest('.lb-pred3d-panel,.pred3d-panel');if(w)w.classList.add('zoom-active');});});});
+  panels.forEach(p => p.renderer.domElement.addEventListener('pointerdown', () => {
+    panels.forEach(peer => {
+      peer.controls.enableZoom = true;
+      peer.container.closest('.pred3d-panel')?.classList.add('zoom-active');
+    });
+  }));
   const ro=new ResizeObserver(()=>{panels.forEach(p=>{const r=p.container.getBoundingClientRect();if(r.width>0&&r.height>0){p.renderer.setSize(r.width,r.height);p.camera.aspect=r.width/r.height;p.camera.updateProjectionMatrix();}});});
   ro.observe(gtW);
 
@@ -2115,8 +2017,8 @@ window.initCmpEvalViewer = async function(el) {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.arrayBuffer();
       });
-      await ensureEval3DManifestData();
-      const buf = await binPromise;
+      const [buf] = await Promise.all([binPromise, ensureEval3DManifestData()]);
+      if (disposed) return;
       const floats = new Float32Array(buf);
       const nP = floats.length/5;
       const pos=new Float32Array(nP*3), pred=new Float32Array(nP), gt=new Float32Array(nP);
@@ -2127,11 +2029,10 @@ window.initCmpEvalViewer = async function(el) {
       for(let i=0;i<nP;i++){if(error[i]>errMax)errMax=error[i];}
       const mae=sAE/nP, rmse=Math.sqrt(sSE/nP);
       const globalVR = getEval3DGlobalValueRange(ds, tk, ch, sizeCode, sampleIdx);
-      let vmin, vmax;
-      if (globalVR) { vmin = globalVR.vmin; vmax = globalVR.vmax; }
-      else { vmin=Infinity; vmax=-Infinity; for(let i=0;i<nP;i++){if(pred[i]<vmin)vmin=pred[i];if(pred[i]>vmax)vmax=pred[i];if(gt[i]<vmin)vmin=gt[i];if(gt[i]>vmax)vmax=gt[i];} }
+      const { vmin, vmax } = globalVR || FieldScale.range(gt);
       const globalErrorMax = getEval3DGlobalErrorMax(ds, tk, ch, sizeCode, sampleIdx);
-      const errorScaleMax = (typeof globalErrorMax === 'number' && globalErrorMax > 0) ? globalErrorMax : errMax;
+      const commonError = globalErrorMax > 0;
+      const errorScaleMax = commonError ? globalErrorMax : errMax;
 
       function setPtCloud(panel,vals,mn,mx,cmap){
         if(panel.points){panel.scene.remove(panel.points);panel.points.geometry.dispose();panel.points.material.dispose();}
@@ -2154,32 +2055,35 @@ window.initCmpEvalViewer = async function(el) {
         // small-scale clouds (~0.02 surface) aren't over-sized; centerplane keeps absolute 0.018.
         const ptSize=profile.cameraMode==='wake'?profile.pointSize:Math.max(rEff*0.012,0.0002);
         panel.points=new THREE.Points(g,new THREE.PointsMaterial({size:ptSize,vertexColors:true,sizeAttenuation:true,transparent:true,opacity:0.85}));
-        // Zoom clamp scales with rEff — the mkPanel default [0.5,20] would re-shrink a
-        // 0.02-radius DrivAerML surface back to a 0.5-unit distance (a tiny speck).
-        panel.controls.minDistance=rEff*0.3; panel.controls.maxDistance=rEff*30;
-        panel.scene.add(panel.points);panel.controls.target.copy(c);
-        // Match the single-model (PC) eval viewer's per-dataset framing: body/default
-        // are RADIUS-RELATIVE (r*3.0 / r*2.6) so DrivAerML surface (~0.02) & volume
-        // (~0.43) AND DeepJEB (~1.0) all fill the panel — the old absolute distances
-        // only suited DeepJEB's scale and left DrivAerML a tiny speck. wake/centerplane
-        // stays absolute 5.8 (consistent coordinate scale). On the 240px less-landscape
-        // mobile panel, a 1.15x pull-back keeps anti-clip margin for wide cars/brackets
-        // without over-shrinking (the eased over-shrink-relief gesture).
-        const mob = isMobileCmpPred ? 1.15 : 1.0;
-        if(profile.cameraMode==='wake'){const ty=c.y*0.55,tx=c.x*1.5,wd=5.8*mob;panel.controls.target.set(tx,ty,c.z);panel.camera.position.set(tx+0.8,ty+wd*VIEW_ELEV_SIN,c.z+wd*VIEW_ELEV_COS);}else if(profile.cameraMode==='body'){const d=r*3.0*mob;panel.controls.target.set(c.x,c.y,c.z);panel.camera.position.set(c.x,c.y+d*VIEW_ELEV_SIN,c.z+d*VIEW_ELEV_COS);}else if(isVolume){const d=rEff*3.5*mob;panel.controls.target.set(volC.x,volC.y,volC.z);panel.camera.position.set(volC.x,volC.y+d*VIEW_ELEV_SIN,volC.z+d*VIEW_ELEV_COS);const vw=panel.renderer.domElement.width,vh=panel.renderer.domElement.height;panel.camera.setViewOffset(vw,vh,vw*0.02,0,vw,vh);}else{const d=r*2.6*mob;panel.camera.position.set(c.x,c.y+d*VIEW_ELEV_SIN,c.z+d*VIEW_ELEV_COS);const vw=panel.renderer.domElement.width,vh=panel.renderer.domElement.height;panel.camera.setViewOffset(vw,vh,vw*0.02,0,vw,vh);}
-        panel.controls.update();
+        panel.scene.add(panel.points);
+        ViewerControls.fieldCamera(panel, volC, rEff, isVolume ? 'volume' : profile.cameraMode, isMobileCmpPred);
+        rig.register(panel, side, r + c.distanceTo(panel.controls.target));
       }
-      // All three panels share turbo (default cmap) for direct cross-panel
-      // comparison of error magnitude against GT/Pred values.
-      setPtCloud(panels[0],gt,vmin,vmax);setPtCloud(panels[1],pred,vmin,vmax);setPtCloud(panels[2],error,0,errorScaleMax);
+      setPtCloud(panels[0], gt, vmin, vmax);
+      setPtCloud(panels[1], pred, vmin, vmax);
+      setPtCloud(panels[2], error, 0, errorScaleMax);
+      ViewerControls.inspect(panels, gt, pred);
+      // With an incomplete manifest, agree on one cap as soon as both
+      // models arrive. The first model remains usable if its peer fails.
+      root._errorMaps[side] = { max: errorScaleMax, paint(cap, shared) {
+        if (disposed) return;
+        const attr = panels[2].points.geometry.getAttribute('color');
+        attr.array.set(colorByField(error, 0, cap));
+        attr.needsUpdate = true;
+        ViewerControls.legend(el.querySelector('.field-legend'), vmin, vmax, cap, shared);
+      }};
+      const maps = Object.values(root._errorMaps);
+      const cap = Math.max(...maps.map(map => map.max));
+      maps.forEach(map => map.paint(cap, commonError || maps.length > 1));
 
       if(profile.hasCarMesh){
         const carPath=`output/pred3d_field/${model}/${ds}/${tk}/_car/${sizeCode}_${String(sampleIdx).padStart(2,'0')}.bin?v=${PAGE_CACHE_BUST}`;
-        try{const cr=await fetch(carPath);if(cr.ok){const cf=new Float32Array(await cr.arrayBuffer());for(let i=0;i<cf.length/3;i++){const t=cf[i*3+1];cf[i*3+1]=cf[i*3+2];cf[i*3+2]=t;}panels.forEach(p=>setCarMesh(p,cf));}}catch(e){}
+        try{const cr=await fetch(carPath);if(cr.ok){const cf=new Float32Array(await cr.arrayBuffer());if(disposed)return;for(let i=0;i<cf.length/3;i++){const t=cf[i*3+1];cf[i*3+1]=cf[i*3+2];cf[i*3+2]=t;}panels.forEach(p=>setCarMesh(p,cf));}}catch(e){}
       }else{panels.forEach(p=>setCarMesh(p,null));}
-      syncFrom(0);
+      if (disposed) return;
       const st=document.getElementById(`${id}-stats`);if(st)st.textContent=`MAE: ${formatSci(mae)}  RMSE: ${formatSci(rmse)}`;
     } catch(e) {
+      if (disposed) return;
       [gtW,prW,erW].forEach(c=>{c.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100%;color:rgba(255,255,255,0.4);font-size:10px;">Data N/A</div>`;});
     }
   }
@@ -2227,25 +2131,16 @@ window.initScalarShapeViewer3D = function(el, dataset, slot) {
 
   let pts = null;
   let animId = null;
-  let lastT = performance.now();
-  // ~0.6 rad/sec (about 5.5 sec per full revolution) — smooth, not dizzying.
-  const ROLL_SPEED = 0.9;
-  let rollEnabled = true;
+  let disposed = false;
   function animate() {
+    if (disposed) return;
     animId = requestAnimationFrame(animate);
-    const now = performance.now();
-    const dt = Math.min(0.05, (now - lastT) / 1000);
-    lastT = now;
-    if (pts && rollEnabled) pts.rotation.z += ROLL_SPEED * dt;   // Z-axis spin (wheel axle / bracket top-down)
     controls.update();
     renderer.render(scene, camera);
   }
   animate();
-  // Pause rotation while dragging so the user can inspect a static pose; resume
-  // on release to match the autoRotate-on-'end' convention used by the rest
-  // of the 3D viewers (3D gen / field pred).
-  controls.addEventListener('start', () => { rollEnabled = false; });
-  controls.addEventListener('end', () => { rollEnabled = true; });
+  // Static, repeatable plan views by default on the comparison page.
+  ViewerControls.touch(renderer.domElement);
 
   // Pause animation when off-screen to keep many cards cheap.
   if (!window._scalarShapeAnimObs) {
@@ -2264,6 +2159,17 @@ window.initScalarShapeViewer3D = function(el, dataset, slot) {
     get animId() { return animId; },
     pause() { if (animId) { cancelAnimationFrame(animId); animId = null; } },
     resume() { if (!animId) animate(); },
+    cleanup() {
+      disposed = true;
+      this.pause();
+      window._scalarShapeAnimObs?.unobserve(el);
+      ro.disconnect();
+      controls.dispose();
+      if (pts) { pts.geometry.dispose(); pts.material.dispose(); }
+      renderer.dispose();
+      renderer.forceContextLoss();
+      renderer.domElement.remove();
+    },
   };
 
   renderer.domElement.addEventListener('webglcontextlost', (e) => {
@@ -2287,6 +2193,7 @@ window.initScalarShapeViewer3D = function(el, dataset, slot) {
   fetch(binPath)
     .then(resp => resp.ok ? resp.arrayBuffer() : Promise.reject(new Error(`HTTP ${resp.status}`)))
     .then(buf => {
+      if (disposed) return;
       const positions = new Float32Array(buf);
       // Keep raw CAD coords (Z-up) for both — DeepWheel spins on its Z axle, the
       // DeepJEB bracket is viewed straight down its vertical Z axis (top / plan view)
@@ -2323,22 +2230,7 @@ window.initScalarShapeViewer3D = function(el, dataset, slot) {
         size: 0.016, vertexColors: true, sizeAttenuation: true, transparent: true, opacity: 0.75,
       }));
       scene.add(pts);
-      geom.computeBoundingBox();
-      geom.computeBoundingSphere();
-      const c = new THREE.Vector3();
-      geom.boundingBox.getCenter(c);
-      controls.target.copy(c);
-      camera.up.set(0, 1, 0);
-      if (isDeepWheel) {
-        // Dead-on back view (-Z): wheel inner face head-on, no elevation tilt.
-        camera.position.set(c.x, c.y, c.z - 2.6);
-      } else {
-        // DeepJEB: top / plan view — camera straight overhead on +Z looking down at
-        // the XY plane, distance scaled to the bracket radius so it fills the frame.
-        const radius = (geom.boundingSphere && geom.boundingSphere.radius) || 1;
-        camera.position.set(c.x, c.y, c.z + 2.8 * radius);
-      }
-      controls.update();
+      ViewerControls.scalarCamera(geom, camera, controls, isDeepWheel);
     })
     .catch(() => {
       el.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.35);font-size:10px;text-align:center;padding:8px;">Shape N/A</div>';
@@ -2352,14 +2244,6 @@ window.initScalarShapeViewer3D = function(el, dataset, slot) {
 // Both lifted from explorer.html and kept here as copies (explorer.html
 // retains its own copies for the per-model detail view).  Any future fix
 // must be applied to both locations.
-
-// Per-load cache-bust token appended to every fetch in this script so a
-// hard reload re-pulls JSON/PNGs instead of serving the stale cached copy.
-// explorer.html / benchmark.html define this for the same reason; analysis.html
-// was missing it, which made every loadScalarPredJson / loadScalarShapeManifest
-// throw "PAGE_CACHE_BUST is not defined" and break Disagreement / Distribution.
-// Stable per deploy — see explorer.html for rationale.
-const PAGE_CACHE_BUST = 'v20261130a';
 
 // ── 2D field prediction triptych painters (shared by detail + cmp views) ──
 // Error magnitude is unsigned (|pred - gt|, always ≥ 0), so a sequential
@@ -2454,58 +2338,13 @@ function _f2dPaintError(canvas, predGray, gtGray, W, H, errCap) {
   }
   ctx.putImageData(out, 0, 0);
 }
-function _f2dPercentile(arr, q) {
-  const sorted = Float32Array.from(arr).sort();
-  return sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
-}
-async function _f2dPaintCell(cell) {
-  const predUrl = `${cell.dataset.pred}?t=${PAGE_CACHE_BUST}`;
-  const gtUrl   = `${cell.dataset.gt}?t=${PAGE_CACHE_BUST}`;
-  let predImg, gtImg;
-  try {
-    [predImg, gtImg] = await Promise.all([_f2dLoadImage(predUrl), _f2dLoadImage(gtUrl)]);
-  } catch {
-    cell.querySelector('.f2d-triptych').style.opacity = '0.2';
-    cell.querySelector('.f2d-mae').textContent = 'N/A';
-    return;
-  }
-  let { gray: pGray, W, H } = _f2dImageToGray(predImg);
-  let { gray: gGray }       = _f2dImageToGray(gtImg);
-  // DeepJEB geometry is stored 90° off the canonical 2D-gen orientation (the
-  // scalar-shape gallery already rotates it CW); rotate the 2D-field tiles to match.
-  if (/deepjeb/i.test(cell.dataset.pred || '')) {
-    const rp = _f2dRot90CW(pGray, W, H), rg = _f2dRot90CW(gGray, W, H);
-    pGray = rp.gray; gGray = rg.gray; W = rp.W; H = rp.H;
-  }
-  let lo = Infinity, hi = -Infinity;
-  for (let i = 0; i < pGray.length; i++) {
-    if (pGray[i] < lo) lo = pGray[i]; if (pGray[i] > hi) hi = pGray[i];
-    if (gGray[i] < lo) lo = gGray[i]; if (gGray[i] > hi) hi = gGray[i];
-  }
-  const errs = new Float32Array(pGray.length);
-  let sumE = 0;
-  for (let i = 0; i < errs.length; i++) { errs[i] = Math.abs(pGray[i] - gGray[i]); sumE += errs[i]; }
-  const errCap = _f2dPercentile(errs, 0.95) || 1e-6;
-  const mae = sumE / errs.length;
-  _f2dPaintGrayscale(cell.querySelector('.f2d-gt-cv'),   gGray, W, H, lo, hi);
-  _f2dPaintGrayscale(cell.querySelector('.f2d-pred-cv'), pGray, W, H, lo, hi);
-  _f2dPaintError(cell.querySelector('.f2d-err-cv'), pGray, gGray, W, H, errCap);
-  cell.querySelector('.f2d-mae').textContent = `MAE ${mae.toFixed(3)}`;
+async function readFieldTile(path) {
+  const tile = _f2dImageToGray(await _f2dLoadImage(path + '?t=' + PAGE_CACHE_BUST));
+  return /deepjeb/i.test(path) ? _f2dRot90CW(tile.gray, tile.W, tile.H) : tile;
 }
 function initField2DCells(root) {
-  const cells = root.querySelectorAll('.f2d-cell');
-  if (!cells.length) return;
-  if (window._explorerF2DObserver) window._explorerF2DObserver.disconnect();
-  window._explorerF2DObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting && !e.target._f2dInited) {
-        e.target._f2dInited = true;
-        window._explorerF2DObserver.unobserve(e.target);
-        _f2dPaintCell(e.target);
-      }
-    });
-  }, { rootMargin: '300px' });
-  cells.forEach(c => window._explorerF2DObserver.observe(c));
+  window._explorerF2DObserver?.disconnect();
+  window._explorerF2DObserver = FieldScale.observe(root, readFieldTile, _f2dPaintGrayscale, _f2dPaintError);
 }
 
 
@@ -2667,7 +2506,7 @@ function initScalarShape3DCells(root) {
       return;
     }
     cells.forEach(el => {
-      if (!el._scalarShapeInit) {
+      if (el.isConnected && !el._scalarShapeInit) {
         el._scalarShapeInit = true;
         window.initScalarShapeViewer3D(el, el.dataset.dataset, parseInt(el.dataset.slot));
       }
@@ -2699,7 +2538,7 @@ const cmpState = {
   // channel's own BenchRank board. NOT used for AirfRANS, whose axis rides on
   // `dimension` because there it resolves to a Target Key (u/v).
   axis: null,
-  modelA: null, modelB: null, sortedModels: [], sampleIndex: 0,
+  preset: 'baseline', modelA: null, modelB: null, sortedModels: [], sampleIndex: 0,
   mode: 'qualitative',
 };
 let cmpAllSummary = [];
@@ -2710,12 +2549,12 @@ let cmpAllSummary = [];
 // last and overwrite cmpAllSummary with the wrong dimension's data. Bump on entry,
 // verify after the await. Mirrors applyFilters()'s _applyFiltersToken on benchmark.html.
 let _cmpLoadToken = 0;
+const beginComparison = latestRequest();
 let cmpFiltered = [];
 let cmpRadarChart = null;
 let cmpBarChart = null;
 // Sync registry for 3D Gen comparison viewers (shared with module script via window)
 window._cmpPcSyncGroups = {};
-window._cmpPcSyncLock = false;
 
 // chart.js is deferred (non-render-blocking): it executes after parsing but before
 // DOMContentLoaded. Every new Chart() runs in an async render path that fires after
@@ -2725,15 +2564,12 @@ document.addEventListener('DOMContentLoaded', () => {
   Chart.defaults.color = 'rgba(255,255,255,0.6)';
   Chart.defaults.borderColor = 'rgba(255,255,255,0.08)';
   Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
-  Chart.defaults.font.size = 11;
+  Chart.defaults.font.size = 12;
 });
 
 
 function cmpCategory() {
-  if (cmpState.task === 'prediction') {
-    return `dimension_${cmpState.dim}/prediction/${cmpState.outputType}`;
-  }
-  return `dimension_${cmpState.dim}/${cmpState.task}`;
+  return selectionCategory(cmpState);
 }
 
 function cmpHasLevel3Filter() {
@@ -2817,6 +2653,9 @@ async function cmpLoadData() {
   loadingEl.style.display = 'block';
   cmpHideSections();
   const myToken = ++_cmpLoadToken;
+  invalidateComparisonVisual();
+  beginComparison();
+  if (_analysisFetchAbort) _analysisFetchAbort.abort();
   let data;
   try {
     data = await loadSummaryMetrics(cmpCategory());
@@ -2832,7 +2671,7 @@ async function cmpLoadData() {
   cmpAllSummary = data;
   const opts = extractFilterOptions(cmpAllSummary);
   cmpRenderFilters(opts);
-  cmpApplyFilters();
+  await cmpApplyFilters();
 }
 
 function cmpHideSections() {
@@ -2851,6 +2690,16 @@ function cmpMakePills(containerId, items, activeVal, onClick) {
   ).join('');
 }
 
+// Numeric size links refer to the number of training examples. The same
+// number can mean different scales in different categories (e.g. 2D gen).
+function resolveComparisonScale(value, available, rows) {
+  const token = String(value ?? '').trim().toUpperCase();
+  const named = available.find(s => s.toUpperCase() === token || SCALE_MAP[s] === token);
+  if (named) return named;
+  const row = token && rows.find(r => Number(r['Data Size']) === Number(token));
+  return row && available.includes(row['Data Scale']) ? row['Data Scale'] : available[0] || null;
+}
+
 function cmpRenderFilters(opts) {
   const is1D = cmpState.dim === '1d';
 
@@ -2864,7 +2713,7 @@ function cmpRenderFilters(opts) {
   // only the Prediction pill renders for 1D to keep the category path valid.
   cmpMakePills('cmp-task-pills', is1D
     ? [{ value:'prediction', label:'Prediction' }]
-    : [{ value:'generation', label:'Generation' }, { value:'prediction', label:'Prediction' }],
+    : [{ value:'prediction', label:'Prediction' }, { value:'generation', label:'Generation' }],
     cmpState.task, 'cmpSetTask');
 
   // Output type sub-filter — only for Prediction. 1D has no field output, so it
@@ -2885,7 +2734,7 @@ function cmpRenderFilters(opts) {
   // Size
   const scaleOrder = ['Extra Large','Large','Medium','Small'];
   const available = scaleOrder.filter(s => opts.scales.includes(s));
-  if (!cmpState.dataScale && available.length) cmpState.dataScale = available[0];
+  cmpState.dataScale = resolveComparisonScale(cmpState.dataScale, available, cmpAllSummary);
   const scaleToSize = {};
   cmpAllSummary.forEach(r => { scaleToSize[r['Data Scale']] = Math.round(r['Data Size']); });
   cmpMakePills('cmp-size-pills', available.map(s => ({
@@ -3003,13 +2852,16 @@ window.cmpSetDim = function(v, btn) {
   cmpState.dataScale = null; cmpState.umbrella = null; cmpState.target = null;
   cmpState.dataset = null; cmpState.targetKey = null; cmpState.dimension = null; cmpState.axis = null;
   cmpState.modelA = null; cmpState.modelB = null;
+  if (cmpState.preset === 'custom') cmpState.preset = 'baseline';
   cmpLoadData();
 };
 window.cmpSetTask = function(v, btn) {
   cmpState.task = v; cmpState.outputType = 'field';
+  normalizeTaskSelection(cmpState);
   cmpState.dataScale = null; cmpState.umbrella = null; cmpState.target = null;
   cmpState.dataset = null; cmpState.targetKey = null; cmpState.dimension = null; cmpState.axis = null;
   cmpState.modelA = null; cmpState.modelB = null;
+  if (cmpState.preset === 'custom') cmpState.preset = 'baseline';
   cmpLoadData();
 };
 window.cmpSetOutput = function(v, btn) {
@@ -3017,6 +2869,7 @@ window.cmpSetOutput = function(v, btn) {
   cmpState.dataScale = null; cmpState.umbrella = null; cmpState.target = null;
   cmpState.dataset = null; cmpState.targetKey = null; cmpState.dimension = null; cmpState.axis = null;
   cmpState.modelA = null; cmpState.modelB = null;
+  if (cmpState.preset === 'custom') cmpState.preset = 'baseline';
   cmpLoadData();
 };
 window.cmpSetSize = function(v, btn) {
@@ -3075,7 +2928,7 @@ function cmpSyncUmbrellaFromDataset() {
     const CH2CA = { u: ['velocity', 'x'], v: ['velocity', 'y'], p_over_rho: ['pressure', null], nu_t: ['turbulence', null] };
     const ca = CH2CA[cmpState.targetKey];
     if (ca) { cmpState.target = ca[0]; cmpState.dimension = ca[1]; }
-    else if (!cmpState.target) { cmpState.target = 'velocity'; cmpState.dimension = cmpState.dimension || 'x'; }
+    else if (!cmpState.target) { cmpState.target = 'pressure'; cmpState.dimension = null; }
     return;
   }
   const tg = cmpTargetsForUmbrella(cmpState.umbrella)
@@ -3145,7 +2998,95 @@ async function cmpLoadScopedLeaderboard(size) {
   return null;
 }
 
+// Baselines are simple reference architectures in each task's model pool.
+function cmpBaseline({dim, task, outputType, dataset}) {
+  if (dim === '1d') return dataset?.startsWith('cmapss') ? 'lstm_rul' : 'ridge';
+  if (task === 'generation') return dim === '3d' ? 'gan3d' : 'gan';
+  if (dim === '3d') return outputType === 'field' ? 'pointnet' : 'pointnet_scalar';
+  return outputType === 'field' ? 'unet_simple' : 'simplecnn';
+}
+
+function cmpRankedModels(rows, models) {
+  return rows.filter(r => models.includes(r.Model) && Number(r.Rank) > 0)
+    .sort((a,b) => Number(a.Rank) - Number(b.Rank))
+    .map(r => r.Model);
+}
+
+function cmpChoosePair(state, quality, efficiency) {
+  const models = state.sortedModels;
+  const first = quality[0], baseline = cmpBaseline(state);
+  const efficient = efficiency.find(m => m !== first);
+  const available = quality.length >= 2;
+  const canCompareEfficiency = available && !!efficient;
+  let preset = state.preset;
+  let note;
+  let a = first, b = quality[1];
+  if (preset === 'custom' && !models.includes(state.modelA) && !models.includes(state.modelB)) {
+    preset = 'baseline';
+  }
+  if (!available || (preset === 'efficiency' && !canCompareEfficiency)) {
+    note = !available ? 'Fewer than two ranked models. Choose manually.' :
+      'No distinct Quality + Efficiency result. Choose manually.';
+    preset = 'custom';
+  }
+  if (preset === 'baseline') {
+    if (quality.includes(baseline) && baseline !== first) {
+      b = baseline;
+      note = 'Quality winner vs ' + displayModelName(baseline) + ' baseline';
+    } else {
+      note = displayModelName(baseline) + (first === baseline ? ' ranks first' : ' is unranked') +
+        '. Showing the top two by Quality.';
+    }
+  } else if (preset === 'efficiency') {
+    b = efficient;
+    note = efficiency[0] === first
+      ? 'Same winner on both boards. B is second by Quality + Efficiency.'
+      : 'A leads Quality. B leads Quality + Efficiency.';
+  } else if (preset === 'extremes') {
+    b = quality[quality.length - 1];
+    note = 'Highest vs lowest Quality rank';
+  } else if (preset === 'top2') {
+    note = 'First vs second by Quality';
+  } else {
+    const keepB = models.includes(state.modelB) ? state.modelB : null;
+    a = models.includes(state.modelA) ? state.modelA : models.find(m => m !== keepB) || models[0];
+    b = keepB && keepB !== a ? keepB : models.find(m => m !== a) || a;
+    note = note || 'Choose any two models below.';
+  }
+  return {preset, a: a || null, b: b || null, note, available, canCompareEfficiency};
+}
+
+let cmpRanks = { quality: [], efficiency: [] };
+function cmpApplyPreset() {
+  const pair = cmpChoosePair(cmpState, cmpRanks.quality, cmpRanks.efficiency);
+  cmpState.preset = pair.preset;
+  cmpState.modelA = pair.a;
+  cmpState.modelB = pair.b;
+  const control = document.getElementById('cmp-preset');
+  control.value = pair.preset;
+  for (const option of control.options) {
+    option.disabled = option.value === 'efficiency' ? !pair.canCompareEfficiency
+      : option.value !== 'custom' && !pair.available;
+  }
+  document.getElementById('cmp-preset-note').textContent =
+    (SCALE_MAP[cmpState.dataScale] || cmpState.dataScale) + ' · ' + pair.note;
+}
+
+window.cmpSetPreset = function(preset) {
+  cmpState.preset = preset;
+  cmpApplyPreset();
+  cmpRefreshPair();
+};
+
 async function cmpApplyFilters() {
+  const isCurrent = beginComparison();
+  invalidateComparisonVisual();
+  const sampleScope = [cmpCategory(), cmpState.dataset, cmpState.dataScale].join('/');
+  if (cmpState.sampleScope !== sampleScope) {
+    cmpState.sampleScope = sampleScope;
+    cmpState.sampleIndex = 0;
+  }
+  if (_analysisFetchAbort) _analysisFetchAbort.abort();
   // AirfRANS: the Target pill is the physical component (velocity/pressure/
   // turbulence) and the Axis pill is velocity's axis (x/y). Resolve them to the
   // concrete channel Target Key (u/v/p_over_rho/nu_t) via the shared
@@ -3170,34 +3111,22 @@ async function cmpApplyFilters() {
     if (cmpHasAxisFilter() && cmpState.axis) filters.axis = cmpState.axis;
   }
   cmpFiltered = filterSummaryData(cmpAllSummary, filters);
-  let models = [...new Set(cmpFiltered.map(r => r['Model Name']))];
-
-  // Sort models by BenchRank rank for the CURRENT scope (XL size), so the model pill
-  // order — and with it the default widest-gap A/B pick — reflects the axis/component
-  // actually selected rather than one category-wide ordering.
-  try {
-    const lb = await cmpLoadScopedLeaderboard('XL');
-    if (lb && lb.length) {
-      const rankMap = {};
-      lb.forEach(r => { rankMap[r['Model']] = parseInt(r['Rank']) || 999; });
-      models.sort((a, b) => (rankMap[a] || 999) - (rankMap[b] || 999));
-    } else {
-      models.sort();
-    }
-  } catch(e) {
-    models.sort();
-  }
-
-  // Default Model A / B picks: first vs last in the sorted list so the
-  // cold-load comparison spans the widest gap (top-ranked vs bottom-ranked
-  // by Total Score) — gives the head-to-head view its most striking framing.
-  if (!cmpState.modelA || !models.includes(cmpState.modelA)) cmpState.modelA = models[0] || null;
-  if (!cmpState.modelB || !models.includes(cmpState.modelB)) cmpState.modelB = models[models.length - 1] || models[0] || null;
-  if (cmpState.modelA === cmpState.modelB && models.length > 1) {
-    cmpState.modelB = models.find(m => m !== cmpState.modelA) || models[0];
-  }
-  cmpState.sortedModels = models;
-  cmpRenderModelPills(models);
+  const models = [...new Set(cmpFiltered.map(r => r['Model Name']))];
+  // Use the selected problem and size for both boards. Never substitute an
+  // aggregate or XL ranking for a missing problem-specific comparison.
+  const [ds, tk, comp, ax] = cmpBoardScope();
+  const size = SCALE_MAP[cmpState.dataScale];
+  const ranked = branch => loadLeaderboard(cmpCategory(), size, ds, tk, comp, branch, ax)
+    .then(rows => cmpRankedModels(rows, models)).catch(() => []);
+  const [quality, efficiency] = await Promise.all([
+    ranked(BRANCH_QUALITY), ranked(BRANCH_QUALITY_EFFICIENCY)
+  ]);
+  if (!isCurrent()) return;
+  cmpRanks = {quality, efficiency};
+  const unranked = models.filter(m => !quality.includes(m)).sort();
+  cmpState.sortedModels = [...quality, ...unranked];
+  cmpApplyPreset();
+  cmpRenderModelPills(cmpState.sortedModels);
   document.getElementById('cmp-loading').style.display = 'none';
   cmpRenderAll();
   ieSync();
@@ -3227,6 +3156,12 @@ window.cmpSelectModel = function(side, model) {
     if (cmpState.modelA === model && cmpState.sortedModels.length > 1)
       cmpState.modelA = cmpState.sortedModels.find(m => m !== model) || cmpState.modelA;
   }
+  cmpState.preset = 'custom';
+  cmpApplyPreset();
+  cmpRefreshPair();
+};
+
+function cmpRefreshPair() {
   cmpRenderModelPills(cmpState.sortedModels);
   cmpRenderAll();
   // cmpRenderAll only updates Mathematical / Qualitative. The non-cmp tabs
@@ -3235,7 +3170,7 @@ window.cmpSelectModel = function(side, model) {
   // chart's Model A/B lines actually track the picker.
   if (typeof analysisRefreshActiveCategory === 'function') analysisRefreshActiveCategory();
   if (typeof ieSync === 'function') ieSync();
-};
+}
 
 function cmpSamplesPerPage() {
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
@@ -3257,33 +3192,46 @@ function cmpSamplesPerPage() {
 }
 
 function cmpTotalSamples() {
-  if (cmpState.task !== 'prediction') return 12;
+  if (cmpState.dim === '1d') return 0;  // Calibration uses the whole test set.
+  if (cmpState.task !== 'prediction' || cmpState.dim !== '3d' || cmpState.outputType !== 'field') return 12;
   const dataSize = Math.round((cmpFiltered[0] || {})['Data Size'] || 0);
-  if (!cmpState.dataset || !cmpState.targetKey || !dataSize) return 12;
-  const sizeCode = getEval3DSizeCode(dataSize);
-  return getEval3DRepresentativeSamples(cmpState.dataset, cmpState.targetKey, sizeCode).length || 12;
+  const target = componentBinToken(cmpState.dataset, cmpState.dimension);
+  if (!target || !dataSize) return 12;
+  return getEval3DRepresentativeSamples(cmpState.dataset, target, getEval3DSizeCode(dataSize)).length;
 }
 
-function cmpPrevSample() {
-  const step = cmpSamplesPerPage();
-  if (cmpState.sampleIndex >= step) { cmpState.sampleIndex -= step; cmpRenderVisual(); }
-  cmpUpdateSampleBtnStates();
+function cmpPageStart(index, step, total) {
+  const slot = Math.min(Math.max(0, index), Math.max(0, total - 1));
+  return Math.floor(slot / step) * step;
 }
-function cmpNextSample() {
-  const step = cmpSamplesPerPage();
-  if (cmpState.sampleIndex + step < cmpTotalSamples()) {
-    cmpState.sampleIndex += step;
-    cmpRenderVisual();
-  }
-  cmpUpdateSampleBtnStates();
+
+function cmpMoveSamples(direction) {
+  const total = cmpTotalSamples(), step = cmpSamplesPerPage();
+  const next = cmpPageStart(cmpState.sampleIndex, step, total) + direction * step;
+  if (next < 0 || next >= total) return;
+  cmpState.sampleIndex = next;
+  cmpRenderVisual();
 }
-function cmpUpdateSampleBtnStates() {
-  const step = cmpSamplesPerPage();
+
+function cmpPrevSample() { cmpMoveSamples(-1); }
+function cmpNextSample() { cmpMoveSamples(1); }
+
+function cmpRenderSampleNav() {
+  const step = cmpSamplesPerPage(), total = cmpTotalSamples();
+  const start = cmpState.sampleIndex = cmpPageStart(cmpState.sampleIndex, step, total);
+  const end = Math.min(start + step, total);
   const nav = document.getElementById('cmp-sample-nav');
-  if (!nav) return;
-  const btns = nav.querySelectorAll('.filter-pill');
-  if (btns[0]) btns[0].classList.toggle('pill-disabled', cmpState.sampleIndex < step);
-  if (btns[1]) btns[1].classList.toggle('pill-disabled', cmpState.sampleIndex + step >= cmpTotalSamples());
+  nav.style.display = total > step ? 'flex' : 'none';
+  document.getElementById('cmp-visual-guide').textContent = cmpState.dim === '1d'
+    ? 'Both models are evaluated on the full test set. Compare their predictions across actual value ranges.'
+    : total > step ? 'Use the arrows to step through the two models’ results side by side.'
+    : 'Compare both models’ results side by side.';
+  document.getElementById('cmp-sample-idx').textContent = total === 0 ? ''
+    : end === start + 1 ? '#' + start : '#' + start + '–' + (end - 1);
+  nav.querySelectorAll('button').forEach((button, index) => {
+    button.disabled = index === 0 ? start === 0 : end >= total;
+    button.classList.toggle('pill-disabled', button.disabled);
+  });
 }
 
 // ── Render all comparison sections ──
@@ -3300,8 +3248,7 @@ function cmpModelRow(model, rows) {
   const out = { ...src[0] };
   Object.keys(out).forEach(col => {
     if (!/[↑↓]/.test(col)) return;                       // metric columns only
-    const nums = src.map(r => parseFloat(r[col])).filter(v => !isNaN(v));
-    if (nums.length) out[col] = nums.reduce((a, b) => a + b, 0) / nums.length;
+    out[col] = meanMetric(src, col);
   });
   if ('Axis' in out) out['Axis'] = '';                   // component-level, not one axis
   return out;
@@ -3322,7 +3269,7 @@ function cmpRenderAll() {
   if (!rowA || !rowB) { cmpHideSections(); return; }
 
   // Mathematical branch — qualitative was routed earlier.
-  const headers = Object.keys(rowA);
+  const headers = measuredMetrics(getSummaryMetricColumns(Object.keys(rowA)).allMetrics, [rowA], [rowB]);
   const { allMetrics, qualityMetrics } = getSummaryMetricColumns(headers);
   const groups = groupMetricsByCategory(allMetrics, cmpState.dim, cmpState.task);
   // Normalize radar/bar against component-level rows (axis-aggregated) so the
@@ -3359,7 +3306,7 @@ function cmpRenderSummary(rowA, rowB, metrics) {
   let wA = 0, wB = 0, ties = 0;
   metrics.forEach(m => {
     const vA = parseFloat(rowA[m]), vB = parseFloat(rowB[m]);
-    if (isNaN(vA) || isNaN(vB)) { ties++; return; }
+    if (!Number.isFinite(vA) || !Number.isFinite(vB)) return;
     const higher = isHigherBetter(m);
     if (vA === vB) ties++;
     else if ((higher && vA > vB) || (!higher && vA < vB)) wA++;
@@ -3370,7 +3317,7 @@ function cmpRenderSummary(rowA, rowB, metrics) {
     <div class="cmp-card" style="border-color:rgba(56,189,248,0.2);"><div class="cmp-card-value" style="color:#38bdf8;">${wA}</div><div class="cmp-card-label">${nA} Wins</div></div>
     <div class="cmp-card"><div class="cmp-card-value" style="color:rgba(255,255,255,0.3);">${ties}</div><div class="cmp-card-label">Tie</div></div>
     <div class="cmp-card" style="border-color:rgba(244,114,182,0.2);"><div class="cmp-card-value" style="color:#f472b6;">${wB}</div><div class="cmp-card-label">${nB} Wins</div></div>
-    <div class="cmp-card"><div class="cmp-card-value" style="color:rgba(255,255,255,0.6);">${metrics.length}</div><div class="cmp-card-label">Total Metrics</div></div>
+    <div class="cmp-card"><div class="cmp-card-value" style="color:rgba(255,255,255,0.6);">${wA + wB + ties}</div><div class="cmp-card-label">Total Metrics</div></div>
   `;
   document.getElementById('cmp-summary').style.display = 'block';
 }
@@ -3396,8 +3343,8 @@ function cmpRenderRadar(rowA, rowB, qm, ranges) {
       // Chart.js defaults to 1000 ms; cut it so the radar polygon lands close
       // to the cascade's reveal time (the wrapping div fades in at ~140 ms).
       animation: { duration: 350 },
-      plugins:{ legend:{ labels:{ font:{size:11}, boxWidth:14, padding:12 } } },
-      scales:{ r:{ min:0, max:1, ticks:{display:false,stepSize:0.25}, grid:{color:'rgba(255,255,255,0.07)'}, angleLines:{color:'rgba(255,255,255,0.07)'}, pointLabels:{font:{size:9},color:'rgba(255,255,255,0.55)'} } },
+      plugins:{ legend:{ labels:{ font:{size:12}, boxWidth:14, padding:12 } } },
+      scales:{ r:{ min:0, max:1, ticks:{display:false,stepSize:0.25}, grid:{color:'rgba(255,255,255,0.07)'}, angleLines:{color:'rgba(255,255,255,0.07)'}, pointLabels:{font:{size:12},color:'#b0b0b0'} } },
     },
   });
   document.getElementById('cmp-radar-section').style.display = 'block';
@@ -3478,10 +3425,10 @@ function cmpRenderBarChart(rowA, rowB, metrics, ranges) {
     options: {
       responsive:true, maintainAspectRatio:false,
       animation: { duration: 350 },
-      plugins:{ legend:{labels:{font:{size:10},boxWidth:12,padding:10}}, tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${(ctx.raw*100).toFixed(1)}%`}} },
+      plugins:{ legend:{labels:{font:{size:12},boxWidth:12,padding:10}}, tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${(ctx.raw*100).toFixed(1)}%`}} },
       scales:{
         x:{grid:{display:false},ticks:{font:{size:8},maxRotation:45}},
-        y:{min:0,max:1,grid:{color:'rgba(255,255,255,0.05)'},ticks:{callback:v=>(v*100).toFixed(0)+'%',font:{size:9}},title:{display:true,text:'Normalized (best=100%)',font:{size:9},color:'rgba(255,255,255,0.4)'}},
+        y:{min:0,max:1,grid:{color:'rgba(255,255,255,0.05)'},ticks:{callback:v=>(v*100).toFixed(0)+'%',font:{size:12}},title:{display:true,text:'Normalized (best=100%)',font:{size:12},color:'#b0b0b0'}},
       },
     },
   });
@@ -3490,11 +3437,15 @@ function cmpRenderBarChart(rowA, rowB, metrics, ranges) {
 
 // ── Visual Inference Comparison ──
 function cmpRenderVisual() {
+  _disposeCmpThreeJs();
+  if (_analysisPrevCat && _analysisPrevCat !== 'qualitative') return;
   const section = document.getElementById('cmp-visual-section');
   // No silent return when Model A/B haven't been picked — show a clear
   // empty-state with sketch so users on the Qualitative tab understand the
   // requirement (matches Trajectory/Disagreement/Distribution conventions).
   if (!cmpState.modelA || !cmpState.modelB) {
+    document.getElementById('cmp-sample-nav').style.display = 'none';
+    document.getElementById('cmp-visual-guide').textContent = '';
     section.style.display = 'block';
     const container = document.getElementById('cmp-visual-content');
     if (container) container.innerHTML = _analysisEmptyState('Qualitative',
@@ -3503,26 +3454,7 @@ function cmpRenderVisual() {
     return;
   }
   section.style.display = 'block';
-  const nSamples = cmpSamplesPerPage();
-  const totalSamples = cmpTotalSamples();
-  cmpState.sampleIndex = Math.min(cmpState.sampleIndex, Math.max(0, totalSamples - nSamples));
-  const startIdx = cmpState.sampleIndex;
-  const nav = document.getElementById('cmp-sample-nav');
-  // 2D generation packs all 12 samples per page → nav not needed.
-  // 2D field prediction shows 1 sample per page (per cmpSamplesPerPage) → nav must remain.
-  // Also hide whenever the page already covers every sample (single-page) so
-  // we don't show a stranded "#0" pill that can't paginate.
-  const hideNav = (cmpState.dim === '2d' && cmpState.task !== 'prediction')
-                  || (totalSamples <= nSamples);
-  if (hideNav) {
-    nav.style.display = 'none';
-  } else {
-    nav.style.display = 'flex';
-    // Show range whenever multiple samples are on screen — scalar prediction
-    // now uses count=2, so the nav badge must reflect the page span.
-    document.getElementById('cmp-sample-idx').textContent =
-      nSamples === 1 ? `#${startIdx}` : `#${startIdx}–${startIdx + nSamples - 1}`;
-  }
+  cmpRenderSampleNav();
 
   const label = cmpState.task==='prediction'?'Predicted Results':'Generated Results';
   const labelEl = document.getElementById('cmp-visual-label');
@@ -3530,8 +3462,6 @@ function cmpRenderVisual() {
   // Domain-aware label color
   const domainColor = cmpState.dim === '2d' ? '#22c55e' : cmpState.task === 'prediction' ? '#38bdf8' : '#9961FF';
   labelEl.style.color = domainColor;
-
-  cmpUpdateSampleBtnStates();
 
   const container = document.getElementById('cmp-visual-content');
   try {
@@ -3573,13 +3503,9 @@ function cmpRender2DPred(container) {
   // image dirs (.../displacement/, .../stress/); key by the selected Component
   // (cmpState.dimension), defaulting to the row's Component. Per-target fields (AirfRANS
   // u/v/p/nu_t; depth/darcy) have a BLANK Component → key by Target Key exactly as before.
-  const hasComp = !!(rowA['Component'] || rowB['Component']);
-  const tk = hasComp
-    ? (cmpState.dimension || rowA['Component'] || rowB['Component'])
-    : (rowA['Target Key'] || rowB['Target Key'] || 'depth');
-  const bA = `output/pred2d_field/${cmpState.modelA}/${ds}/${tk}/${sA}`;
-  const bB = `output/pred2d_field/${cmpState.modelB}/${ds}/${tk}/${sB}`;
-  const gt = `output/pred2d_field/_gt/${ds}/${tk}`;
+  const tk = fieldImageKey(rowA);
+  const { pred: bA, gt } = fieldImagePaths(cmpState.modelA, ds, tk, sA);
+  const { pred: bB } = fieldImagePaths(cmpState.modelB, ds, tk, sB);
   const nA = displayModelName(cmpState.modelA), nB = displayModelName(cmpState.modelB);
   const idx = String(cmpState.sampleIndex).padStart(5, '0');
 
@@ -3588,7 +3514,7 @@ function cmpRender2DPred(container) {
   // the 128 px detail-view default.
   function buildHalf(modelName, color, basePath, sizeN) {
     return `<div class="cmp-half">
-      <div style="font-size:11px;font-weight:700;color:${color};margin-bottom:6px;">${modelName} · N=${sizeN} · ${tk}</div>
+      <div style="font-size:12px;font-weight:700;color:${color};margin-bottom:6px;">${modelName} · N=${sizeN} · ${tk}</div>
       <div class="f2d-cell f2d-cell-cmp"
         data-pred="${basePath}/img_${idx}.png"
         data-gt="${gt}/img_${idx}.png">
@@ -3614,7 +3540,7 @@ function cmpRender2DPred(container) {
       <div class="f2d-legend-bar f2d-legend-turbo"></div>
       <div class="f2d-legend-labels"><span>0</span><span>p95</span></div>
     </div>
-    <div class="f2d-legend-note">Rendered with the turbo colormap over the per-cell GT/Pred union range (unified with the 3D-field viewer); error capped at the 95th-percentile |Δ|.</div>
+    <div class="f2d-legend-note">${FieldScale.note}</div>
   </div>`;
 
   container.innerHTML = html;
@@ -3627,6 +3553,7 @@ function cmpRender2DPred(container) {
 // (per-model row, count=1 cell per nav step), so user can step through the 12
 
 async function cmpRenderScalar(container) {
+  const revision = container._revision;
   const ds = cmpState.dataset, tk = cmpState.targetKey;
   if (!ds || !tk) {
     container.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);">Select dataset and target key</div>';
@@ -3635,7 +3562,7 @@ async function cmpRenderScalar(container) {
   // 1D tabular/timeseries datasets have no spatial input shape (no `_shapes`). Show
   // the A/B calibration ribbon instead — GT line + both models' predictions overlaid
   // (cyan A / pink B), the same shared view as the benchmark gallery + explorer.
-  if (cmpState.dim === '1d') { return cmpRender1DRibbon(container, ds, tk); }
+  if (cmpState.dim === '1d') { return cmpRender1DRibbon(container, ds, tk, revision); }
   const rowA = cmpFiltered.find(r => r['Model Name'] === cmpState.modelA);
   const rowB = cmpFiltered.find(r => r['Model Name'] === cmpState.modelB);
   if (!rowA || !rowB) { container.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);">No data</div>'; return; }
@@ -3660,6 +3587,7 @@ async function cmpRenderScalar(container) {
     loadScalarPredJson(cmpState.modelA, sA, assetDs),
     loadScalarPredJson(cmpState.modelB, sB, assetDs),
   ]);
+  if (revision !== container._revision) return;
   if (!manifest) {
     container.innerHTML = `<div style="padding:20px;color:rgba(255,255,255,0.4);font-size:13px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
       Per-sample shapes not exported yet — run <code style="background:rgba(255,255,255,0.06);padding:1px 6px;border-radius:1px;">python websites/scripts/convert_pred_scalar_shapes.py</code>
@@ -3688,7 +3616,7 @@ async function cmpRenderScalar(container) {
       cards.push(scalarBuildCard(slot, scalarBuildShapeHTML(assetDs, slot), gtVal, predVal, range, color));
     }
     return `<div class="cmp-half">
-      <div style="font-size:11px;font-weight:700;color:${color};margin-bottom:6px;">${modelName} · N=${sizeN} · ${componentLabel(tkKey)}</div>
+      <div style="font-size:12px;font-weight:700;color:${color};margin-bottom:6px;">${modelName} · N=${sizeN} · ${componentLabel(tkKey)}</div>
       <div style="display:flex;flex-direction:column;gap:10px;">${cards.join('')}</div>
     </div>`;
   }
@@ -3698,7 +3626,7 @@ async function cmpRenderScalar(container) {
   // multi-sample page, list the slot range instead.
   const lastSlot = Math.min(startSlot + count - 1, total - 1);
   const slotLabel = lastSlot === startSlot ? `#${startSlot}` : `#${startSlot}–${lastSlot}`;
-  html += `<div style="margin-top:10px;font-size:10px;color:rgba(255,255,255,0.35);text-align:center;">
+  html += `<div style="margin-top:10px;font-size:12px;color:var(--text-tertiary);text-align:center;">
     Showing samples ${slotLabel} of ${total}. Axis spans the dataset's 5–95th percentile of ${componentLabel(tkKey)}. Hollow ring = GT, filled dot = prediction.
   </div>`;
   container.innerHTML = html;
@@ -3709,7 +3637,7 @@ async function cmpRenderScalar(container) {
 // (monotone green reference line) with Model A (cyan) + Model B (pink) predictions
 // overlaid on the SAME axis — direct head-to-head of where each model deviates.
 // Uses the shared drawer (viz-common.js) so it matches the benchmark + explorer view.
-async function cmpRender1DRibbon(container, ds, tk) {
+async function cmpRender1DRibbon(container, ds, tk, revision) {
   const ma = cmpState.modelA, mb = cmpState.modelB;
   const rowA = cmpFiltered.find(r => r['Model Name'] === ma);
   const rowB = cmpFiltered.find(r => r['Model Name'] === mb);
@@ -3722,6 +3650,7 @@ async function cmpRender1DRibbon(container, ds, tk) {
     loadScalarPredJson(ma, sA, ds),
     loadScalarPredJson(mb, sB, ds),
   ]);
+  if (revision !== container._revision) return;
   const pick = (p) => p && p.targets && (p.targets[tk] || p.targets[Object.keys(p.targets)[0]]);
   const tA = pick(predA), tB = pick(predB);
   if (!tA || !tB || !tA.gt || !tB.pred) {
@@ -3738,17 +3667,16 @@ async function cmpRender1DRibbon(container, ds, tk) {
   container.innerHTML = `
     <div class="glass" style="padding:16px 20px; margin-top:14px;">
       <div class="section-label section-label-purple" style="margin-bottom:10px;">Predicted vs actual — A/B head-to-head</div>
-      <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:10px; font-size:11px;">
+      <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:10px; font-size:12px;">
         <span><span style="color:#38bdf8; font-weight:700;">${nA}</span> <span style="color:var(--text-muted);">R² ${fmt(stA.r2)} · MAE ${fmt(stA.mae)} · N=${sA}</span></span>
         <span><span style="color:#f472b6; font-weight:700;">${nB}</span> <span style="color:var(--text-muted);">R² ${fmt(stB.r2)} · MAE ${fmt(stB.mae)} · N=${sB}</span></span>
       </div>
       <div style="position:relative; height:380px; background:rgba(0,0,0,0.25); padding:8px;"><canvas id="cmp-1d-ribbon"></canvas></div>
-      <div style="margin-top:8px; font-size:10px; color:rgba(255,255,255,0.35); text-align:center;">
+      <div style="margin-top:8px; font-size:12px; color:var(--text-tertiary); text-align:center;">
         Predicted vs actual — each model's median prediction + P25–P75 band across ${xLbl} bins, vs the dashed y = x diagonal. The curve riding the diagonal is the better model; bending below it = under-prediction.
       </div>
     </div>`;
 
-  if (window._cmp1dRibbon) { try { window._cmp1dRibbon.destroy(); } catch (e) {} }
   window._cmp1dRibbon = buildScalar1DCalib(document.getElementById('cmp-1d-ribbon'), {
     gt: tA.gt,
     series: [
@@ -3771,10 +3699,10 @@ function cmpRender2D(container) {
   const nA=displayModelName(cmpState.modelA), nB=displayModelName(cmpState.modelB);
   const count = cmpSamplesPerPage();
   let html='<div class="cmp-grid">';
-  html += `<div class="cmp-half"><div style="font-size:11px;font-weight:700;color:#38bdf8;margin-bottom:6px;">${nA}</div><div class="cmp-img-row">`;
+  html += `<div class="cmp-half"><div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;">${nA}</div><div class="cmp-img-row">`;
   for (let i=0;i<count;i++) { const idx=String(cmpState.sampleIndex+i).padStart(5,'0'); html+=`<img src="${bA}/img_${idx}.png?t=${PAGE_CACHE_BUST}" onerror="this.style.opacity='0.2'" loading="lazy">`; }
   html += '</div></div>';
-  html += `<div class="cmp-half"><div style="font-size:11px;font-weight:700;color:#f472b6;margin-bottom:6px;">${nB}</div><div class="cmp-img-row">`;
+  html += `<div class="cmp-half"><div style="font-size:12px;font-weight:700;color:#f472b6;margin-bottom:6px;">${nB}</div><div class="cmp-img-row">`;
   for (let i=0;i<count;i++) { const idx=String(cmpState.sampleIndex+i).padStart(5,'0'); html+=`<img src="${bB}/img_${idx}.png?t=${PAGE_CACHE_BUST}" onerror="this.style.opacity='0.2'" loading="lazy">`; }
   html += '</div></div></div>';
   container.innerHTML = html;
@@ -3793,7 +3721,7 @@ function cmpRender3DGen(container) {
   const count = cmpSamplesPerPage();
   let html = '<div class="cmp-grid">';
   // Model A
-  html += `<div class="cmp-half"><div style="font-size:11px;font-weight:700;color:#38bdf8;margin-bottom:6px;">${nA}</div><div style="display:flex;flex-direction:column;gap:8px;">`;
+  html += `<div class="cmp-half"><div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;">${nA}</div><div style="display:flex;flex-direction:column;gap:8px;">`;
   for (let i=0;i<count;i++) {
     const s = cmpState.sampleIndex + i;
     html += `<div id="cmp-pc-a-s${s}" class="cmp-pc-viewer" data-model="${cmpState.modelA}" data-size="${sA}" data-dataset="${ds}" data-sample="${s}" data-side="a" style="width:100%;min-height:200px;background:var(--bg-deep);border-radius:0;display:flex;align-items:center;justify-content:center;">
@@ -3801,7 +3729,7 @@ function cmpRender3DGen(container) {
   }
   html += '</div></div>';
   // Model B
-  html += `<div class="cmp-half"><div style="font-size:11px;font-weight:700;color:#f472b6;margin-bottom:6px;">${nB}</div><div style="display:flex;flex-direction:column;gap:8px;">`;
+  html += `<div class="cmp-half"><div style="font-size:12px;font-weight:700;color:#f472b6;margin-bottom:6px;">${nB}</div><div style="display:flex;flex-direction:column;gap:8px;">`;
   for (let i=0;i<count;i++) {
     const s = cmpState.sampleIndex + i;
     html += `<div id="cmp-pc-b-s${s}" class="cmp-pc-viewer" data-model="${cmpState.modelB}" data-size="${sB}" data-dataset="${ds}" data-sample="${s}" data-side="b" style="width:100%;min-height:200px;background:var(--bg-deep);border-radius:0;display:flex;align-items:center;justify-content:center;">
@@ -3809,6 +3737,7 @@ function cmpRender3DGen(container) {
   }
   html += '</div></div></div>';
   container.innerHTML = html;
+  container._rig = ViewerControls.comparison(container, container._previousCamera);
 
   // Lazy init
   if (window._cmpPcObs) window._cmpPcObs.disconnect();
@@ -3845,7 +3774,9 @@ function cmpRender3DGen(container) {
 
   // Fallback: directly init viewers if IntersectionObserver misses on initial load
   // (e.g., container just became visible, or Three.js module not yet loaded)
+  const revision = container._revision;
   function _cmpPcDeferredInit(retries) {
+    if (revision !== container._revision) return;
     if (!window.initCmpPCViewer) {
       if (retries > 0) setTimeout(() => _cmpPcDeferredInit(retries - 1), 200);
       return;
@@ -3887,24 +3818,33 @@ function cmpRender3DPred(container) {
   const nA=displayModelName(cmpState.modelA), nB=displayModelName(cmpState.modelB);
   const s = cmpState.sampleIndex;
   // Side-by-side: each half has a single pred viewer that stacks GT/PRED/ERROR vertically
-  let html = `<div style="font-size:10px;color:rgba(255,255,255,0.4);font-weight:700;margin-bottom:8px;letter-spacing:0.5px;">#${s} · ${tk} · ${channels[chIdx]||''}</div>`;
+  let html = '<div class="cmp-sample-source" style="font-size:12px;color:var(--text-tertiary);font-weight:700;margin-bottom:8px;letter-spacing:0.5px;"></div>';
   html += '<div class="cmp-grid">';
 
   // Model A
   const vA = `cmp-pred-a-s${s}`;
-  html += `<div class="cmp-half"><div style="font-size:11px;font-weight:700;color:#38bdf8;margin-bottom:8px;">${nA}</div>
-    <div id="${vA}" class="cmp-pred-viewer" data-model="${cmpState.modelA}" data-size="${dataSize}" data-size-code="${sizeCode}" data-dataset="${ds}" data-target-key="${binTk}" data-channels='${JSON.stringify(channels)}' data-init-channel="${chIdx}" data-sample="${s}" data-layout="vertical">
+  html += `<div class="cmp-half"><div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:8px;">${nA}</div>
+    <div id="${vA}" class="cmp-pred-viewer" data-model="${cmpState.modelA}" data-size="${dataSize}" data-size-code="${sizeCode}" data-dataset="${ds}" data-target-key="${binTk}" data-channels='${JSON.stringify(channels)}' data-init-channel="${chIdx}" data-sample="${s}" data-side="a" data-layout="vertical">
       <div style="text-align:center;padding:30px;color:rgba(255,255,255,0.3);font-size:13px;">Loading...</div></div></div>`;
 
   // Model B
   const vB = `cmp-pred-b-s${s}`;
-  html += `<div class="cmp-half"><div style="font-size:11px;font-weight:700;color:#f472b6;margin-bottom:8px;">${nB}</div>
-    <div id="${vB}" class="cmp-pred-viewer" data-model="${cmpState.modelB}" data-size="${dataSize}" data-size-code="${sizeCode}" data-dataset="${ds}" data-target-key="${binTk}" data-channels='${JSON.stringify(channels)}' data-init-channel="${chIdx}" data-sample="${s}" data-layout="vertical">
+  html += `<div class="cmp-half"><div style="font-size:12px;font-weight:700;color:#f472b6;margin-bottom:8px;">${nB}</div>
+    <div id="${vB}" class="cmp-pred-viewer" data-model="${cmpState.modelB}" data-size="${dataSize}" data-size-code="${sizeCode}" data-dataset="${ds}" data-target-key="${binTk}" data-channels='${JSON.stringify(channels)}' data-init-channel="${chIdx}" data-sample="${s}" data-side="b" data-layout="vertical">
       <div style="text-align:center;padding:30px;color:rgba(255,255,255,0.3);font-size:13px;">Loading...</div></div></div>`;
 
   html += '</div>';
 
   container.innerHTML = html;
+  container._rig = ViewerControls.comparison(container, container._previousCamera);
+  const caption = container.querySelector('.cmp-sample-source');
+  const slotLabel = 'Slot #' + s + ' · ' + tk + ' · ' + (channels[chIdx] || '');
+  caption.textContent = slotLabel;
+  ensureEval3DManifestData().then(() => {
+    if (!caption.isConnected) return;
+    const sample = getEval3DRepresentativeSample(ds, binTk, sizeCode, s);
+    if (sample.source_file) caption.textContent = 'Original sample #' + sample.sample_index + ' · ' + slotLabel;
+  });
 
   if (window._cmpPredObs) window._cmpPredObs.disconnect();
   window._cmpPredObs = new IntersectionObserver(entries => {
@@ -3944,7 +3884,9 @@ function cmpRender3DPred(container) {
   container.querySelectorAll('.cmp-pred-viewer').forEach(el => window._cmpPredObs.observe(el));
 
   // Fallback: directly init viewers if IntersectionObserver misses on initial load
+  const revision = container._revision;
   function _cmpEvalDeferredInit(retries) {
+    if (revision !== container._revision) return;
     if (!window.initCmpEvalViewer) {
       if (retries > 0) setTimeout(() => _cmpEvalDeferredInit(retries - 1), 200);
       return;
@@ -3988,8 +3930,27 @@ function _disposeNonCmpCharts() {
 // stashes its own cleanup via `el._cmpPcViewer.cleanup()` / `el._cmpEvalViewer`,
 // and the lazy-init IntersectionObservers are at window._cmpPcObs / _cmpPredObs.
 // Tear them down whenever Qualitative leaves the foreground.
+function invalidateComparisonVisual() {
+  const root = document.getElementById('cmp-visual-content');
+  if (root) root._revision = (root._revision || 0) + 1;
+  return root;
+}
+
 function _disposeCmpThreeJs() {
-  ['_cmpPcObs','_cmpPredObs'].forEach(k => {
+  const root = invalidateComparisonVisual();
+  if (window._cmp1dRibbon) {
+    window._cmp1dRibbon.destroy();
+    window._cmp1dRibbon = null;
+  }
+  if (root) {
+    const key = [cmpState.dim, cmpState.task, cmpState.outputType, cmpState.dataset].join('/');
+    root._previousCamera = root._cameraKey === key ? root._rig?.snapshot() : undefined;
+    root._cameraKey = key;
+    root._rig = null;
+    root._errorMaps = {};
+    root.querySelectorAll?.('.scalar-shape-3d').forEach(el => el._scalarViewer?.cleanup());
+  }
+  ['_cmpPcObs','_cmpPredObs','_scalarShapeObs','_scalarShapeAnimObs','_explorerF2DObserver'].forEach(k => {
     const obs = window[k];
     if (obs && obs.disconnect) { try { obs.disconnect(); } catch(e){} }
     window[k] = null;
@@ -4182,7 +4143,7 @@ function analysisShowCategory(cat) {
                    : null;
     if (!renderFn) return;
     if (!cmpAllSummary || !cmpAllSummary.length) {
-      cmpLoadData().then(renderFn);
+      cmpLoadData(); // cmpApplyFilters refreshes the active tab once the board has loaded.
     } else {
       renderFn();
     }
@@ -4227,7 +4188,7 @@ const _METHODOLOGY_COPY = {
 function _methodologyHTML(cat) {
   const txt = _METHODOLOGY_COPY[cat];
   if (!txt) return '';
-  return `<div style="font-size:11px; color:rgba(255,255,255,0.55); margin:-4px 0 12px; line-height:1.55;">${txt}</div>`;
+  return `<div style="font-size:12px; color:var(--text-tertiary); margin:-4px 0 12px; line-height:1.55;">${txt}</div>`;
 }
 
 // Pill-row selector — replaces the native <select> across analysis chart
@@ -4280,8 +4241,7 @@ const _f2dMAECache = {};
 async function _compute2DFieldPerSampleMAE(model, dataset, sizeFolder, targetKey, sampleCount) {
   const cacheKey = `${model}|${dataset}|${sizeFolder}|${targetKey}|${sampleCount}`;
   if (_f2dMAECache[cacheKey]) return _f2dMAECache[cacheKey];
-  const predBase = `output/pred2d_field/${model}/${dataset}/${targetKey}/${sizeFolder}`;
-  const gtBase   = `output/pred2d_field/_gt/${dataset}/${targetKey}`;
+  const { pred: predBase, gt: gtBase } = fieldImagePaths(model, dataset, targetKey, sizeFolder);
   const tasks = [];
   for (let i = 0; i < sampleCount; i++) {
     // Files on disk are 5-digit zero-padded (img_00000.png … img_00499.png).
@@ -4308,10 +4268,9 @@ async function _compute2DFieldPerSampleMAE(model, dataset, sizeFolder, targetKey
       return sum / n;
     }));
   }
-  // Drop nulls (decode failures) AND NaN (mismatched/empty gray arrays) — a bare
-  // `!= null` keeps NaN, which would poison the downstream mean/histogram.
-  const maes = (await Promise.all(tasks)).filter(v => v != null && !isNaN(v));
-  _f2dMAECache[cacheKey] = maes;
+  // Preserve image indices so a failed decode never shifts A against B.
+  const maes = await Promise.all(tasks);
+  if (maes.every(Number.isFinite)) _f2dMAECache[cacheKey] = maes;
   return maes;
 }
 
@@ -4524,7 +4483,7 @@ function analysisRenderTrajectory() {
     return;
   }
 
-  const { qualityMetrics: metricCols } = getSummaryMetricColumns(Object.keys(rowsA[0]));
+  const metricCols = measuredMetrics(getSummaryMetricColumns(Object.keys(rowsA[0])).qualityMetrics, rowsA, rowsB);
 
   // Per-metric first→last delta table — replaces the prior single-metric
   // callout that only summarised metricCols[0]. Each row reports both
@@ -4539,10 +4498,7 @@ function analysisRenderTrajectory() {
   // trajectory instead of whichever axis happened to sort first. (Trajectory is
   // a per-metric data-scale view; a separate Axis selector would be needless
   // granularity here — the component mean is the right altitude.)
-  const _getAt = (rows, size, col) => {
-    const vals = rows.filter(r => +r['Data Size'] === size && !isNaN(+r[col])).map(r => +r[col]);
-    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
-  };
+  const _getAt = (rows, size, col) => meanMetric(rows.filter(r => +r['Data Size'] === size), col);
   function _improvementCell(start, end, col) {
     if (start == null || end == null || start === 0) return `<td style="text-align:right; color:rgba(255,255,255,0.3);">n/a</td>`;
     const hb = isHigherBetter(col);
@@ -4589,7 +4545,7 @@ function analysisRenderTrajectory() {
       </tr>`;
     }
     calloutHTML = `<div style="margin:0 0 12px;">
-      <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.6px; font-weight:700; margin-bottom:6px;">N=${firstSize} → N=${lastSize} · per-metric change · green = improved</div>
+      <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.6px; font-weight:700; margin-bottom:6px;">N=${firstSize} → N=${lastSize} · per-metric change · green = improved</div>
       <div class="data-table-wrapper">
         <table class="cmp-metric-table">
           <thead><tr><th>Metric</th><th class="val-a">${displayModelName(ma)}</th><th style="text-align:right;">Δ%</th><th class="val-b">${displayModelName(mb)}</th><th style="text-align:right;">Δ%</th></tr></thead>
@@ -4603,13 +4559,13 @@ function analysisRenderTrajectory() {
     <div class="glass" style="padding:16px 20px; margin-top:14px; margin-bottom:12px;">
       <div class="flex justify-between items-center" style="margin-bottom:10px;">
         <div class="section-label section-label-purple">Trajectory — Metric vs Data Size</div>
-        <div style="font-size:11px; color:var(--text-muted);">N = ${sizeOrder.join(', ')}</div>
+        <div style="font-size:12px; color:var(--text-muted);">N = ${sizeOrder.join(', ')}</div>
       </div>
       ${_methodologyHTML('trajectory')}
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px;">`;
   metricCols.forEach((col, idx) => {
     html += `<div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle); border-radius:0; padding:10px;">
-      <div style="font-size:11px; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">${shortMetricLabel(col)}</div>
+      <div style="font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">${shortMetricLabel(col)}</div>
       <div style="height:180px;"><canvas id="traj-chart-${idx}"></canvas></div>
     </div>`;
   });
@@ -4618,7 +4574,7 @@ function analysisRenderTrajectory() {
     // colour, identical label form via shortMetricLabel.  Sits last because
     // we render it after the loop, not because it's visually distinguished.
     html += `<div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle); border-radius:0; padding:10px;">
-      <div style="font-size:11px; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">${shortMetricLabel(TRAIN_TIME_COL)}</div>
+      <div style="font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">${shortMetricLabel(TRAIN_TIME_COL)}</div>
       <div style="height:180px;"><canvas id="traj-chart-train"></canvas></div>
     </div>`;
   }
@@ -4648,10 +4604,10 @@ function analysisRenderTrajectory() {
       ]},
       options: {
         responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: idx === 0, position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } },
+        plugins: { legend: { display: idx === 0, position: 'bottom', labels: { boxWidth: 10, font: { size: 12 } } } },
         scales: {
-          x: { title: { display: true, text: 'Data Size (N)', font: {size:9} }, ticks: { font: {size:9} } },
-          y: { ticks: { font: {size:9} } },
+          x: { title: { display: true, text: 'Data Size (N)', font: {size:12} }, ticks: { font: {size:12} } },
+          y: { ticks: { font: {size:12} } },
         },
       },
     }));
@@ -4662,8 +4618,8 @@ function analysisRenderTrajectory() {
   if (hasTrainTime) {
     const ctx = document.getElementById('traj-chart-train');
     if (ctx) {
-      const dataA = sizeOrder.map(sz => { const r = rowsA.find(r => +r['Data Size'] === sz); return r && !isNaN(+r[TRAIN_TIME_RAW]) ? +r[TRAIN_TIME_RAW] : null; });
-      const dataB = sizeOrder.map(sz => { const r = rowsB.find(r => +r['Data Size'] === sz); return r && !isNaN(+r[TRAIN_TIME_RAW]) ? +r[TRAIN_TIME_RAW] : null; });
+      const dataA = sizeOrder.map(sz => _getAt(rowsA, sz, TRAIN_TIME_RAW));
+      const dataB = sizeOrder.map(sz => _getAt(rowsB, sz, TRAIN_TIME_RAW));
       window._trajCharts.push(new Chart(ctx, {
         type: 'line',
         data: { labels: sizeOrder, datasets: [
@@ -4674,8 +4630,8 @@ function analysisRenderTrajectory() {
           responsive: true, maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            x: { title: { display: true, text: 'Data Size (N)', font: {size:9} }, ticks: { font: {size:9} } },
-            y: { ticks: { font: {size:9} } },
+            x: { title: { display: true, text: 'Data Size (N)', font: {size:12} }, ticks: { font: {size:12} } },
+            y: { ticks: { font: {size:12} } },
           },
         },
       }));
@@ -4814,43 +4770,43 @@ async function analysisRenderDistribution() {
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-bottom:20px;">
         <div style="padding:16px 18px; background:linear-gradient(135deg, rgba(56,189,248,0.12), rgba(56,189,248,0.03)); border:1px solid rgba(56,189,248,0.32); border-radius:0;">
           <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
-            <div style="font-size:10px; color:#38bdf8; text-transform:uppercase; letter-spacing:1px; font-weight:800;">Model A · ${displayModelName(ma)}</div>
-            <div style="font-size:10px; color:rgba(255,255,255,0.35);">n = ${sA.N}</div>
+            <div style="font-size:12px; color:#38bdf8; text-transform:uppercase; letter-spacing:1px; font-weight:800;">Model A · ${displayModelName(ma)}</div>
+            <div style="font-size:12px; color:var(--text-tertiary);">n = ${sA.N}</div>
           </div>
           <div style="font-size:26px; font-weight:900; font-variant-numeric:tabular-nums; color:#fff; letter-spacing:-0.4px;">bias ${sA.mean.toFixed(3)}</div>
           <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:10px; font-variant-numeric:tabular-nums;">
-            <div><div style="font-size:9px; color:rgba(255,255,255,0.4); letter-spacing:0.5px; text-transform:uppercase; font-weight:700;">MAE</div><div style="font-size:14px; color:#fff; font-weight:700;">${sA.mae.toFixed(3)}</div></div>
-            <div><div style="font-size:9px; color:rgba(255,255,255,0.4); letter-spacing:0.5px; text-transform:uppercase; font-weight:700;">RMSE</div><div style="font-size:14px; color:#fff; font-weight:700;">${sA.rmse.toFixed(3)}</div></div>
-            <div><div style="font-size:9px; color:rgba(255,255,255,0.4); letter-spacing:0.5px; text-transform:uppercase; font-weight:700;">R²</div><div style="font-size:14px; color:#fff; font-weight:700;">${_fmtR2(sA.r2)}</div></div>
+            <div><div style="font-size:12px; color:var(--text-tertiary); letter-spacing:0.5px; text-transform:uppercase; font-weight:700;">MAE</div><div style="font-size:14px; color:#fff; font-weight:700;">${sA.mae.toFixed(3)}</div></div>
+            <div><div style="font-size:12px; color:var(--text-tertiary); letter-spacing:0.5px; text-transform:uppercase; font-weight:700;">RMSE</div><div style="font-size:14px; color:#fff; font-weight:700;">${sA.rmse.toFixed(3)}</div></div>
+            <div><div style="font-size:12px; color:var(--text-tertiary); letter-spacing:0.5px; text-transform:uppercase; font-weight:700;">R²</div><div style="font-size:14px; color:#fff; font-weight:700;">${_fmtR2(sA.r2)}</div></div>
           </div>
-          <div style="font-size:11px; color:rgba(255,255,255,0.5); margin-top:8px; font-variant-numeric:tabular-nums;">LoA [${sA.lo.toFixed(3)}, ${sA.hi.toFixed(3)}] · σ ${sA.sd.toFixed(3)} · ${sA.outliers} out of LoA (${sA.outlierPct.toFixed(1)}%)</div>
+          <div style="font-size:12px; color:var(--text-tertiary); margin-top:8px; font-variant-numeric:tabular-nums;">LoA [${sA.lo.toFixed(3)}, ${sA.hi.toFixed(3)}] · σ ${sA.sd.toFixed(3)} · ${sA.outliers} out of LoA (${sA.outlierPct.toFixed(1)}%)</div>
         </div>
         <div style="padding:16px 18px; background:linear-gradient(135deg, rgba(244,114,182,0.12), rgba(244,114,182,0.03)); border:1px solid rgba(244,114,182,0.32); border-radius:0;">
           <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
-            <div style="font-size:10px; color:#f472b6; text-transform:uppercase; letter-spacing:1px; font-weight:800;">Model B · ${displayModelName(mb)}</div>
-            <div style="font-size:10px; color:rgba(255,255,255,0.35);">n = ${sB.N}</div>
+            <div style="font-size:12px; color:#f472b6; text-transform:uppercase; letter-spacing:1px; font-weight:800;">Model B · ${displayModelName(mb)}</div>
+            <div style="font-size:12px; color:var(--text-tertiary);">n = ${sB.N}</div>
           </div>
           <div style="font-size:26px; font-weight:900; font-variant-numeric:tabular-nums; color:#fff; letter-spacing:-0.4px;">bias ${sB.mean.toFixed(3)}</div>
           <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:10px; font-variant-numeric:tabular-nums;">
-            <div><div style="font-size:9px; color:rgba(255,255,255,0.4); letter-spacing:0.5px; text-transform:uppercase; font-weight:700;">MAE</div><div style="font-size:14px; color:#fff; font-weight:700;">${sB.mae.toFixed(3)}</div></div>
-            <div><div style="font-size:9px; color:rgba(255,255,255,0.4); letter-spacing:0.5px; text-transform:uppercase; font-weight:700;">RMSE</div><div style="font-size:14px; color:#fff; font-weight:700;">${sB.rmse.toFixed(3)}</div></div>
-            <div><div style="font-size:9px; color:rgba(255,255,255,0.4); letter-spacing:0.5px; text-transform:uppercase; font-weight:700;">R²</div><div style="font-size:14px; color:#fff; font-weight:700;">${_fmtR2(sB.r2)}</div></div>
+            <div><div style="font-size:12px; color:var(--text-tertiary); letter-spacing:0.5px; text-transform:uppercase; font-weight:700;">MAE</div><div style="font-size:14px; color:#fff; font-weight:700;">${sB.mae.toFixed(3)}</div></div>
+            <div><div style="font-size:12px; color:var(--text-tertiary); letter-spacing:0.5px; text-transform:uppercase; font-weight:700;">RMSE</div><div style="font-size:14px; color:#fff; font-weight:700;">${sB.rmse.toFixed(3)}</div></div>
+            <div><div style="font-size:12px; color:var(--text-tertiary); letter-spacing:0.5px; text-transform:uppercase; font-weight:700;">R²</div><div style="font-size:14px; color:#fff; font-weight:700;">${_fmtR2(sB.r2)}</div></div>
           </div>
-          <div style="font-size:11px; color:rgba(255,255,255,0.5); margin-top:8px; font-variant-numeric:tabular-nums;">LoA [${sB.lo.toFixed(3)}, ${sB.hi.toFixed(3)}] · σ ${sB.sd.toFixed(3)} · ${sB.outliers} out of LoA (${sB.outlierPct.toFixed(1)}%)</div>
+          <div style="font-size:12px; color:var(--text-tertiary); margin-top:8px; font-variant-numeric:tabular-nums;">LoA [${sB.lo.toFixed(3)}, ${sB.hi.toFixed(3)}] · σ ${sB.sd.toFixed(3)} · ${sB.outliers} out of LoA (${sB.outlierPct.toFixed(1)}%)</div>
         </div>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(480px,100%), 1fr)); gap:18px;">
         <div style="background:rgba(255,255,255,0.025); border:1px solid var(--border-subtle); border-radius:0; padding:18px;">
-          <div style="font-size:14px; font-weight:700; color:#fff; margin-bottom:12px;">Residual Histogram <span style="font-weight:500; color:var(--text-muted); font-size:11px;">— gt − pred · ${nBins} bins</span></div>
+          <div style="font-size:14px; font-weight:700; color:#fff; margin-bottom:12px;">Residual Histogram <span style="font-weight:500; color:var(--text-muted); font-size:12px;">— gt − pred · ${nBins} bins</span></div>
           <div style="height:380px;"><canvas id="dist-hist"></canvas></div>
         </div>
         <div style="background:rgba(255,255,255,0.025); border:1px solid var(--border-subtle); border-radius:0; padding:18px;">
-          <div style="font-size:14px; font-weight:700; color:#fff; margin-bottom:12px;">Bland-Altman <span style="font-weight:500; color:var(--text-muted); font-size:11px;">— bias ± 1.96σ LoA</span></div>
+          <div style="font-size:14px; font-weight:700; color:#fff; margin-bottom:12px;">Bland-Altman <span style="font-weight:500; color:var(--text-muted); font-size:12px;">— bias ± 1.96σ LoA</span></div>
           <div style="height:380px;"><canvas id="dist-ba"></canvas></div>
         </div>
         <div style="background:rgba(255,255,255,0.025); border:1px solid var(--border-subtle); border-radius:0; padding:18px; grid-column: 1 / -1;">
-          <div style="font-size:14px; font-weight:700; color:#fff; margin-bottom:12px;">MAE by GT Quartile <span style="font-weight:500; color:var(--text-muted); font-size:11px;">— does error concentrate on small or large GT?</span></div>
+          <div style="font-size:14px; font-weight:700; color:#fff; margin-bottom:12px;">MAE by GT Quartile <span style="font-weight:500; color:var(--text-muted); font-size:12px;">— does error concentrate on small or large GT?</span></div>
           <div style="height:340px;"><canvas id="dist-quartile"></canvas></div>
         </div>
       </div>
@@ -4867,7 +4823,7 @@ async function analysisRenderDistribution() {
       ]},
       options: { responsive: true, maintainAspectRatio: false,
         plugins: { legend: { position: 'bottom', labels: { boxWidth: 14, font: { size: 12 } } } },
-        scales: { x: { ticks: { font: {size:11}, maxTicksLimit: 10 } }, y: { ticks: { font: {size:11} } } },
+        scales: { x: { ticks: { font: {size:12}, maxTicksLimit: 10 } }, y: { ticks: { font: {size:12} } } },
       }}));
     // Bias / LoA lines as `type:'line'` datasets in cyan / pink — same hue
     // as the matching scatter so the reader visually pairs them. Solid =
@@ -4898,8 +4854,8 @@ async function analysisRenderDistribution() {
             filter: (item) => !/bias|LoA/.test(item.text) } },
         },
         scales: {
-          x: { title: { display: true, text: 'Mean (gt+pred)/2', font: {size:11} }, ticks: { font: {size:11} } },
-          y: { title: { display: true, text: 'Diff (gt − pred)', font: {size:11} }, ticks: { font: {size:11} } },
+          x: { title: { display: true, text: 'Mean (gt+pred)/2', font: {size:12} }, ticks: { font: {size:12} } },
+          y: { title: { display: true, text: 'Diff (gt − pred)', font: {size:12} }, ticks: { font: {size:12} } },
         }}}));
     window._distCharts.push(new Chart(document.getElementById('dist-quartile'), {
       type: 'bar',
@@ -4910,8 +4866,8 @@ async function analysisRenderDistribution() {
       options: { responsive: true, maintainAspectRatio: false,
         plugins: { legend: { position: 'bottom', labels: { boxWidth: 14, font: { size: 12 } } } },
         scales: {
-          x: { ticks: { font: {size:11} } },
-          y: { title: { display: true, text: 'MAE', font: {size:11} }, ticks: { font: {size:11} } },
+          x: { ticks: { font: {size:12} } },
+          y: { title: { display: true, text: 'MAE', font: {size:12} }, ticks: { font: {size:12} } },
         },
       }}));
   } catch (e) {
@@ -5019,7 +4975,7 @@ async function analysisRenderDisagreement() {
     c.innerHTML = `<div class="glass" style="padding:16px 20px; margin-top:14px;">
       <div class="section-label section-label-purple" style="margin-bottom:8px;">Disagreement — sample-level</div>
       ${_methodologyHTML('disagreement')}
-      <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">
         ${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${componentLabel(tkKey)}</strong> (${ds}, N=${N} samples)
       </div>
       ${table('Top 10 — largest |err A − err B|', topK, '#fbbf24')}
@@ -5034,7 +4990,7 @@ async function analysisRenderDisagreement() {
 // ── 2D Field per-sample MAE histogram (Distribution category, field branch) ──
 async function _analysisRenderDistributionField(c) {
   const ma = cmpState.modelA, mb = cmpState.modelB;
-  const ds = cmpState.dataset, tk = cmpState.targetKey || 'depth';
+  const ds = cmpState.dataset;
   if (!ma || !mb) {
     c.innerHTML = _analysisEmptyState('Distribution', _pickSeriesPrompt() +
       ' Distribution decodes the GT/pred PNG pairs and shows per-sample MAE histograms.');
@@ -5044,15 +5000,18 @@ async function _analysisRenderDistributionField(c) {
   const rowB = (cmpFiltered || []).find(r => r['Model Name'] === mb);
   if (!rowA || !rowB) { c.innerHTML = _analysisEmptyState('Distribution', 'Both Model A and B need a row at the current Data Size. Adjust the filters above so a complete pair exists.', undefined, _FRONTIER_ESCAPE_ACTIONS); return; }
 
+  const tk = fieldImageKey(rowA);
   const SAMPLE_LIMIT = 12;
   c.innerHTML = `<div class="glass" style="padding:18px 20px; margin-top:14px;"><div class="skel-bar"></div><div class="skel-bar" style="width:80%;"></div><div class="skel-bar" style="width:65%;"></div></div>`;
   const signal = _analysisFetchAbort && _analysisFetchAbort.signal;
   try {
-    const [maesA, maesB] = await Promise.all([
+    const [samplesA, samplesB] = await Promise.all([
       _compute2DFieldPerSampleMAE(ma, ds, +rowA['Data Size'], tk, SAMPLE_LIMIT),
       _compute2DFieldPerSampleMAE(mb, ds, +rowB['Data Size'], tk, SAMPLE_LIMIT),
     ]);
     if (signal && signal.aborted) return;
+    const maesA = samplesA.filter(Number.isFinite);
+    const maesB = samplesB.filter(Number.isFinite);
     if (maesA.length < 2 || maesB.length < 2) {
       renderError(c, 'Could not decode enough GT/pred PNG pairs (network or path mismatch).');
       return;
@@ -5071,11 +5030,11 @@ async function _analysisRenderDistributionField(c) {
     c.innerHTML = `<div class="glass" style="padding:16px 20px; margin-top:14px;">
       <div class="section-label section-label-purple" style="margin-bottom:10px;">Distribution — 2D Field per-sample MAE</div>
       ${_methodologyHTML('distribution')}
-      <div style="font-size:11px; color:var(--text-muted); margin-bottom:14px;">
-        ${displayModelName(ma)} (mean MAE ${meanA.toFixed(3)}) vs ${displayModelName(mb)} (mean MAE ${meanB.toFixed(3)}) on <strong>${tk}</strong> · ${ds} · first ${SAMPLE_LIMIT} samples decoded
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
+        ${displayModelName(ma)} (mean MAE ${meanA.toFixed(3)}) vs ${displayModelName(mb)} (mean MAE ${meanB.toFixed(3)}) on <strong>${tk}</strong> · ${ds} · ${maesA.length}/${maesB.length} samples decoded
       </div>
       <div style="height:300px;"><canvas id="dist-field-hist"></canvas></div>
-      <div style="margin-top:10px; font-size:11px; color:var(--text-muted);">MAE = mean(|gt − pred|) over grayscale-normalised pixels (0–1).</div>
+      <div style="margin-top:10px; font-size:12px; color:var(--text-muted);">MAE = mean(|gt − pred|) over grayscale-normalised pixels (0–1).</div>
     </div>`;
 
     if (window._distCharts) window._distCharts.forEach(ch => { try { ch.destroy(); } catch(e){} });
@@ -5086,8 +5045,8 @@ async function _analysisRenderDistributionField(c) {
         { label: displayModelName(mb), data: binsB, backgroundColor: 'rgba(244,114,182,0.55)' },
       ]},
       options: { responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: {size:10} } } },
-        scales: { x: { ticks: { font: {size:9}, maxTicksLimit: 8 } }, y: { ticks: { font: {size:9} } } },
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: {size:12} } } },
+        scales: { x: { ticks: { font: {size:12}, maxTicksLimit: 8 } }, y: { ticks: { font: {size:12} } } },
       },
     })];
   } catch (e) {
@@ -5098,7 +5057,7 @@ async function _analysisRenderDistributionField(c) {
 // ── 2D Field per-sample disagreement table (Disagreement category, field branch) ──
 async function _analysisRenderDisagreementField(c) {
   const ma = cmpState.modelA, mb = cmpState.modelB;
-  const ds = cmpState.dataset, tk = cmpState.targetKey || 'depth';
+  const ds = cmpState.dataset;
   if (!ma || !mb) {
     c.innerHTML = _analysisEmptyState('Disagreement', _pickSeriesPrompt() +
       ' Decodes the same sample from both models and ranks by |MAE_A − MAE_B|.');
@@ -5108,6 +5067,7 @@ async function _analysisRenderDisagreementField(c) {
   const rowB = (cmpFiltered || []).find(r => r['Model Name'] === mb);
   if (!rowA || !rowB) { c.innerHTML = _analysisEmptyState('Disagreement', 'Both Model A and B need a row at the current Data Size. Adjust the filters above so a complete pair exists.', undefined, _FRONTIER_ESCAPE_ACTIONS); return; }
 
+  const tk = fieldImageKey(rowA);
   const SAMPLE_LIMIT = 12;
   c.innerHTML = `<div class="glass" style="padding:18px 20px; margin-top:14px;"><div class="skel-bar"></div><div class="skel-bar" style="width:80%;"></div><div class="skel-bar" style="width:65%;"></div></div>`;
   const signal = _analysisFetchAbort && _analysisFetchAbort.signal;
@@ -5117,9 +5077,11 @@ async function _analysisRenderDisagreementField(c) {
       _compute2DFieldPerSampleMAE(mb, ds, +rowB['Data Size'], tk, SAMPLE_LIMIT),
     ]);
     if (signal && signal.aborted) return;
-    const N = Math.min(maesA.length, maesB.length);
+    const samples = maesA.map((errA, idx) => ({
+      idx, errA, errB: maesB[idx], diff: Math.abs(errA - maesB[idx]),
+    })).filter(s => Number.isFinite(s.errA) && Number.isFinite(s.errB));
+    const N = samples.length;
     if (N < 2) { renderError(c, 'Could not decode enough GT/pred PNG pairs.'); return; }
-    const samples = Array.from({length:N}, (_,i) => ({ idx:i, errA: maesA[i], errB: maesB[i], diff: Math.abs(maesA[i] - maesB[i]) }));
     function median(a){ const s=[...a].sort((x,y)=>x-y); return s[Math.floor(s.length/2)] || 0; }
     const medA = median(samples.map(s=>s.errA)), medB = median(samples.map(s=>s.errB));
     const madA = median(samples.map(s=>Math.abs(s.errA - medA)));
@@ -5136,12 +5098,12 @@ async function _analysisRenderDisagreementField(c) {
     function table(title, list, color) {
       if (!list.length) return `<div style="margin-top:14px; padding:10px 14px; color:var(--text-muted); font-size:12px; background:rgba(255,255,255,0.02); border-radius:0;">No samples match <strong>${title}</strong>.</div>`;
       return `<div style="margin-top:18px;">
-        <div class="section-label" style="color:${color}; margin-bottom:8px;">${title} — ${list.length} sample${list.length>1?'s':''} <span style="font-weight:500; color:var(--text-muted); font-size:10px; letter-spacing:0.3px; text-transform:none;">— click a row to open in Qualitative</span></div>
+        <div class="section-label" style="color:${color}; margin-bottom:8px;">${title} — ${list.length} sample${list.length>1?'s':''} <span style="font-weight:500; color:var(--text-muted); font-size:12px; letter-spacing:0.3px; text-transform:none;">— click a row to open in Qualitative</span></div>
         <div class="data-table-wrapper">
           <table class="cmp-metric-table">
             <thead><tr><th>#</th><th class="val-a">MAE A</th><th class="val-b">MAE B</th><th class="val-diff">|Δ|</th><th style="text-align:center;">Win</th></tr></thead>
             <tbody>${list.map(s => `<tr onclick="cmpJumpToSampleInQualitative(${s.idx})" style="cursor:pointer;" title="Open sample #${s.idx} in Qualitative">
-              <td class="metric-name">#${s.idx} <span style="color:rgba(255,255,255,0.25); font-size:10px;">→</span></td>
+              <td class="metric-name">#${s.idx} <span style="color:var(--text-tertiary); font-size:12px;">→</span></td>
               <td class="val-a">${s.errA.toFixed(4)}</td>
               <td class="val-b">${s.errB.toFixed(4)}</td>
               <td class="val-diff" style="color:#fbbf24;">${s.diff.toFixed(4)}</td>
@@ -5155,8 +5117,8 @@ async function _analysisRenderDisagreementField(c) {
     c.innerHTML = `<div class="glass" style="padding:16px 20px; margin-top:14px;">
       <div class="section-label section-label-purple" style="margin-bottom:8px;">Disagreement — 2D Field per-sample MAE</div>
       ${_methodologyHTML('disagreement')}
-      <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
-        ${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${tk}</strong> (${ds}, first ${N} samples decoded)
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">
+        ${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${tk}</strong> (${ds}, ${N} paired samples decoded)
       </div>
       ${table('Top 10 — largest |MAE_A − MAE_B|', topK, '#fbbf24')}
       ${table('Both wrong — both MAEs above median + MAD', bothWrong, '#f87171')}
@@ -5278,7 +5240,7 @@ async function _analysisRenderDistributionField3D(c) {
       const corrChip = (corr != null)
         ? `<span style="display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:4px; background:rgba(255,255,255,0.04);"><span style="color:rgba(255,255,255,0.5);">r(MAE,RMSE)</span><strong>${corr.toFixed(3)}</strong></span>`
         : '';
-      return `<div style="display:flex; flex-wrap:wrap; gap:6px 10px; font-size:11px; align-items:center; padding:6px 0;">
+      return `<div style="display:flex; flex-wrap:wrap; gap:6px 10px; font-size:12px; align-items:center; padding:6px 0;">
         <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:50%; background:${color}; display:inline-block;"></span><strong style="color:${color};">${name}</strong></span>
         <span style="color:rgba(255,255,255,0.5);">n=<strong style="color:#fff;">${st.n}</strong></span>
         <span style="color:rgba(255,255,255,0.5);">mean <strong style="color:#fff;">${fmt(st.mean)}</strong></span>
@@ -5292,11 +5254,11 @@ async function _analysisRenderDistributionField3D(c) {
     c.innerHTML = `<div class="glass" style="padding:18px 22px; margin-top:14px;">
       <div class="section-label section-label-purple" style="margin-bottom:10px;">Distribution — 3D Field per-sample residuals</div>
       ${_methodologyHTML('distribution')}
-      <div style="font-size:11px; color:var(--text-muted); margin-bottom:14px;">${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${tk}</strong> (${ds}, ${jsonA.n_samples}/${jsonB.n_samples} samples)</div>
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${tk}</strong> (${ds}, ${jsonA.n_samples}/${jsonB.n_samples} samples). Residuals cover the full target across all components and axes.</div>
       <div style="display:flex; flex-direction:column; gap:16px;">
         <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle); border-radius:0; padding:14px 16px;">
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:4px;">
-            <div style="font-size:14px; font-weight:700; color:#fff;">Per-sample MAE histogram <span style="font-weight:500; color:var(--text-muted); font-size:11px;">— residual spread across ${sA.n + sB.n} inference samples (${nBins} bins · dashed = median, dotted = p95)</span></div>
+            <div style="font-size:14px; font-weight:700; color:#fff;">Per-sample MAE histogram <span style="font-weight:500; color:var(--text-muted); font-size:12px;">— residual spread across ${sA.n + sB.n} inference samples (${nBins} bins · dashed = median, dotted = p95)</span></div>
           </div>
           ${_statChips(displayModelName(ma), sA, '#38bdf8')}
           ${_statChips(displayModelName(mb), sB, '#f472b6')}
@@ -5304,14 +5266,14 @@ async function _analysisRenderDistributionField3D(c) {
         </div>
         <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle); border-radius:0; padding:14px 16px;">
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:4px;">
-            <div style="font-size:14px; font-weight:700; color:#fff;">MAE vs RMSE per sample <span style="font-weight:500; color:var(--text-muted); font-size:11px;">— RMSE ≥ MAE; gap above y=x grows with heavy-tailed residuals</span></div>
+            <div style="font-size:14px; font-weight:700; color:#fff;">MAE vs RMSE per sample <span style="font-weight:500; color:var(--text-muted); font-size:12px;">— RMSE ≥ MAE; gap above y=x grows with heavy-tailed residuals</span></div>
           </div>
           ${_statChips(displayModelName(ma), sA, '#38bdf8', rA)}
           ${_statChips(displayModelName(mb), sB, '#f472b6', rB)}
           <div style="height:420px; margin-top:6px;"><canvas id="dist3df-mr"></canvas></div>
         </div>
         <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle); border-radius:0; padding:14px 16px;">
-          <div style="font-size:13px; font-weight:700; color:#fff; margin-bottom:6px;">Mean MAE by sample-MAE Quartile <span style="font-weight:500; color:var(--text-muted); font-size:11px;">— each model's own samples bucketed by their MAE rank</span></div>
+          <div style="font-size:13px; font-weight:700; color:#fff; margin-bottom:6px;">Mean MAE by sample-MAE Quartile <span style="font-weight:500; color:var(--text-muted); font-size:12px;">— each model's own samples bucketed by their MAE rank</span></div>
           <div style="height:220px;"><canvas id="dist3df-q"></canvas></div>
         </div>
       </div>
@@ -5358,11 +5320,11 @@ async function _analysisRenderDistributionField3D(c) {
         { label: displayModelName(mb), data: binsB, backgroundColor: 'rgba(244,114,182,0.55)', borderColor: 'rgba(244,114,182,0.9)', borderWidth: 0.5 },
       ]},
       options: { responsive:true, maintainAspectRatio:false,
-        plugins: { legend: { position:'bottom', labels:{boxWidth:10, font:{size:11}} },
+        plugins: { legend: { position:'bottom', labels:{boxWidth:10, font:{size:12}} },
           tooltip: { callbacks: { title: (items) => `MAE ≈ ${items[0].label}` } } },
         scales: {
-          x:{ title:{display:true, text:'MAE bin center', font:{size:10}}, ticks:{font:{size:10}, maxTicksLimit:10} },
-          y:{ title:{display:true, text:'Sample count', font:{size:10}}, ticks:{font:{size:10}}, beginAtZero:true } },
+          x:{ title:{display:true, text:'MAE bin center', font:{size:12}}, ticks:{font:{size:12}, maxTicksLimit:10} },
+          y:{ title:{display:true, text:'Sample count', font:{size:12}}, ticks:{font:{size:12}}, beginAtZero:true } },
       },
       plugins: [histRefPlugin],
     }));
@@ -5379,10 +5341,10 @@ async function _analysisRenderDistributionField3D(c) {
         { label: `${displayModelName(mb)} mean`, data:[meanB], backgroundColor:'#f472b6', borderColor:'#fff', borderWidth:2, pointRadius:10, pointStyle:'rectRot', pointHoverRadius:12, order: 1 },
       ]},
       options: { responsive:true, maintainAspectRatio:false,
-        plugins: { legend: { position:'bottom', labels:{boxWidth:10, font:{size:11}} } },
+        plugins: { legend: { position:'bottom', labels:{boxWidth:10, font:{size:12}} } },
         scales: {
-          x: { title:{display:true, text:'MAE (per sample)', font:{size:10}}, ticks:{font:{size:10}} },
-          y: { title:{display:true, text:'RMSE (per sample)', font:{size:10}}, ticks:{font:{size:10}} },
+          x: { title:{display:true, text:'MAE (per sample)', font:{size:12}}, ticks:{font:{size:12}} },
+          y: { title:{display:true, text:'RMSE (per sample)', font:{size:12}}, ticks:{font:{size:12}} },
         }}}));
     window._distCharts.push(new Chart(document.getElementById('dist3df-q'), {
       type: 'bar',
@@ -5391,8 +5353,8 @@ async function _analysisRenderDistributionField3D(c) {
         { label: displayModelName(mb), data: qB, backgroundColor: 'rgba(244,114,182,0.55)' },
       ]},
       options: { responsive:true, maintainAspectRatio:false,
-        plugins: { legend: { position:'bottom', labels:{boxWidth:10, font:{size:10}} } },
-        scales: { y:{title:{display:true, text:'Mean MAE', font:{size:9}}, ticks:{font:{size:9}}} } }}));
+        plugins: { legend: { position:'bottom', labels:{boxWidth:10, font:{size:12}} } },
+        scales: { y:{title:{display:true, text:'Mean MAE', font:{size:12}}, ticks:{font:{size:12}}} } }}));
   } catch (e) {
     if (/404/.test(String(e.message || e))) {
       c.innerHTML = _analysisEmptyState('Distribution',
@@ -5422,10 +5384,15 @@ async function _analysisRenderDisagreementField3D(c) {
   c.innerHTML = `<div class="glass" style="padding:18px 20px; margin-top:14px;"><div class="skel-bar"></div><div class="skel-bar" style="width:80%;"></div><div class="skel-bar" style="width:65%;"></div></div>`;
   const signal = _analysisFetchAbort && _analysisFetchAbort.signal;
   try {
-    const [jsonA, jsonB] = await Promise.all([
+    const bin = componentBinToken(ds, cmpState.dimension);
+    const channel = componentChannels(ds, cmpState.dimension, cmpState.axis)[0];
+    const size = getEval3DSizeCode(+rowA['Data Size']);
+    const [jsonA, jsonB, manifest] = await Promise.all([
       loadFieldPerSampleResiduals(ma, +rowA['Data Size'], ds, tk),
       loadFieldPerSampleResiduals(mb, +rowB['Data Size'], ds, tk),
+      window.ensureEval3DManifestData(),
     ]);
+    const slots = representativeSlots(manifest, ds, bin, size, channel, [ma, mb]);
     if (signal && signal.aborted) return;
     const maeA = (jsonA.samples || {}).mae || [];
     const maeB = (jsonB.samples || {}).mae || [];
@@ -5451,12 +5418,14 @@ async function _analysisRenderDisagreementField3D(c) {
     function table(title, list, color) {
       if (!list.length) return `<div style="margin-top:14px; padding:10px 14px; color:var(--text-muted); font-size:12px; background:rgba(255,255,255,0.02); border-radius:0;">No samples match <strong>${title}</strong> (with the median ± MAD threshold).</div>`;
       return `<div style="margin-top:18px;">
-        <div class="section-label" style="color:${color}; margin-bottom:8px;">${title} — ${list.length} sample${list.length>1?'s':''} <span style="font-weight:500; color:var(--text-muted); font-size:10px; letter-spacing:0.3px; text-transform:none;">— click a row to open in Qualitative</span></div>
+        <div class="section-label" style="color:${color}; margin-bottom:8px;">${title} — ${list.length} sample${list.length>1?'s':''} <span style="font-weight:500; color:var(--text-muted); font-size:12px; letter-spacing:0.3px; text-transform:none;">— select a linked sample to open it in Qualitative</span></div>
         <div class="data-table-wrapper">
           <table class="cmp-metric-table">
             <thead><tr><th>#</th><th class="val-a">MAE A</th><th class="val-b">MAE B</th><th class="val-diff">|Δ MAE|</th><th style="text-align:center;">Win</th></tr></thead>
-            <tbody>${list.map(s => `<tr onclick="cmpJumpToSampleInQualitative(${s.idx})" style="cursor:pointer;" title="Open sample #${s.idx} in Qualitative">
-              <td class="metric-name">#${s.idx} <span style="color:rgba(255,255,255,0.25); font-size:10px;">→</span></td>
+            <tbody>${list.map(s => `<tr>
+              <td class="metric-name">${slots.has(s.idx)
+                ? `<button class="filter-pill" onclick="cmpJumpToSampleInQualitative(${slots.get(s.idx)})" title="Open sample #${s.idx} in Qualitative">#${s.idx} →</button>`
+                : `<span title="No paired 3D preview for this sample">#${s.idx}</span>`}</td>
               <td class="val-a">${s.errA.toFixed(4)}</td>
               <td class="val-b">${s.errB.toFixed(4)}</td>
               <td class="val-diff" style="color:#fbbf24;">${s.diff.toFixed(4)}</td>
@@ -5470,8 +5439,9 @@ async function _analysisRenderDisagreementField3D(c) {
     c.innerHTML = `<div class="glass" style="padding:16px 20px; margin-top:14px;">
       <div class="section-label section-label-purple" style="margin-bottom:8px;">Disagreement — 3D Field sample-level</div>
       ${_methodologyHTML('disagreement')}
-      <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">
         ${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${tk}</strong> (${ds}, ${N} samples)
+        Residuals cover all components and axes. Only samples with 3D previews for both models are linked.
       </div>
       ${table('Top 10 — largest |MAE_A − MAE_B|', topK, '#fbbf24')}
       ${table('Both wrong — both MAEs above median + MAD', bothWrong, '#f87171')}
@@ -5523,14 +5493,16 @@ async function analysisRenderFrontier() {
     const sc = SCALE_MAP[cmpState.dataScale] || cmpState.dataScale;
     // Scope-matched board (component + axis when pinned), widening on miss — the
     // Total Score offered here must be the score of the selection on screen.
+    const signal = _analysisFetchAbort?.signal;
     const lb = await cmpLoadScopedLeaderboard(sc);
+    if (signal?.aborted) return;
     if (lb && lb.length && (TOTAL_SCORE in (lb[0] || {}))) {
       totalScoreMap = {};
-      lb.forEach(r => { totalScoreMap[r['Model']] = +r[TOTAL_SCORE]; });
+      lb.forEach(r => { totalScoreMap[r['Model']] = metricNumber(r[TOTAL_SCORE]); });
     }
   } catch (e) { /* missing leaderboard CSV → fall back to per-metric default */ }
 
-  const { qualityMetrics: rawMetricCols } = getSummaryMetricColumns(Object.keys(rows[0]));
+  const rawMetricCols = measuredMetrics(getSummaryMetricColumns(Object.keys(rows[0])).qualityMetrics, rows);
 
   // ── Category virtual metrics (Fidelity / Diversity) ──────────────────
   // Total Score aggregates everything, so when one model dominates on all
@@ -5567,14 +5539,14 @@ async function analysisRenderFrontier() {
       // within this comparison.
       const range = {};
       cols.forEach(col => {
-        const vs = rows.map(r => +r[col]).filter(v => !isNaN(v));
+        const vs = rows.map(r => metricNumber(r[col])).filter(v => !isNaN(v));
         range[col] = { min: Math.min(...vs), max: Math.max(...vs), higher: isHigherBetter(col) };
       });
       const map = {};
       rows.forEach(r => {
         let sum = 0, n = 0;
         cols.forEach(col => {
-          const v = +r[col];
+          const v = metricNumber(r[col]);
           if (isNaN(v)) return;
           const rg = range[col];
           const span = rg.max - rg.min;
@@ -5614,7 +5586,7 @@ async function analysisRenderFrontier() {
   function _yFor(r, col) {
     if (col === TOTAL_SCORE) return totalScoreMap && totalScoreMap[r['Model Name']];
     if (categoryScoreMap[col]) return categoryScoreMap[col][r['Model Name']];
-    return +r[col];
+    return metricNumber(r[col]);
   }
   function _isHigher(col) {
     if (col === TOTAL_SCORE) return true;
@@ -5685,9 +5657,9 @@ async function analysisRenderFrontier() {
   if (_binStats.length >= 2) {
     binStripHTML = `<div style="display:flex; gap:8px; overflow-x:auto; padding:6px 2px 10px; margin:8px 0 6px; scrollbar-width:none;">${
       _binStats.map(s => `<div style="flex-shrink:0; min-width:118px; padding:8px 12px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); border-radius:0; font-variant-numeric:tabular-nums;" title="Best on ${shortMetricLabel(chosen)}: ${s.bestModel ? displayModelName(s.bestModel) : '—'}">
-        <div style="font-size:10px; color:rgba(255,255,255,0.45); font-weight:700;">${s.label} · n=${s.n}</div>
+        <div style="font-size:12px; color:var(--text-tertiary); font-weight:700;">${s.label} · n=${s.n}</div>
         <div style="font-size:13px; color:#fff; font-weight:700; margin-top:2px;">${s.best.toFixed(3)}${s.improved ? '<span style="color:#f59e0b; font-weight:800; margin-left:4px;" title="new best vs all smaller bins">↑</span>' : ''}</div>
-        <div style="font-size:10px; color:rgba(255,255,255,0.5);">med ${s.median.toFixed(3)}</div>
+        <div style="font-size:12px; color:var(--text-tertiary);">med ${s.median.toFixed(3)}</div>
       </div>`).join('')
     }</div>`;
   }
@@ -5713,7 +5685,7 @@ async function analysisRenderFrontier() {
   const factA = frontierFact(ma, '#38bdf8');
   const factB = frontierFact(mb, '#f472b6');
   const calloutHTML = (factA || factB)
-    ? `<div style="font-size:11px; color:rgba(255,255,255,0.65); margin:0 0 12px; line-height:1.55;">${[factA, factB].filter(Boolean).join(' · ')}</div>`
+    ? `<div style="font-size:12px; color:rgba(255,255,255,0.65); margin:0 0 12px; line-height:1.55;">${[factA, factB].filter(Boolean).join(' · ')}</div>`
     : '';
 
   // ── Model × Metric table ─────────────────────────────────────────────
@@ -5781,7 +5753,7 @@ async function analysisRenderFrontier() {
     <div style="margin-top:18px;">
       <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; flex-wrap:wrap; gap:8px;">
         <div class="section-label" style="color:var(--amber-400);">All Metrics — click any column header to promote</div>
-        <div style="font-size:10px; color:var(--text-muted); letter-spacing:0.3px;"><span style="color:#9961FF;">P</span> = on Pareto for that metric · last column = Pareto count across ${metricCols.length} metrics</div>
+        <div style="font-size:12px; color:var(--text-muted); letter-spacing:0.3px;"><span style="color:#9961FF;">P</span> = on Pareto for that metric · last column = Pareto count across ${metricCols.length} metrics</div>
       </div>
       <div class="data-table-wrapper">
         <table class="cmp-metric-table" style="font-size:12px;">
@@ -5808,7 +5780,7 @@ async function analysisRenderFrontier() {
   // When a category virtual is chosen, surface its constituent metrics so
   // the aggregate doesn't read as a black box. (Empty string otherwise.)
   const _virtualHint = categoryMetricsUsed[chosen]
-    ? `<div style="font-size:11px; color:rgba(255,255,255,0.55); margin:-4px 0 10px; line-height:1.55;">${shortMetricLabel(chosen)} = mean of normalized [<span style="color:#fbbf24;">${categoryMetricsUsed[chosen].map(c => shortMetricLabel(c)).join(', ')}</span>] — each metric min-max scaled to [0,1] within this view (1 = best).</div>`
+    ? `<div style="font-size:12px; color:var(--text-tertiary); margin:-4px 0 10px; line-height:1.55;">${shortMetricLabel(chosen)} = mean of normalized [<span style="color:#fbbf24;">${categoryMetricsUsed[chosen].map(c => shortMetricLabel(c)).join(', ')}</span>] — each metric min-max scaled to [0,1] within this view (1 = best).</div>`
     : '';
   c.innerHTML = `<div class="glass" style="padding:18px 22px; margin-top:14px;">
     <div class="section-label section-label-purple" style="margin-bottom:8px;">Frontier — Parameters vs ${shortMetricLabel(chosen)}</div>
@@ -5817,7 +5789,7 @@ async function analysisRenderFrontier() {
     ${binStripHTML}
     ${calloutHTML}
     <div style="height:440px;"><canvas id="frontier-chart"></canvas></div>
-    <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:14px; font-size:11px; color:var(--text-muted); align-items:center;">
+    <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--text-muted); align-items:center;">
       <span style="display:inline-flex; align-items:center; gap:5px;"><span style="display:inline-block; width:20px; height:2px; background:#f59e0b;"></span>Pareto frontier <span style="color:rgba(255,255,255,0.4);">(cumulative best as params grow)</span></span>
       <span style="opacity:0.5;">·</span>
       <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:50%; background:#38bdf8; display:inline-block;"></span>Model A</span>
@@ -5927,7 +5899,7 @@ async function analysisRenderFrontier() {
         legend: {
           position: 'bottom',
           labels: {
-            boxWidth: 10, font: { size: 10 },
+            boxWidth: 10, font: { size: 12 },
             // Hide internal visual-accent datasets from the legend — the
             // fill and glow are styling layers, not categories the user picks.
             filter: (item) => item.text !== '_paretoFill' && item.text !== '_paretoGlow',
@@ -5940,14 +5912,14 @@ async function analysisRenderFrontier() {
         }}},
       },
       scales: {
-        x: { type: 'logarithmic', title: { display: true, text: 'Parameters (M) →', font: {size:10} }, ticks: { font: {size:9} } },
+        x: { type: 'logarithmic', title: { display: true, text: 'Parameters (M) →', font: {size:12} }, ticks: { font: {size:12} } },
         // Up-is-better convention.  Reverse the axis only when the chosen
         // metric is "lower-is-better" (e.g. FID, MAE) so that the achievable
         // top-right corner and the amber fill (which marks the dominated
         // region BELOW the curve) keep consistent semantics regardless of
         // which metric the user has selected.  Tooltips still show raw
         // values — only the visual orientation flips.
-        y: { reverse: !higher, title: { display: true, text: shortMetricLabel(chosen) + ' (↑ better)', font: {size:10} }, ticks: { font: {size:9} } },
+        y: { reverse: !higher, title: { display: true, text: shortMetricLabel(chosen) + ' (↑ better)', font: {size:12} }, ticks: { font: {size:12} } },
       },
     },
     plugins: [paretoOverlayPlugin],
@@ -6032,20 +6004,21 @@ async function analysisRenderProgression() {
     // Scope-matched board (component + axis when pinned), widening on miss — the
     // Total Score offered here must be the score of the selection on screen.
     const lb = await cmpLoadScopedLeaderboard(sc);
+    if (signal?.aborted) return;
     if (lb && lb.length && (TOTAL_SCORE in (lb[0] || {}))) {
       totalScoreMap = {};
-      lb.forEach(r => { totalScoreMap[r['Model']] = +r[TOTAL_SCORE]; });
+      lb.forEach(r => { totalScoreMap[r['Model']] = metricNumber(r[TOTAL_SCORE]); });
     }
   } catch (e) { /* fall back to per-metric default */ }
 
-  const { qualityMetrics: rawMetricCols } = getSummaryMetricColumns(Object.keys(rows[0]));
+  const rawMetricCols = measuredMetrics(getSummaryMetricColumns(Object.keys(rows[0])).qualityMetrics, rows);
   const metricCols = totalScoreMap ? [TOTAL_SCORE, ...rawMetricCols] : rawMetricCols;
   const chosen = (cmpState._progressionMetric && metricCols.includes(cmpState._progressionMetric))
     ? cmpState._progressionMetric
     : (totalScoreMap ? TOTAL_SCORE : metricCols[0]);
   const xAxis  = cmpState._progressionXAxis || 'year';
 
-  const yFor = (r) => (chosen === TOTAL_SCORE) ? (totalScoreMap[r['Model Name']]) : +r[chosen];
+  const yFor = (r) => (chosen === TOTAL_SCORE) ? (totalScoreMap[r['Model Name']]) : metricNumber(r[chosen]);
   // Build scatter points
   const points = rows.map(r => {
     const m = meta[r['Model Name']];
@@ -6113,9 +6086,9 @@ async function analysisRenderProgression() {
     };
     yearStripHTML = `<div style="display:flex; gap:8px; overflow-x:auto; padding:6px 2px 10px; margin-bottom:6px; scrollbar-width:none;">${
       yearStats.map((s, i) => `<div style="flex-shrink:0; min-width:96px; padding:8px 12px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); border-radius:0; font-variant-numeric:tabular-nums;">
-        <div style="font-size:10px; color:rgba(255,255,255,0.45); font-weight:700;">${s.year} · n=${s.n}</div>
+        <div style="font-size:12px; color:var(--text-tertiary); font-weight:700;">${s.year} · n=${s.n}</div>
         <div style="font-size:13px; color:#fff; font-weight:700; margin-top:2px;">${s.best.toFixed(3)}${_delta(i)}</div>
-        <div style="font-size:10px; color:rgba(255,255,255,0.5);">med ${s.median.toFixed(3)}</div>
+        <div style="font-size:12px; color:var(--text-tertiary);">med ${s.median.toFixed(3)}</div>
       </div>`).join('')
     }</div>`;
   }
@@ -6125,7 +6098,7 @@ async function analysisRenderProgression() {
   // reader see whether the headline metric pattern (newest = best?) holds
   // across the other metrics without flipping the main chart.
   function _yForCol(r, col) {
-    return (col === TOTAL_SCORE) ? (totalScoreMap && totalScoreMap[r['Model Name']]) : +r[col];
+    return (col === TOTAL_SCORE) ? (totalScoreMap && totalScoreMap[r['Model Name']]) : metricNumber(r[col]);
   }
   function _bestPerCol(col) {
     const hb = (col === TOTAL_SCORE) ? true : isHigherBetter(col);
@@ -6180,7 +6153,7 @@ async function analysisRenderProgression() {
     <div style="margin-top:18px;">
       <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; flex-wrap:wrap; gap:8px;">
         <div class="section-label" style="color:var(--amber-400);">All Metrics × Year — click a column header to promote</div>
-        <div style="font-size:10px; color:var(--text-muted); letter-spacing:0.3px;"><span style="color:#fbbf24;">★</span> = best on that metric · rows sorted by Model → Year (newest first)</div>
+        <div style="font-size:12px; color:var(--text-muted); letter-spacing:0.3px;"><span style="color:#fbbf24;">★</span> = best on that metric · rows sorted by Model → Year (newest first)</div>
       </div>
       <div class="data-table-wrapper">
         <table class="cmp-metric-table" style="font-size:12px;">
@@ -6206,12 +6179,12 @@ async function analysisRenderProgression() {
     <div class="section-label section-label-purple" style="margin-bottom:8px;">Progression — ${xAxis === 'year' ? 'Year' : 'Family'} vs ${shortMetricLabel(chosen)}</div>
     ${_methodologyHTML('progression')}
     <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-      <span style="font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.6px; font-weight:700;">X-axis</span>
+      <span style="font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.6px; font-weight:700;">X-axis</span>
       ${_metricPillsHTML('progression-x-pills', [{value:'year', label:'Year'}, {value:'family', label:'Family'}], xAxis)}
     </div>
     ${yearStripHTML}
     <div style="height:380px;"><canvas id="progression-chart"></canvas></div>
-    <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:14px; font-size:11px; color:var(--text-muted); align-items:center;">
+    <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--text-muted); align-items:center;">
       <span style="display:inline-flex; align-items:center; gap:5px;"><span style="display:inline-block; width:20px; height:2px; background:repeating-linear-gradient(90deg, rgba(153,97,255,0.7) 0 4px, transparent 4px 7px);"></span>Median</span>
       <span style="display:inline-flex; align-items:center; gap:5px;"><span style="display:inline-block; width:20px; height:8px; background:rgba(153,97,255,0.18); border:1px solid rgba(153,97,255,0.3);"></span>IQR p25–p75</span>
       <span style="display:inline-flex; align-items:center; gap:5px;"><span style="display:inline-block; width:20px; height:2px; background:#f59e0b;"></span>Best-so-far</span>
@@ -6222,7 +6195,7 @@ async function analysisRenderProgression() {
       ${mb ? `<span style="color:#f472b6;">▲ ${displayModelName(mb)}</span>` : ''}
     </div>
     ${tableHTML}
-    ${missing.length ? `<div style="margin-top:14px; font-size:11px; color:var(--text-muted); padding:8px 12px; background:rgba(255,255,255,0.02); border-radius:0;">
+    ${missing.length ? `<div style="margin-top:14px; font-size:12px; color:var(--text-muted); padding:8px 12px; background:rgba(255,255,255,0.02); border-radius:0;">
       <strong>Missing metadata:</strong> ${missing.join(', ')} — add them to <code style="background:rgba(255,255,255,0.05); padding:1px 4px; border-radius:1px;">websites/output/data/models_meta.json</code> to include in this plot.
     </div>` : ''}
   </div>`;
@@ -6270,8 +6243,8 @@ async function analysisRenderProgression() {
   ];
 
   const xConfig = (xAxis === 'year')
-    ? { type: 'linear', title: { display: true, text: 'Publication Year', font: {size:10} }, ticks: { stepSize: 1, font: {size:9}, callback: (v)=> v.toString() } }
-    : { type: 'category', labels: families, title: { display: true, text: 'Architecture Family', font: {size:10} }, ticks: { font: {size:9} } };
+    ? { type: 'linear', title: { display: true, text: 'Publication Year', font: {size:12} }, ticks: { stepSize: 1, font: {size:12}, callback: (v)=> v.toString() } }
+    : { type: 'category', labels: families, title: { display: true, text: 'Architecture Family', font: {size:12} }, ticks: { font: {size:12} } };
 
   // (higherBetter already computed up top for the year-trend best-so-far line)
 
@@ -6291,7 +6264,7 @@ async function analysisRenderProgression() {
       },
       scales: {
         x: xConfig,
-        y: { reverse: !higherBetter, title: { display: true, text: shortMetricLabel(chosen) + ' (↑ better)', font: {size:10} }, ticks: { font: {size:9} } },
+        y: { reverse: !higherBetter, title: { display: true, text: shortMetricLabel(chosen) + ' (↑ better)', font: {size:12} }, ticks: { font: {size:12} } },
       },
     },
   });
@@ -6323,10 +6296,14 @@ let _hashSyncReady = false;
 });
 function ieSync() {
   if (!_hashSyncReady) return;
+  pushHashState(comparisonSnapshot());
+}
+
+function comparisonSnapshot() {
   // Determine active category from the top tab strip
   const activeTab = document.querySelector('.analysis-tab.active');
   const cat = activeTab ? activeTab.id.replace('cat-tab-', '') : 'mathematical';
-  pushHashState({
+  return {
     cat: cat,
     mode: (cat === 'mathematical' || cat === 'qualitative') ? cmpState.mode : null,
     dim: cmpState.dim, task: cmpState.task,
@@ -6336,50 +6313,54 @@ function ieSync() {
     output: cmpState.outputType,
     scale: cmpState.dataScale, ds: cmpState.dataset,
     tk: cmpState.targetKey, d: cmpState.dimension, x: cmpState.axis,
-    ma: cmpState.modelA, mb: cmpState.modelB,
+    ma: cmpState.modelA, mb: cmpState.modelB, preset: cmpState.preset,
     // Per-tab dropdown state (Frontier metric, Progression x-axis & metric).
     // Without these the back button drops the dropdown selection — the user
     // returns to a chart that doesn't match the URL they just navigated from.
     fm: cmpState._frontierMetric,
     pxa: cmpState._progressionXAxis,
     pm: cmpState._progressionMetric,
-  });
+  };
 }
 
 // ── URL hash → state restore on load ──
 function analysisInitFromURL() {
-  const h = readHashState();
-  // Also accept query-string params so external entry points (Leaderboard's
-  // "Analyze" links, deep-linked emails) can preselect Model A and filters
-  // without crafting a hash:
-  //   analysis.html?dim=3d&task=prediction&output=field&ds=deepjeb_3d_2d_vertical&size=200&a=transolver_pp
-  const qs = new URLSearchParams(window.location.search);
-  ['dim','task','output','scale','ds','tk','d','ma','mb','a','b','cat','mode','size','model','fm','pxa','pm'].forEach(k => {
-    if (h[k] === undefined && qs.has(k)) h[k] = qs.get(k);
-  });
+  const h = savedView('analysis') || readEntryState([
+    'dim','task','output','scale','ds','tk','d','x','ma','mb','preset',
+    'a','b','cat','mode','size','model','fm','pxa','pm'
+  ]);
   // Aliases (leaderboard sends `a` for Model A; `model` / `size` kept as legacy)
   if (h.model && !h.ma) h.ma = h.model;
   if (h.size  && !h.scale) h.scale = h.size;
 
-  if (h.dim) cmpState.dim = h.dim;
-  if (h.task) cmpState.task = h.task;
-  if (h.output) cmpState.outputType = h.output;
+  // A hash change can point to a different problem in the same document.
+  // Rebuild its scope so a prior target, pair or board cannot leak into it.
+  cmpAllSummary = [];
+  cmpFiltered = [];
+  cmpState.sampleIndex = 0;
+  cmpState.umbrella = null;
+  cmpState.target = null;
+  cmpState.dim = h.dim || '3d';
+  cmpState.task = h.task || 'prediction';
+  cmpState.outputType = h.output || 'field';
   // 1D is scalar-prediction-only — a URL that sets dim=1d without task/output
   // (or with stale field/generation values) would build a nonexistent
   // dimension_1d/{generation,prediction/field} category. Normalize like cmpSetDim.
-  if (cmpState.dim === '1d') { cmpState.task = 'prediction'; cmpState.outputType = 'scalar'; }
-  if (h.scale) cmpState.dataScale = h.scale;
-  if (h.ds) cmpState.dataset = h.ds;
-  if (h.tk) cmpState.targetKey = h.tk;
-  if (h.d) cmpState.dimension = h.d;
-  if (h.x) cmpState.axis = h.x;
-  if (h.ma || h.a) cmpState.modelA = h.ma || h.a;
-  if (h.mb || h.b) cmpState.modelB = h.mb || h.b;
+  normalizeTaskSelection(cmpState);
+  cmpState.dataScale = h.scale || null;
+  cmpState.dataset = h.ds || null;
+  cmpState.targetKey = h.tk || null;
+  cmpState.dimension = h.d || null;
+  cmpState.axis = h.x || null;
+  cmpState.modelA = h.ma || h.a || null;
+  cmpState.modelB = h.mb || h.b || null;
+  cmpState.preset = ['baseline','top2','efficiency','extremes','custom'].includes(h.preset)
+    ? h.preset : (cmpState.modelA || cmpState.modelB ? 'custom' : 'baseline');
   // Per-tab dropdown state — must be seeded before the first analysisShowCategory
   // call so the matching tab renders with the URL-restored selection on first paint.
-  if (h.fm)  cmpState._frontierMetric    = h.fm;
-  if (h.pxa) cmpState._progressionXAxis  = h.pxa;
-  if (h.pm)  cmpState._progressionMetric = h.pm;
+  cmpState._frontierMetric = h.fm || null;
+  cmpState._progressionXAxis = h.pxa || null;
+  cmpState._progressionMetric = h.pm || null;
 
   // Backward-compat: legacy explorer hash used view=cmp&mode=qualitative|mathematical.
   // Resolve to the equivalent category.
@@ -6388,10 +6369,7 @@ function analysisInitFromURL() {
   } else if (h.cat) {
     analysisShowCategory(h.cat);
   } else {
-    // Default landing follows the new tab order — Trajectory is the first
-    // (and visually richest) head-to-head tab, so the cold-load impression
-    // showcases the page's strongest output. cmpApplyFilters auto-picks two
-    // top-ranked models so the chart populates without user interaction.
+    // The first tab shows the selected pair's training trajectory.
     analysisShowCategory('trajectory');
   }
 }
@@ -6414,6 +6392,12 @@ function analysisInitTabKeyboardNav() {
     else if (e.key === 'End') next = tabs.length - 1;
     if (next === idx) return;
     e.preventDefault();
+  window.matchMedia('(max-width: 768px)').addEventListener?.('change', () => {
+    if (_analysisPrevCat === 'qualitative' && cmpFiltered.length &&
+        cmpState.dim !== '1d' && (cmpState.task === 'generation' || cmpState.outputType === 'scalar')) {
+      cmpRenderVisual();
+    }
+  });
     const cat = tabs[next].id.replace('cat-tab-', '');
     analysisShowCategory(cat);
     tabs[next].focus();
@@ -6421,6 +6405,7 @@ function analysisInitTabKeyboardNav() {
 }
 function analysisInit() {
   analysisInitFromURL();
+  bindViewPreference('analysis', comparisonSnapshot);
   analysisInitTabKeyboardNav();
 }
 if (document.readyState === 'loading') {

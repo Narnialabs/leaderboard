@@ -156,15 +156,15 @@
      Font Size Adjustments
      ────────────────────────────────────────────────────────── */
   .section-label { font-size: 12px; }
-  .perf-label { font-size: 11px; }
+  .perf-label { font-size: 12px; }
   .data-table { font-size: 12px; }
-  .data-table thead th { font-size: 11px; }
-  .data-table .type-cell { font-size: 11px; }
-  .model-bar-overlay { font-size: 11px; }
-  .model-bar-info { font-size: 11px; }
-  .visual-card-label { font-size: 11px; }
-  .compare-row-label .sub { font-size: 11px; }
-  .page-footer .text { font-size: 11px; }
+  .data-table thead th { font-size: 12px; }
+  .data-table .type-cell { font-size: 12px; }
+  .model-bar-overlay { font-size: 12px; }
+  .model-bar-info { font-size: 12px; }
+  .visual-card-label { font-size: 12px; }
+  .compare-row-label .sub { font-size: 12px; }
+  .page-footer .text { font-size: 12px; }
 
   /* ──────────────────────────────────────────────────────────
      Data Table — horizontal scroll hint
@@ -173,7 +173,7 @@
     position: relative;
   }
 
-  .data-table-wrapper::after {
+  .data-table-wrapper[data-scrollable]::after {
     content: '\2190 scroll \2192';
     display: block;
     text-align: right;
@@ -293,7 +293,7 @@
     font-size: 12px;
     letter-spacing: 1px;
     margin-right: 0;
-    color: rgba(255,255,255,0.45);
+    color: var(--text-tertiary);
     width: 100%;
   }
 
@@ -332,20 +332,8 @@
     aspect-ratio: 1;
   }
 
-  /* 2D field triptychs: one sample per row, triptych stretches full width
-     so each GT/pred/|err| panel reads at ~⅓ of the card instead of needing
-     a horizontal scroll users tend not to discover.
-     `grid-template-columns: 1fr !important` is for explorer.html's variant
-     (renders `.f2d-samples` with `display:grid` and an inline
-     `minmax(420px,1fr)` that overflows a 375-px phone); harmless on
-     benchmark.html's flex variant because grid props are ignored when
-     display:flex is active. */
-  .f2d-samples {
-    flex-wrap: wrap !important;
-    overflow-x: visible !important;
-    gap: 8px !important;
-    grid-template-columns: 1fr !important;
-  }
+  /* Keep the three panels for each sample together on small screens. */
+  .f2d-samples { grid-template-columns: 1fr; gap: 8px; }
   .f2d-cell {
     flex: 1 1 100% !important;
     min-width: 0 !important;
@@ -418,33 +406,6 @@
     aspect-ratio: 1 / 1;
   }
 
-  /* Metrics table: horizontal scroll instead of compact truncation. Applied to
-     every .data-table-wrapper (they all carry the ←scroll→ hint via ::after
-     above), so it needs no :has() — which is unsupported on Safari <15.4 /
-     Firefox <121, where :has(.compact-metrics) would silently fail and leave the
-     table truncating hidden columns instead of scrolling. */
-  .data-table-wrapper {
-    overflow-x: auto !important;
-  }
-  #metrics-table.compact-metrics {
-    table-layout: auto !important;
-    width: max-content !important;
-  }
-  #metrics-table.compact-metrics tbody td {
-    max-width: none !important;
-    overflow: visible !important;
-    text-overflow: unset !important;
-    white-space: nowrap !important;
-  }
-  #metrics-table.compact-metrics .model-cell {
-    overflow: visible !important;
-    text-overflow: unset !important;
-  }
-  #metrics-table.compact-metrics thead th {
-    white-space: nowrap !important;
-    overflow: visible !important;
-    text-overflow: unset !important;
-  }
 
   /* 3D viewer height is JS-driven (see render3DGenAllModels → viewerHeight,
      written inline into .lb-pc-wrap). Don't add an !important override here —
@@ -525,7 +486,7 @@
   }
   #cmp-sample-idx {
     min-width: 40px !important;
-    font-size: 11px !important;
+    font-size: 12px !important;
   }
 
   /* ── Detail Performance Cards: 4 cols → 2×2 ── */
@@ -642,25 +603,6 @@
   .cmp-pc-viewer canvas,
   .cmp-pred-viewer canvas {
     touch-action: none;
-  }
-
-  /* ── Performance summary cards: 2-per-row on mobile ──
-     Originally only 3 sections (2d, 3d, 3d-gen). After explorer.html added
-     the prediction split, three more containers appeared (2d-field, 3d-scalar,
-     2d-scalar). Without their own rule they fell back to the inline
-     `min-width:120px; flex:1` from _renderCard(), which is fine but leaves
-     them slightly out of step with the older sections at the 375px breakpoint
-     (3 cards/row instead of 2). Bundle all seven under one selector so each
-     gallery section consistently lands at 2-per-row on phones. */
-  #perf-cards-2d .perf-card,
-  #perf-cards-3d .perf-card,
-  #perf-cards-3d-gen .perf-card,
-  #perf-cards-2d-field .perf-card,
-  #perf-cards-3d-scalar .perf-card,
-  #perf-cards-2d-scalar .perf-card,
-  #perf-cards-1d-scalar .perf-card {
-    flex: 1 1 calc(50% - 4px) !important;
-    min-width: calc(50% - 4px) !important;
   }
 
   /* ── Comparison summary cards: 2-per-row on mobile ── */
@@ -824,7 +766,7 @@
 
   /* M12: image card caption legibility */
   .image-card .caption {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   /* ══════════════════════════════════════════════════════════

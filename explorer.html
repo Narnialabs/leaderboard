@@ -50,7 +50,7 @@
 <script defer src="shared/lib/papaparse.min.js"></script>
 <script defer src="shared/lib/chart.umd.min.js"></script>
 <style>
-  .gf-label { font-size:11px; color:rgba(255,255,255,0.45); text-transform:uppercase; letter-spacing:1px; font-weight:700; }
+  .gf-label { font-size:12px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:1px; font-weight:700; }
   .gf-select { width:100%; background:rgba(255,255,255,0.06); color:#fff; border:1px solid rgba(255,255,255,0.1); border-radius:0; padding:7px 11px; font-size:14px; outline:none; margin-top:4px; }
   .gf-select option { background:#1a1a2e; }
   .gf-pill { cursor:pointer; padding:4px 11px; font-size:13px; border-radius:0; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.04); color:rgba(255,255,255,0.5); transition:all 0.15s; }
@@ -70,7 +70,7 @@
     display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
   }
   .exp-strip-title {
-    font-size: 10px; font-weight: 800; letter-spacing: 1px;
+    font-size: 12px; font-weight: 800; letter-spacing: 1px;
     text-transform: uppercase; color: rgba(255,255,255,0.45);
     padding-right: 6px;
   }
@@ -110,7 +110,7 @@
     margin-bottom: 7px;
   }
   .stat-group-label {
-    font-size: 10px; font-weight: 800; letter-spacing: 1.2px;
+    font-size: 12px; font-weight: 800; letter-spacing: 1.2px;
     text-transform: uppercase;
     padding: 2px 8px;
     background: rgba(255,255,255,0.04);
@@ -118,13 +118,13 @@
     border-opacity: 0.4; /* fallback, overridden by inline */
   }
   .stat-group-count {
-    font-size: 10px; font-weight: 700;
+    font-size: 12px; font-weight: 700;
     color: rgba(255,255,255,0.55);
     letter-spacing: 0.3px;
   }
   .stat-group-sub {
-    font-size: 10px; font-style: italic;
-    color: rgba(255,255,255,0.35);
+    font-size: 12px; font-style: italic;
+    color: var(--text-tertiary);
     letter-spacing: 0.2px;
   }
   .stat-group-rule {
@@ -141,29 +141,41 @@
   .pc-viewer-container { position:relative; width:100%; border-radius:0; overflow:hidden; background:var(--bg-deep); border:1px solid rgba(255,255,255,0.08); }
   .pc-viewer-container canvas { display:block; width:100% !important; height:100% !important; }
   .pc-controls { display:flex; gap:6px; align-items:center; padding:10px 14px; background:rgba(255,255,255,0.03); border-top:1px solid rgba(255,255,255,0.06); flex-wrap:wrap; }
-  .pc-controls label { font-size:10px; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.5px; }
+  .pc-controls label { font-size:12px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.5px; }
   .pc-sample-strip { display:flex; gap:4px; flex-wrap:wrap; }
-  .pc-sample-btn { width:28px; height:28px; border-radius:0; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); color:rgba(255,255,255,0.5); font-size:11px; font-weight:700; cursor:pointer; transition:all 0.15s; display:flex; align-items:center; justify-content:center; }
-  .pc-sample-btn.active { background:rgba(153,97,255,0.25); border-color:rgba(153,97,255,0.5); color:#9961FF; }
+  .pc-sample-btn { width:28px; height:28px; border-radius:0; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); color:var(--text-tertiary); font-size:12px; font-weight:700; cursor:pointer; transition:all 0.15s; display:flex; align-items:center; justify-content:center; }
+  .pc-sample-btn.active { background:rgba(153,97,255,0.25); border-color:rgba(153,97,255,0.5); color:#b794ff; }
   .pc-sample-btn:hover:not(.active) { background:rgba(255,255,255,0.08); color:#fff; }
-  .pc-info { font-size:10px; color:rgba(255,255,255,0.3); padding:6px 14px; display:flex; justify-content:space-between; }
-  .pc-color-btn { padding:2px 8px; border-radius:4px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); color:rgba(255,255,255,0.5); font-size:10px; cursor:pointer; transition:all 0.15s; }
+  .pc-info { font-size:12px; color:var(--text-tertiary); padding:6px 14px; display:flex; justify-content:space-between; }
+  .sample-status {
+    position:absolute; inset:0; z-index:16; display:flex; gap:12px;
+    align-items:center; justify-content:center; flex-direction:column;
+    text-align:center; padding:18px; color:var(--text-secondary);
+    font-size:14px; background:var(--bg-deep);
+  }
+  .sample-status button {
+    cursor:pointer; min-height:40px; padding:6px 20px; color:white;
+    border:1px solid #9961ff; background:#39265d;
+  }
+  .sample-unavailable > :not(.sample-status) { visibility:hidden; }
+  #pred3d-stats:empty { display:none; }
+  .pc-color-btn { min-height:28px; padding:3px 8px; border-radius:4px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); color:var(--text-secondary); font-size:12px; cursor:pointer; transition:all 0.15s; }
   .pc-color-btn.active { background:rgba(56,189,248,0.2); border-color:rgba(56,189,248,0.4); color:#38bdf8; }
 
   /* 3D Pred Viewer */
   .pred3d-viewer-wrap { display:flex; flex-direction:column; gap:8px; }
   .pred3d-panel { position:relative; border-radius:0; overflow:hidden; background:var(--bg-deep); border:1px solid rgba(255,255,255,0.08); }
-  .pred3d-panel-label { position:absolute; top:8px; left:10px; z-index:10; font-size:11px; font-weight:700; letter-spacing:0.5px; padding:2px 8px; border-radius:4px; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); }
-  .pred3d-panel-label.pred { color:#9961FF; }
+  .pred3d-panel-label { position:absolute; top:8px; left:10px; z-index:10; font-size:12px; font-weight:700; letter-spacing:0.5px; padding:2px 8px; border-radius:4px; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); }
+  .pred3d-panel-label.pred { color:#b794ff; }
   .pred3d-panel-label.gt { color:#34d399; }
   .pred3d-panel-label.error { color:#f59e0b; }
   /* .pred3d-canvas-wrap sizing lives in shared/style.css now (single source
      of truth for both explorer.html and analysis.html). */
-  .pred3d-stats { position:absolute; bottom:8px; right:10px; z-index:10; font-size:10px; color:rgba(255,255,255,0.5); background:rgba(0,0,0,0.5); padding:2px 8px; border-radius:4px; backdrop-filter:blur(4px); }
+  .pred3d-stats { position:absolute; bottom:8px; right:12px; z-index:10; font-size:12px; color:var(--text-secondary); background:rgba(0,0,0,0.5); padding:2px 8px; border-radius:4px; backdrop-filter:blur(4px); }
   .pred3d-controls { display:flex; gap:6px; align-items:center; padding:10px 14px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:0; flex-wrap:wrap; }
-  .pred3d-controls label { font-size:10px; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.5px; }
-  .pred3d-channel-btn { padding:2px 10px; border-radius:4px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); color:rgba(255,255,255,0.5); font-size:10px; cursor:pointer; transition:all 0.15s; }
-  .pred3d-channel-btn.active { background:rgba(153,97,255,0.25); border-color:rgba(153,97,255,0.5); color:#9961FF; }
+  .pred3d-controls label { font-size:12px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.5px; }
+  .pred3d-channel-btn { min-height:28px; padding:3px 10px; border-radius:4px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); color:var(--text-tertiary); font-size:12px; cursor:pointer; transition:all 0.15s; }
+  .pred3d-channel-btn.active { background:rgba(153,97,255,0.25); border-color:rgba(153,97,255,0.5); color:#dccaff; }
   .pred3d-channel-btn:hover:not(.active) { background:rgba(255,255,255,0.08); color:#fff; }
 
   /* Back button — distinct from filter pills */
@@ -181,15 +193,14 @@
 
   /* Scalar-scatter metric chips (R²/MAE/RMSE leading, then Params/Train/etc.) */
   .sm-chip { display:inline-flex; align-items:baseline; gap:5px; white-space:nowrap; }
-  .sm-chip .sm-k { color: rgba(255,255,255,0.4); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sm-chip .sm-k { color: var(--text-tertiary); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
   .sm-chip-dim { opacity: 0.85; padding-left: 10px; border-left: 1px solid rgba(255,255,255,0.1); }
   .sm-chip-dim + .sm-chip-dim { border-left: none; padding-left: 0; }
 
-  /* Mobile: the detail switcher's Model row can wrap to 4–5 lines on phone
-     widths (3D scalar prediction has 10 model pills).  Keeping it sticky
-     would shrink the actual viewer (point cloud / scatter / triptych) to
-     half-viewport.  Drop sticky here — users scroll back to flip models. */
-  @media (max-width: 768px) {
+  /* The longest model and dataset lists also need to wrap on tablets. */
+  #detail-switcher .filter-group { flex-wrap: wrap; }
+  #detail-switcher .filter-pill { padding: 4px 9px; }
+  @media (max-width: 1200px), (max-height: 620px) {
     #detail-switcher {
       position: static !important;
       top: auto !important;
@@ -207,6 +218,11 @@
 <script src="shared/data-loader.js"></script>
 <script src="shared/viz-common.js"></script>
 <script src="shared/url-state.js"></script>
+<script src="shared/filter-state.js"></script>
+<script src="shared/viewer-controls.js"></script>
+<script src="shared/asset-paths.js"></script>
+<script src="shared/field-manifest.js"></script>
+<script src="shared/field-scale.js"></script>
 
 <div class="page-content">
 
@@ -227,12 +243,13 @@
        "you're configuring a leaderboard view".  Right = a live counter that
        updates as filters narrow the gallery — purpose-specific to Explorer
        (no other page has a result count surface). -->
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.06);">
+  <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.06);">
     <div style="display:flex; align-items:center; gap:10px;">
       <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#34d399; box-shadow:0 0 8px rgba(52,211,153,0.55);"></span>
-      <span style="font-size:11px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:rgba(255,255,255,0.7);">Browse Inventory</span>
+      <span style="font-size:12px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:rgba(255,255,255,0.7);">Browse Inventory</span>
     </div>
-    <div id="explorer-result-count" style="font-size:11px; color:rgba(255,255,255,0.55); font-variant-numeric:tabular-nums;">— / — models</div>
+    <div id="explorer-result-count" style="font-size:12px; color:var(--text-tertiary); font-variant-numeric:tabular-nums;">— / — models</div>
+    <div class="view-preference" id="view-preference"></div>
   </div>
   <!-- Level 1: Dimension + Task (+ Output) — matches benchmark.html /
        analysis.html two-level task taxonomy so the site keeps one mental
@@ -241,47 +258,47 @@
   <div class="lb-filter-row" style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
     <div class="filter-group">
       <span class="filter-label">Dimension</span>
-      <button class="filter-pill active" data-explorer-dim="all" onclick="explorerSetFilter('dim','all',this)">All</button>
-      <button class="filter-pill"        data-explorer-dim="3d"  onclick="explorerSetFilter('dim','3d',this)">3D</button>
-      <button class="filter-pill"        data-explorer-dim="2d"  onclick="explorerSetFilter('dim','2d',this)">2D</button>
-      <button class="filter-pill"        data-explorer-dim="1d"  onclick="explorerSetFilter('dim','1d',this)">1D</button>
+      <button class="filter-pill active" data-explorer-dim="all" onclick="explorerSetFilter('dim','all')">All</button>
+      <button class="filter-pill"        data-explorer-dim="3d"  onclick="explorerSetFilter('dim','3d')">3D</button>
+      <button class="filter-pill"        data-explorer-dim="2d"  onclick="explorerSetFilter('dim','2d')">2D</button>
+      <button class="filter-pill"        data-explorer-dim="1d"  onclick="explorerSetFilter('dim','1d')">1D</button>
     </div>
     <div class="filter-group">
       <span class="filter-label">Task</span>
-      <button class="filter-pill active" data-explorer-task="all"        onclick="explorerSetFilter('task','all',this)">All</button>
-      <button class="filter-pill"        data-explorer-task="generation" onclick="explorerSetFilter('task','generation',this)">Generation</button>
-      <button class="filter-pill"        data-explorer-task="prediction" onclick="explorerSetFilter('task','prediction',this)">Prediction</button>
+      <button class="filter-pill active" data-explorer-task="all"        onclick="explorerSetFilter('task','all')">All</button>
+      <button class="filter-pill"        data-explorer-task="prediction" onclick="explorerSetFilter('task','prediction')">Prediction</button>
+      <button class="filter-pill"        data-explorer-task="generation" onclick="explorerSetFilter('task','generation')">Generation</button>
     </div>
     <div class="filter-group" id="explorer-output-group">
       <span class="filter-label">Output</span>
-      <button class="filter-pill active" data-explorer-output="all"    onclick="explorerSetFilter('output','all',this)">All</button>
-      <button class="filter-pill"        data-explorer-output="field"  onclick="explorerSetFilter('output','field',this)">Field</button>
-      <button class="filter-pill"        data-explorer-output="scalar" onclick="explorerSetFilter('output','scalar',this)">Scalar</button>
+      <button class="filter-pill active" data-explorer-output="all"    onclick="explorerSetFilter('output','all')">All</button>
+      <button class="filter-pill"        data-explorer-output="field"  onclick="explorerSetFilter('output','field')">Field</button>
+      <button class="filter-pill"        data-explorer-output="scalar" onclick="explorerSetFilter('output','scalar')">Scalar</button>
     </div>
   </div>
   <!-- Level 2: Data Size + Dataset — matches benchmark.html label and order. -->
   <div class="lb-filter-row" style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.06);">
     <div class="filter-group">
       <span class="filter-label">Data Size</span>
-      <button class="filter-pill active" data-explorer-size="all" onclick="explorerSetFilter('size','all',this)">All</button>
-      <button class="filter-pill"        data-explorer-size="XL"  onclick="explorerSetFilter('size','XL',this)">XL</button>
-      <button class="filter-pill"        data-explorer-size="L"   onclick="explorerSetFilter('size','L',this)">L</button>
-      <button class="filter-pill"        data-explorer-size="M"   onclick="explorerSetFilter('size','M',this)">M</button>
-      <button class="filter-pill"        data-explorer-size="S"   onclick="explorerSetFilter('size','S',this)">S</button>
+      <button class="filter-pill active" data-explorer-size="all" onclick="explorerSetFilter('size','all')">All</button>
+      <button class="filter-pill"        data-explorer-size="XL"  onclick="explorerSetFilter('size','XL')">XL</button>
+      <button class="filter-pill"        data-explorer-size="L"   onclick="explorerSetFilter('size','L')">L</button>
+      <button class="filter-pill"        data-explorer-size="M"   onclick="explorerSetFilter('size','M')">M</button>
+      <button class="filter-pill"        data-explorer-size="S"   onclick="explorerSetFilter('size','S')">S</button>
     </div>
     <div class="filter-group">
       <span class="filter-label">Dataset</span>
-      <button class="filter-pill active" data-explorer-dataset="all"        onclick="explorerSetFilter('dataset','all',this)">All</button>
-      <button class="filter-pill"        data-explorer-dataset="deepjeb"    onclick="explorerSetFilter('dataset','deepjeb',this)">DeepJEB</button>
-      <button class="filter-pill"        data-explorer-dataset="deepwheel"  onclick="explorerSetFilter('dataset','deepwheel',this)">DeepWheel</button>
-      <button class="filter-pill"        data-explorer-dataset="drivaernet" onclick="explorerSetFilter('dataset','drivaernet',this)">DrivAerNet</button>
-      <button class="filter-pill"        data-explorer-dataset="drivaerml"  onclick="explorerSetFilter('dataset','drivaerml',this)">DrivAerML</button>
-      <button class="filter-pill"        data-explorer-dataset="hiliftaeroml" onclick="explorerSetFilter('dataset','hiliftaeroml',this)">HiLiftAeroML</button>
-      <button class="filter-pill"        data-explorer-dataset="airfrans"   onclick="explorerSetFilter('dataset','airfrans',this)">AirfRANS</button>
-      <button class="filter-pill"        data-explorer-dataset="darcy"      onclick="explorerSetFilter('dataset','darcy',this)">Darcy</button>
-      <button class="filter-pill"        data-explorer-dataset="concrete"   onclick="explorerSetFilter('dataset','concrete',this)">Concrete</button>
-      <button class="filter-pill"        data-explorer-dataset="airfoil"    onclick="explorerSetFilter('dataset','airfoil',this)">Airfoil</button>
-      <button class="filter-pill"        data-explorer-dataset="cmapss"     onclick="explorerSetFilter('dataset','cmapss',this)">CMAPSS</button>
+      <button class="filter-pill active" data-explorer-dataset="all"        onclick="explorerSetFilter('dataset','all')">All</button>
+      <button class="filter-pill"        data-explorer-dataset="deepjeb"    onclick="explorerSetFilter('dataset','deepjeb')">DeepJEB</button>
+      <button class="filter-pill"        data-explorer-dataset="deepwheel"  onclick="explorerSetFilter('dataset','deepwheel')">DeepWheel</button>
+      <button class="filter-pill"        data-explorer-dataset="drivaernet" onclick="explorerSetFilter('dataset','drivaernet')">DrivAerNet</button>
+      <button class="filter-pill"        data-explorer-dataset="drivaerml"  onclick="explorerSetFilter('dataset','drivaerml')">DrivAerML</button>
+      <button class="filter-pill"        data-explorer-dataset="hiliftaeroml" onclick="explorerSetFilter('dataset','hiliftaeroml')">HiLiftAeroML</button>
+      <button class="filter-pill"        data-explorer-dataset="airfrans"   onclick="explorerSetFilter('dataset','airfrans')">AirfRANS</button>
+      <button class="filter-pill"        data-explorer-dataset="darcy"      onclick="explorerSetFilter('dataset','darcy')">Darcy</button>
+      <button class="filter-pill"        data-explorer-dataset="airfoil"    onclick="explorerSetFilter('dataset','airfoil')">Airfoil</button>
+      <button class="filter-pill"        data-explorer-dataset="concrete"   onclick="explorerSetFilter('dataset','concrete')">Concrete</button>
+      <button class="filter-pill"        data-explorer-dataset="cmapss"     onclick="explorerSetFilter('dataset','cmapss')">CMAPSS</button>
     </div>
   </div>
 </div>
@@ -301,24 +318,24 @@
             <span class="exp-strip-num" style="color:#9961FF;">7</span> Categories
           </button>
           <span class="exp-strip-sep">·</span>
+          <button class="exp-strip-chip" data-stat="3d-pred" onclick="explorerToggleStat('3d-pred')">
+            <span class="exp-strip-num" style="color:#38bdf8;">21</span> 3D Pred
+          </button>
           <button class="exp-strip-chip" data-stat="3d-gen" onclick="explorerToggleStat('3d-gen')">
             <span class="exp-strip-num" style="color:#22c55e;">6</span> 3D Gen
           </button>
-          <button class="exp-strip-chip" data-stat="3d-pred" onclick="explorerToggleStat('3d-pred')">
-            <span class="exp-strip-num" style="color:#38bdf8;">19</span> 3D Pred
+          <button class="exp-strip-chip" data-stat="2d-pred" onclick="explorerToggleStat('2d-pred')">
+            <span class="exp-strip-num" style="color:#38bdf8;">15</span> 2D Pred
           </button>
           <button class="exp-strip-chip" data-stat="2d-gen" onclick="explorerToggleStat('2d-gen')">
             <span class="exp-strip-num" style="color:#22c55e;">9</span> 2D Gen
-          </button>
-          <button class="exp-strip-chip" data-stat="2d-pred" onclick="explorerToggleStat('2d-pred')">
-            <span class="exp-strip-num" style="color:#38bdf8;">15</span> 2D Pred
           </button>
           <button class="exp-strip-chip" data-stat="1d-pred" onclick="explorerToggleStat('1d-pred')">
             <span class="exp-strip-num" style="color:#38bdf8;">16</span> 1D Pred
           </button>
           <span class="exp-strip-sep">·</span>
           <button class="exp-strip-chip" data-stat="datasets" onclick="explorerToggleStat('datasets')">
-            <span class="exp-strip-num" style="color:#f472b6;">9</span> Datasets
+            <span class="exp-strip-num" style="color:#f472b6;">10</span> Datasets
           </button>
           <button class="exp-strip-chip" data-stat="sizes" onclick="explorerToggleStat('sizes')">
             <span class="exp-strip-num" style="color:#f59e0b;">4</span> Sizes
@@ -327,56 +344,46 @@
         <div id="stat-detail" class="collapsible-body" style="margin-top:0;"></div>
       </div>
 
-      <!-- Each section carries data-task / data-dim so the sticky filter strip
-           above can show/hide the entire .glass card via attribute matching.
-           Group headers (.summary-task-group) carry the task tag too so they
-           hide alongside their child sections. -->
-      <div class="summary-task-group" data-task="generation" style="color:#22c55e;">Generation</div>
+      <!-- 3D Field Prediction Summary -->
+      <div class="glass exp-section" data-tree="3d-pred-field" data-task="field" data-dim="3d" style="padding:16px 20px; margin-bottom:16px;">
+        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">3D Field Prediction</div>
+        <div class="exp-grid" id="perf-cards-3d"></div>
+      </div>
 
       <!-- 3D Generation Summary -->
-      <div class="glass exp-section" data-task="generation" data-dim="3d" style="padding:16px 20px; margin-bottom:16px;">
+      <div class="glass exp-section" data-tree="3d-gen" data-task="generation" data-dim="3d" style="padding:16px 20px; margin-bottom:16px;">
         <div class="section-label" style="color:#22c55e; margin-bottom:14px;">3D Generation</div>
-        <div class="flex gap-8 flex-wrap" id="perf-cards-3d-gen"></div>
+        <div class="exp-grid" id="perf-cards-3d-gen"></div>
       </div>
 
-      <!-- 2D Generation Summary -->
-      <div class="glass exp-section" data-task="generation" data-dim="2d" style="padding:16px 20px; margin-bottom:16px;">
-        <div class="section-label" style="color:#22c55e; margin-bottom:14px;">2D Generation</div>
-        <div class="flex gap-8 flex-wrap" id="perf-cards-2d"></div>
-      </div>
-
-      <div class="summary-task-group" data-task="field" style="color:#38bdf8;">Field Prediction</div>
-
-      <!-- 3D Field Prediction Summary -->
-      <div class="glass exp-section" data-task="field" data-dim="3d" style="padding:16px 20px; margin-bottom:16px;">
-        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">3D — Field</div>
-        <div class="flex gap-8 flex-wrap" id="perf-cards-3d"></div>
+      <!-- 3D Scalar Prediction Summary -->
+      <div class="glass exp-section" data-tree="3d-pred-scalar" data-task="scalar" data-dim="3d" style="padding:16px 20px; margin-bottom:16px;">
+        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">3D Scalar Prediction</div>
+        <div class="exp-grid" id="perf-cards-3d-scalar"></div>
       </div>
 
       <!-- 2D Field Prediction Summary -->
-      <div class="glass exp-section" data-task="field" data-dim="2d" style="padding:16px 20px; margin-bottom:16px;">
-        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">2D — Field</div>
-        <div class="flex gap-8 flex-wrap" id="perf-cards-2d-field"></div>
+      <div class="glass exp-section" data-tree="2d-pred-field" data-task="field" data-dim="2d" style="padding:16px 20px; margin-bottom:16px;">
+        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">2D Field Prediction</div>
+        <div class="exp-grid" id="perf-cards-2d-field"></div>
       </div>
 
-      <div class="summary-task-group" data-task="scalar" style="color:#38bdf8;">Scalar Prediction</div>
-
-      <!-- 3D Scalar Prediction Summary -->
-      <div class="glass exp-section" data-task="scalar" data-dim="3d" style="padding:16px 20px; margin-bottom:16px;">
-        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">3D — Scalar</div>
-        <div class="flex gap-8 flex-wrap" id="perf-cards-3d-scalar"></div>
+      <!-- 2D Generation Summary -->
+      <div class="glass exp-section" data-tree="2d-gen" data-task="generation" data-dim="2d" style="padding:16px 20px; margin-bottom:16px;">
+        <div class="section-label" style="color:#22c55e; margin-bottom:14px;">2D Generation</div>
+        <div class="exp-grid" id="perf-cards-2d"></div>
       </div>
 
       <!-- 2D Scalar Prediction Summary -->
-      <div class="glass exp-section" data-task="scalar" data-dim="2d" style="padding:16px 20px; margin-bottom:16px;">
-        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">2D — Scalar</div>
-        <div class="flex gap-8 flex-wrap" id="perf-cards-2d-scalar"></div>
+      <div class="glass exp-section" data-tree="2d-pred-scalar" data-task="scalar" data-dim="2d" style="padding:16px 20px; margin-bottom:16px;">
+        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">2D Scalar Prediction</div>
+        <div class="exp-grid" id="perf-cards-2d-scalar"></div>
       </div>
 
       <!-- 1D Scalar Prediction Summary (tabular: concrete/airfoil; timeseries: cmapss RUL) -->
-      <div class="glass exp-section" data-task="scalar" data-dim="1d" style="padding:16px 20px; margin-bottom:16px;">
-        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">1D — Scalar</div>
-        <div class="flex gap-8 flex-wrap" id="perf-cards-1d-scalar"></div>
+      <div class="glass exp-section" data-tree="1d-pred-scalar" data-task="scalar" data-dim="1d" style="padding:16px 20px; margin-bottom:16px;">
+        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">1D Scalar Prediction</div>
+        <div class="exp-grid" id="perf-cards-1d-scalar"></div>
       </div>
 
     </div>
@@ -439,11 +446,6 @@ function copyEmail(el) {
   });
 }
 
-// Stable across page loads so the browser cache is actually used for the
-// hundreds of PNG/bin/JSON assets each session touches. Bump on deploy when
-// the underlying data regenerates (kept in sync across explorer/benchmark/analysis).
-const PAGE_CACHE_BUST = 'v20261130a';
-
 // ── Sticky filter strip — narrows the gallery to a Task / Dim / Dataset
 // subset and sets the default Size used when opening a card.
 //   Task    → hide sections (and their group header)
@@ -490,33 +492,21 @@ function _explorerSectionTaskOk(sectionTask) {
   return true;
 }
 
-function explorerSetFilter(kind, value, btn) {
+function explorerSetFilter(kind, value) {
   _explorerFilter[kind] = value;
-  if (btn && btn.parentElement) {
-    btn.parentElement.querySelectorAll(`[data-explorer-${kind}]`).forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+  if (kind === 'dim' && value === '1d') {
+    if (_explorerFilter.task === 'generation') _explorerFilter.task = 'all';
+    if (_explorerFilter.output === 'field') _explorerFilter.output = 'all';
   }
-  // Output row is hidden only when Task=Generation (Output doesn't apply
-  // there).  For Task=All and Task=Prediction it stays visible — Output
-  // is a meaningful constraint in both cases (see _explorerSectionTaskOk).
-  if (kind === 'task') {
-    const outputGroup = document.getElementById('explorer-output-group');
-    if (outputGroup) outputGroup.style.display = (value === 'generation') ? 'none' : '';
-    if (value === 'generation' && _explorerFilter.output !== 'all') {
-      _explorerFilter.output = 'all';
-      document.querySelectorAll('[data-explorer-output]').forEach(b => b.classList.remove('active'));
-      const allBtn = document.querySelector('[data-explorer-output="all"]');
-      if (allBtn) allBtn.classList.add('active');
-    }
-  }
+  if (kind === 'task' && value === 'generation') _explorerFilter.output = 'all';
   applyExplorerFilter();
 }
 function applyExplorerFilter() {
-  const d = _explorerFilter.dim, ds = _explorerFilter.dataset;
+  const d = _explorerFilter.dim;
 
   // Pass 1: collect the union of dataset tokens that are reachable under the
   // current Task + Dim selection (ignoring the dataset filter itself). Used
-  // by pass 3 to grey out Dataset pills that would render an empty gallery
+  // by the final pass to grey out Dataset pills that would render an empty gallery
   // if clicked — same UX pattern Benchmark uses for its Output / Target Key
   // pills. Without this, picking Task=Scalar leaves DeepJEB / DrivAerNet as
   // selectable pills that always yield "no models".
@@ -529,6 +519,8 @@ function applyExplorerFilter() {
       (card.dataset.datasets || '').split(',').filter(Boolean).forEach(tok => reachable.add(tok));
     });
   });
+  if (!reachable.has(_explorerFilter.dataset)) _explorerFilter.dataset = 'all';
+  const ds = _explorerFilter.dataset;
 
   // Pass 2: actually show/hide sections + cards using all three filters.
   let visibleTotal = 0, grandTotal = 0;
@@ -562,46 +554,22 @@ function applyExplorerFilter() {
       : 'rgba(153,97,255,0.85)';
   }
 
-  document.querySelectorAll('.summary-task-group').forEach(el => {
-    el.style.display = _explorerSectionTaskOk(el.dataset.task) ? '' : 'none';
-  });
-
-  // Output↔Task coupling: when Output is constrained to field/scalar, only
-  // Prediction is meaningful — Generation has no output type, so disable the
-  // Task=Generation pill (same disabling pattern as Dataset below). If the
-  // active task becomes invalid, fall back to 'all' and re-run.
-  const oNow = _explorerFilter.output;
-  document.querySelectorAll('[data-explorer-task]').forEach(btn => {
-    const v = btn.dataset.explorerTask;
-    const taskOk = (oNow === 'all') || v !== 'generation';
-    btn.classList.toggle('pill-disabled', !taskOk);
-    btn.disabled = !taskOk;
-    if (!taskOk && _explorerFilter.task === v) {
-      _explorerFilter.task = 'all';
-      document.querySelectorAll('[data-explorer-task]').forEach(b => b.classList.remove('active'));
-      const allBtn = document.querySelector('[data-explorer-task="all"]');
-      if (allBtn) allBtn.classList.add('active');
-    }
-  });
-
-  // Pass 3: disable Dataset pills whose token isn't reachable under Task+Dim.
-  // If the active dataset becomes invalid, fall back to 'all' and re-run the
-  // filter so the gallery doesn't sit on an empty selection.
-  let needsRerun = false;
-  document.querySelectorAll('[data-explorer-dataset]').forEach(btn => {
-    const v = btn.dataset.explorerDataset;
-    const ok = (v === 'all') || reachable.has(v);
-    btn.classList.toggle('pill-disabled', !ok);
-    btn.disabled = !ok;
-    if (!ok && _explorerFilter.dataset === v) {
-      _explorerFilter.dataset = 'all';
-      document.querySelectorAll('[data-explorer-dataset]').forEach(b => b.classList.remove('active'));
-      const allBtn = document.querySelector('[data-explorer-dataset="all"]');
-      if (allBtn) allBtn.classList.add('active');
-      needsRerun = true;
-    }
-  });
-  if (needsRerun) applyExplorerFilter();
+  // Only scalar predictions are published for 1D.
+  const outputGroup = document.getElementById('explorer-output-group');
+  outputGroup.style.display = _explorerFilter.task === 'generation' ? 'none' : '';
+  for (const kind of Object.keys(_explorerFilter)) {
+    const attr = 'data-explorer-' + kind;
+    document.querySelectorAll('[' + attr + ']').forEach(btn => {
+      const value = btn.getAttribute(attr);
+      btn.classList.toggle('active', value === _explorerFilter[kind]);
+      const disabled = (kind === 'task' && value === 'generation' &&
+          (d === '1d' || _explorerFilter.output !== 'all')) ||
+        (kind === 'output' && value === 'field' && d === '1d') ||
+        (kind === 'dataset' && value !== 'all' && !reachable.has(value));
+      btn.classList.toggle('pill-disabled', disabled);
+      btn.disabled = disabled;
+    });
+  }
 }
 window.explorerSetFilter = explorerSetFilter;
 
@@ -612,37 +580,37 @@ const _STAT_DETAIL = {
   categories: {
     color: '#9961FF',
     title: '7 model categories',
-    body: 'Three input modalities (1D tabular/timeseries, 2D image, 3D point cloud) × generation / field / scalar task families. Each cell holds a full model lineup trained at four data scales.',
-    chips: ['3D Generation', '2D Generation', '3D Field Prediction', '2D Field Prediction', '3D Scalar Prediction', '2D Scalar Prediction', '1D Scalar Prediction'],
+    body: 'Models are grouped by input dimension and task. Within each category, browse by architecture family and model name.',
+    chips: [],
   },
   '3d-gen': {
     color: '#22c55e',
     title: '6 × 3D Generation models',
-    body: 'Point-cloud generators on DeepJEB / DrivAerNet — one model per architectural family from GAN to diffusion.',
-    chips: ['3D-GAN', 'DeepSDF', 'PointFlow', 'ShapeGF', 'AtlasNet', 'Diffusion3D'],
+    body: 'Point-cloud generators trained on DeepJEB, DeepWheel and DrivAerNet.',
+    chips: [],
   },
   '3d-pred': {
     color: '#38bdf8',
     title: '21 × 3D Prediction models',
-    body: '11 field-prediction networks (point-cloud → per-point displacement / pressure / velocity) + 10 scalar-prediction networks (point-cloud → mass / natural frequency).',
+    body: 'Field models predict quantities such as stress and pressure at each point. Scalar models predict quantities such as mass, natural frequency and aerodynamic loads.',
     groups: [
-      { label: 'Field', sub: 'point-cloud → per-point', chips: ['Transolver++', 'Transolver', 'Transolver-3', 'HNO', 'GeoTransolver', 'GeoFLARE', 'DoMINO', 'LinearNO', 'PointNet', 'RegDGCNN', 'GeoFNO'] },
-      { label: 'Scalar', sub: 'point-cloud → 1 value', chips: ['PointNet', 'PointNet++', 'PointNet++ Lite', 'DGCNN', 'PCT', 'PCT-Small', 'Point Transformer', 'PT-Small', 'PointMLP', 'PointMLP-Elite'] },
+      { label: 'Field', sub: 'point-cloud → per-point', chips: [] },
+      { label: 'Scalar', sub: 'point-cloud → 1 value', chips: [] },
     ],
   },
   '2d-gen': {
     color: '#22c55e',
     title: '9 × 2D Generation models',
-    body: 'Image generators on DeepJEB / DrivAerNet / DeepWheel — covering classical GAN variants, VAE/VQ-VAE, and DDPM diffusion.',
-    chips: ['DDPM', 'VAE', 'VQ-VAE', 'GAN', 'DCGAN', 'LSGAN', 'WGAN-CP', 'WGAN-GP', 'R1GAN'],
+    body: 'Image generators trained on DeepJEB, DeepWheel and DrivAerNet, including GANs, autoencoders and diffusion models.',
+    chips: [],
   },
   '2d-pred': {
     color: '#38bdf8',
     title: '15 × 2D Prediction models',
-    body: '8 field-prediction (RGB → depth) + 7 scalar-prediction (RGB → mass / mode) — U-Net family, FPN, depth-pretrained DPT/GLPN, plus CNN/ViT backbones for scalars.',
+    body: 'Field models predict structural, depth and flow maps. Scalar models predict individual physical quantities.',
     groups: [
-      { label: 'Field', sub: 'RGB → depth map', chips: ['U-Net', 'ResNet-UNet', 'Attention U-Net', 'U-Net++', 'SegFormer-B0', 'FPN', 'GLPN', 'DPT-Hybrid'] },
-      { label: 'Scalar', sub: 'RGB → 1 value', chips: ['SimpleCNN', 'ResNet-18', 'ResNet-34', 'EfficientNet-B0', 'ConvNeXt-Tiny', 'DenseNet-121', 'ViT-Tiny'] },
+      { label: 'Field', sub: 'image → field', chips: [] },
+      { label: 'Scalar', sub: 'RGB → 1 value', chips: [] },
     ],
   },
   '1d-pred': {
@@ -650,21 +618,21 @@ const _STAT_DETAIL = {
     title: '16 × 1D Prediction models',
     body: '10 tabular regressors (feature vector → scalar: concrete strength, airfoil self-noise) + 6 timeseries RUL networks (CMAPSS turbofan sensor sequence → remaining useful life).',
     groups: [
-      { label: 'Tabular', sub: 'features → 1 value', chips: ['TabPFN', 'Gaussian Process', 'Random Forest', 'XGBoost', 'LightGBM', 'Ridge', 'MLP', 'FT-Transformer', 'NODE', 'TabNet'] },
-      { label: 'Timeseries (RUL)', sub: 'sequence → 1 value', chips: ['LSTM', 'BiLSTM', 'DCNN', 'TCN', 'CNN-LSTM', 'DAST'] },
+      { label: 'Tabular', sub: 'features → 1 value', chips: [] },
+      { label: 'Timeseries (RUL)', sub: 'sequence → 1 value', chips: [] },
     ],
   },
   sizes: {
     color: '#f59e0b',
     title: '4 training-set sizes',
-    body: 'Each model is trained at four data scales so scaling-curve analysis is built in. 2D image tasks use larger N because images are cheaper than point clouds.',
-    chips: ['S — 20 / 50', 'M — 50 / 100', 'L — 100 / 200', 'XL — 200 / 500', '(3D / 2D respectively)'],
+    body: '2D generation uses 50 to 500 training examples. All other categories use 20 to 200.',
+    chips: ['S — 20 / 50', 'M — 50 / 100', 'L — 100 / 200', 'XL — 200 / 500'],
   },
   datasets: {
     color: '#f472b6',
     title: '10 dataset families',
-    body: 'Real-world engineering data, not toy shapes — CAD-derived geometry plus tabular/timeseries benchmarks. Each family emphasises a different physics or analysis regime.',
-    chips: ['DeepJEB — engine bracket topology', 'DeepWheel — wheel rim modal analysis', 'DrivAerNet — automotive aerodynamics', 'DrivAerML — automotive surface/volume CFD', 'HiLiftAeroML — high-lift aircraft CFD', 'AirfRANS — airfoil RANS flow', 'Darcy — PDEBench Darcy flow', 'Concrete — mix-design strength', 'Airfoil — self-noise', 'CMAPSS — turbofan RUL'],
+    body: 'These datasets cover structural mechanics, fluid dynamics and regression on tabular data and time series.',
+    chips: ['DeepJEB — engine bracket topology', 'DeepWheel — wheel rim modal analysis', 'DrivAerNet — automotive aerodynamics', 'DrivAerML — automotive surface/volume CFD', 'HiLiftAeroML — high-lift aircraft CFD', 'AirfRANS — airfoil RANS flow', 'Darcy — PDEBench Darcy flow', 'Airfoil — self-noise', 'Concrete — mix-design strength', 'CMAPSS — turbofan RUL'],
   },
 };
 let _activeStatKey = null;
@@ -706,7 +674,7 @@ function explorerToggleStat(key) {
   } else {
     chipsBlock = `<div style="display:flex; flex-wrap:wrap; gap:6px;">${
       d.chips.map(c => c.startsWith('—')
-        ? `<span style="font-size:10px; color:rgba(255,255,255,0.35); text-transform:uppercase; letter-spacing:0.5px; padding:2px 6px;">${c}</span>`
+        ? `<span style="font-size:12px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.5px; padding:2px 6px;">${c}</span>`
         : renderChip(c)).join('')
     }</div>`;
   }
@@ -802,9 +770,9 @@ const EXPERIMENTS = {
     type: '2d-pred',
     variantsByDataset: {
       'deepwheel_2d_2d_depth':        ['depth'],
-      'deepjeb_2d_2d_structural':     ['displacement', 'stress'],
+      'deepjeb_2d_2d_structural':     ['stress', 'displacement'],
       'pdebenchdarcy_2d_2d_pressure': ['pressure'],
-      'airfrans_2d_2d_flow':          ['u', 'v', 'p_over_rho', 'nu_t'],
+      'airfrans_2d_2d_flow':          ['p_over_rho', 'u', 'v', 'nu_t'],
     },
     // deepjeb structural is COUPLED (one out_dim=2 checkpoint emits displacement +
     // stress), so its run-name is tokenless like the 3d-field datasets and its two
@@ -829,7 +797,7 @@ const EXPERIMENTS = {
     variants: ['mass', 'mode_freq_7', 'mode_freq_11'],
     variantsByDataset: {
       deepwheel_2d_1d: ['mass', 'mode_freq_7', 'mode_freq_11'],
-      deepjeb_2d_1d_structural: ['displacement', 'stress'],
+      deepjeb_2d_1d_structural: ['stress', 'displacement'],
     },
     // milestone10.0 coupled deepjeb scalar into one out_dim=2 checkpoint → tokenless
     // run-name; its variants are components of that run. deepwheel stays out: its
@@ -870,7 +838,7 @@ const EXPERIMENTS = {
     variants: ['mass', 'mode_freq_7', 'mode_freq_11'],
     variantsByDataset: {
       deepwheel_3d_1d: ['mass', 'mode_freq_7', 'mode_freq_11'],
-      deepjeb_3d_1d_structural: ['displacement', 'stress'],
+      deepjeb_3d_1d_structural: ['stress', 'displacement'],
       hiliftaeroml_3d_1d_loads: ['lift_coeff', 'drag_coeff', 'moment_coeff'],
     },
     // See the 2d-pred-scalar note: coupled → tokenless run-name, deepwheel excluded.
@@ -935,8 +903,12 @@ const EXPERIMENTS = {
 // Publication-excluded models (license) — defense-in-depth guard so explorer never
 // surfaces them even if an inference artifact slips into the published tree.
 const EXPLORER_EXCLUDE_MODELS = new Set(['narnia_sdf', 'narnia_abupt', 'svmoe_abupt', 'abupt', 'abupt_joint', 'abupt_port']);
-for (const _exp of Object.values(EXPERIMENTS)) {
-  if (Array.isArray(_exp.models)) _exp.models = _exp.models.filter(m => !EXPLORER_EXCLUDE_MODELS.has(m.name));
+for (const exp of Object.values(EXPERIMENTS)) {
+  exp.models = exp.models.filter(m => !EXPLORER_EXCLUDE_MODELS.has(m.name));
+  exp.datasets = sortDatasets(exp.datasets);
+  for (const model of exp.models) {
+    if (model.datasets) model.datasets = sortDatasets(model.datasets);
+  }
 }
 
 
@@ -980,6 +952,16 @@ const _MODEL_LABEL_OVERRIDES = {
 function _switcherModelLabel(name) {
   return _MODEL_LABEL_OVERRIDES[name] || (typeof displayModelName === 'function' ? displayModelName(name) : name);
 }
+// A dataset family can expose several runs with the same display name.
+function detailDatasetLabel(dataset) {
+  const variant = dataset.match(/_\d+d_\d+d_(.+)$/i)?.[1];
+  const name = displayDataset(dataset);
+  if (!variant) return name;
+  const label = variant === 'centerplane' ? 'Center plane'
+    : variant.replaceAll('_', ' ').replace(/^./, c => c.toUpperCase());
+  return `${name} · ${label}`;
+}
+
 function buildDetailSwitcher(treeId, model, size, dataset) {
   const el = document.getElementById('detail-switcher');
   if (!el) return;
@@ -1021,7 +1003,7 @@ function buildDetailSwitcher(treeId, model, size, dataset) {
     ? datasets.map(d => {
         const isActive = d === dataset;
         return `<button class="filter-pill ${isActive ? 'active' : ''}"
-          onclick="window._detailSwitchDataset('${treeId}','${model}','${d}')">${displayDataset(d)}</button>`;
+          onclick="window._detailSwitchDataset('${treeId}','${model}','${d}')">${detailDatasetLabel(d)}</button>`;
       }).join('')
     : '';
 
@@ -1063,12 +1045,12 @@ window._detailSwitchModel = function(treeId, modelName) {
   const size = sizes.includes(parseInt(curSize)) ? parseInt(curSize) : sizes[sizes.length - 1];
   const datasets = target.datasets || exp.datasets || [];
   const dataset = datasets.includes(curDataset) ? curDataset : datasets[0];
-  selectExperiment(`${treeId}|${modelName}|${size}|${dataset}`);
+  selectExperiment(`${treeId}|${modelName}|${size}|${dataset}`, dataset === curDataset ? window._detailPerfCtx : null);
 };
 window._detailSwitchSize = function(treeId, modelName, newSize) {
   const cur = (document.getElementById('detail-view').dataset.current || '').split('|');
   const [, , , curDataset] = cur;
-  selectExperiment(`${treeId}|${modelName}|${newSize}|${curDataset}`);
+  selectExperiment(`${treeId}|${modelName}|${newSize}|${curDataset}`, window._detailPerfCtx);
 };
 window._detailSwitchDataset = function(treeId, modelName, newDataset) {
   const cur = (document.getElementById('detail-view').dataset.current || '').split('|');
@@ -1101,6 +1083,16 @@ function resolveRunPath(exp, model, size, dataset, variant) {
     : `${exp.basePath}/${model}_${size}_${variant}/${dataset}`;
 }
 
+const beginPerformance = latestRequest();
+
+function selectVariant(variant, channel = null) {
+  const ctx = window._detailPerfCtx;
+  if (!ctx) return;
+  ctx.variant = variant;
+  ctx.channel = channel;
+  ieSync();
+}
+
 // Render (or re-render) the perf card for the currently bound detail view. Reads
 // window._detailPerfCtx, set by selectExperiment, so the variant handlers can call it
 // with just the new variant. No-ops when nothing is bound.
@@ -1110,14 +1102,19 @@ async function renderDetailPerf(variant) {
   if (!ctx || !perfDiv) return;
   const exp = EXPERIMENTS[ctx.treeId];
   if (!exp) return;
+  const current = beginPerformance();
+  const active = () => current() && ctx === window._detailPerfCtx;
+  perfDiv.textContent = 'Loading performance…';
   const base = resolveRunPath(exp, ctx.model, ctx.size, ctx.dataset, variant);
   try {
     const resp = await fetch(`${base}/performance.json?t=${PAGE_CACHE_BUST}`);
+    if (!active()) return;
     if (!resp.ok) {
       perfDiv.innerHTML = `<div style="font-size:13px; color:rgba(255,255,255,0.3);">performance.json not found</div>`;
       return;
     }
     const perf = await resp.json();
+    if (!active()) return;
     perfDiv.innerHTML = `
       <div class="section-label" style="color:#9961FF; margin-bottom:12px;">Performance — ${displayModelName(ctx.model)} · ${ctx.sizeCode}</div>
       <div class="flex gap-12">
@@ -1140,6 +1137,7 @@ async function renderDetailPerf(variant) {
       </div>
     `;
   } catch {
+    if (!active()) return;
     perfDiv.innerHTML = `<div style="font-size:13px; color:rgba(255,255,255,0.3);">Could not load performance data</div>`;
   }
 }
@@ -1149,7 +1147,22 @@ async function renderDetailPerf(variant) {
 window.renderDetailPerf = renderDetailPerf;
 
 // ── Select Experiment ──
-async function selectExperiment(key) {
+function clearScalarGallery() {
+  window._scalarShapeObs?.disconnect();
+  window._scalarShapeObs = null;
+  document.querySelectorAll('.scalar-shape-3d').forEach(el => el._scalarViewer?.cleanup());
+}
+
+function clearExperiment() {
+  clearScalarGallery();
+  window._explorerF2DObserver?.disconnect();
+  window._detailPerfCtx = null;
+  window._detailScalarCtx = null;
+  window.disposeDetailViewers?.();
+}
+
+async function selectExperiment(key, selection) {
+  clearExperiment();
   const [treeId, model, size, dataset] = key.split('|');
   const exp = EXPERIMENTS[treeId];
 
@@ -1169,6 +1182,8 @@ async function selectExperiment(key) {
   const detailEl = document.getElementById('detail-view');
   detailEl.style.display = 'block';
   detailEl.dataset.current = key;
+  document.getElementById('detail-content').textContent = '';
+  document.getElementById('detail-perf').textContent = '';
   const filtersEl = document.getElementById('explorer-filters');
   if (filtersEl) filtersEl.style.display = 'none';
 
@@ -1180,9 +1195,9 @@ async function selectExperiment(key) {
     document.getElementById('detail-breadcrumb').textContent = `Unknown experiment: ${treeId}`;
     document.getElementById('detail-content').innerHTML = `
       <div style="padding:18px 20px; margin-top:14px; background:rgba(239,68,68,0.06); border:1px solid rgba(239,68,68,0.18); border-radius:0; color:var(--red-400, #f87171); font-size:13px;">
-        <div style="font-weight:700; margin-bottom:6px;">No experiment registered for "${treeId}"</div>
+        <div style="font-weight:700; margin-bottom:6px;">No experiment registered for this link.</div>
         <div style="color:rgba(255,255,255,0.55); font-size:12px;">This URL may have been generated before a recent rename. Try
-          <a href="#view=summary" style="color:#9961FF;">back to the gallery</a> and pick a model card.</div>
+          <button class="filter-pill" onclick="backToSummary()">Back to the gallery</button> and pick a model card.</div>
       </div>`;
     document.getElementById('detail-perf').innerHTML = '';
     return;
@@ -1190,7 +1205,7 @@ async function selectExperiment(key) {
 
   const sizeCode = (exp.type === '2d' ? SIZE_CODE_2D : SIZE_CODE_3D)[size] || size;
   document.getElementById('detail-breadcrumb').textContent =
-    `${treeId.replace(/-/g, ' ')} / ${displayModelName(model)} · ${sizeCode} · ${displayDataset(dataset)}`;
+    `${treeId.replace(/-/g, ' ')} / ${displayModelName(model)} · ${sizeCode} · ${detailDatasetLabel(dataset)}`;
 
   // Rebuild the model/size/dataset pill row so the active pills reflect the
   // current selection.  Has to happen after the !exp guard above but before
@@ -1203,12 +1218,15 @@ async function selectExperiment(key) {
   // see window._detailPerfCtx and the _*SelectTarget handlers below.
   const datasetVariants = exp.variantsByDataset ? exp.variantsByDataset[dataset] : exp.variants;
 
-  const perfDiv = document.getElementById('detail-perf');
   const contentDiv = document.getElementById('detail-content');
-
-  // Reassigned on every detail render, so no stale binding leaks across selections.
-  window._detailPerfCtx = { treeId, model, size, dataset, sizeCode };
-  await renderDetailPerf(datasetVariants && datasetVariants[0]);
+  const variant = datasetVariants?.includes(selection?.variant) ? selection.variant : datasetVariants?.[0];
+  const channels = EVAL3D_CHANNELS[dataset]?.[variant];
+  const channel = channels?.includes(selection?.channel) ? selection.channel : null;
+  const ctx = { treeId, model, size, dataset, sizeCode, variant, channel };
+  window._detailPerfCtx = ctx;
+  ieSync();
+  await renderDetailPerf(variant);
+  if (ctx !== window._detailPerfCtx) return;
 
   // Show images for 2D or info for 3D
   if (exp.type === '2d') {
@@ -1253,13 +1271,12 @@ async function selectExperiment(key) {
         <div class="f2d-legend-bar f2d-legend-turbo"></div>
         <div class="f2d-legend-labels"><span>0</span><span>p95</span></div>
       </div>
-      <div class="f2d-legend-note">Rendered with the turbo colormap over the GT/Pred union range (unified with the 3D-field viewer); error capped at the 95th-percentile |Δ|.</div>
+      <div class="f2d-legend-note">${FieldScale.note}</div>
     </div>`;
     // Build the triptych grid + legend for one variant (component / channel).
     const renderF2DGrid = (tk) => {
-      const predPath = `output/pred2d_field/${model}/${dataset}/${tk}/${size}`;
-      const gtPath = `output/pred2d_field/_gt/${dataset}/${tk}`;
-      let g = '<div class="f2d-samples" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(420px, 1fr)); gap:12px;">';
+      const { pred: predPath, gt: gtPath } = fieldImagePaths(model, dataset, tk, size);
+      let g = '<div class="f2d-samples">';
       for (let i = 0; i < PRED_2D_GRID_COUNT; i++) {
         const idx = String(i).padStart(5, '0');
         g += `<div class="f2d-cell"
@@ -1276,12 +1293,12 @@ async function selectExperiment(key) {
       g += '</div>';
       return g + _F2D_LEGEND;
     };
-    const _tk0 = _v2d[0] || 'depth';
+    const _tk0 = variant || 'depth';
     let html = `<div class="section-label" id="f2d-section-label" style="color:#38bdf8; margin-bottom:12px;">2D Field Prediction — ${_f2dLabel(_tk0)} (GT · Pred · |Error|, first ${PRED_2D_GRID_COUNT})</div>`;
     if (_v2d.length > 1) {
       html += '<div id="f2d-target-btns" style="margin-bottom:12px; display:flex; gap:6px; flex-wrap:wrap;">';
       _v2d.forEach((v, i) => {
-        html += `<button class="filter-pill ${i === 0 ? 'active' : ''}"
+        html += `<button class="filter-pill ${v === _tk0 ? 'active' : ''}"
           data-target="${v}" onclick="window._f2dSelectTarget('${v}', this)">${_f2dLabel(v)}</button>`;
       });
       html += '</div>';
@@ -1290,11 +1307,8 @@ async function selectExperiment(key) {
     contentDiv.innerHTML = html;
     initField2DCells(contentDiv);
     // Switch component/channel without a refetch: re-render just the grid. The
-    // handler closes over the current model/size/dataset (via renderF2DGrid) and
-    // is reassigned on every detail render, so no stale binding leaks across
-    // selections. Resets to the first variant when model/size/dataset changes
-    // (matches the scalar viewer).
     window._f2dSelectTarget = function(v, btn) {
+      selectVariant(v);
       document.querySelectorAll('#f2d-target-btns .filter-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const lbl = document.getElementById('f2d-section-label');
@@ -1316,7 +1330,7 @@ async function selectExperiment(key) {
     let html = `<div class="section-label" style="color:#38bdf8; margin-bottom:12px;">Scalar Prediction — Pred vs Ground Truth</div>`;
     html += '<div id="scalar-target-btns" style="margin-bottom:12px; display:flex; gap:6px; flex-wrap:wrap;">';
     variants.forEach((v, i) => {
-      html += `<button class="filter-pill ${i === 0 ? 'active' : ''}"
+      html += `<button class="filter-pill ${v === variant ? 'active' : ''}"
         data-target="${v}" onclick="window._scalarSelectTarget('${v}', this)">${componentLabel(v, dataset)}</button>`;
     });
     html += '</div>';
@@ -1328,12 +1342,9 @@ async function selectExperiment(key) {
       <div id="scalar-gallery-content"></div>
     </div>`;
     contentDiv.innerHTML = html;
-    initScalarScatter(dataUrl, variants[0]);
-    // Detail-view gallery state: model/size/dataset are bound at this point;
-    // _scalarSelectTarget hands off to renderDetailScalarGallery to re-render
-    // when the user switches target.
-    window._detailScalarCtx = { model, size, dataset, variants };
-    renderDetailScalarGallery(variants[0]);
+    window._detailScalarCtx = ctx;
+    initScalarScatter(dataUrl, variant);
+    renderDetailScalarGallery(variant);
   } else if (exp.type === '3d-gen') {
     // 3D generation — interactive Three.js point cloud viewer
     const sizeMap3d = { '20': 'S', '50': 'M', '100': 'L', '200': 'XL' };
@@ -1363,13 +1374,9 @@ async function selectExperiment(key) {
       // only the models whose predictions were retained locally were converted).
       // Confirm this (model, dataset) actually has manifest entries before showing
       // the viewer; otherwise fall through to the metrics-only panel (no 404).
-      // NOTE: ensureEval3DManifestData / pred3dGeomKeys live in the
-      // <script type="module"> block below — module-scoped symbols are NOT global,
-      // so this classic-<script> function reaches them via the window-exported
-      // shims (see the export block near getEval3DRepresentativeSample). Calling the
-      // bare names here throws ReferenceError and blanks the 3D-prediction viewer.
-      await window.ensureEval3DManifestData();
-      hasGeometry = window.pred3dHasGeom(model, dataset);
+      const manifest = await ensureEval3DManifestData();
+      if (ctx !== window._detailPerfCtx) return;
+      hasGeometry = !manifest || pred3dHasGeom(model, dataset);
     }
     if (!hasGeometry) {
       contentDiv.innerHTML = `<div class="section-label" style="color:#38bdf8; margin-bottom:12px;">3D Prediction — Metrics Only</div>
@@ -1385,7 +1392,7 @@ async function selectExperiment(key) {
     // Target key selector
     infoHtml += `<div style="margin-bottom:12px; display:flex; gap:6px; flex-wrap:wrap;" id="pred3d-tk-btns">`;
     variants.forEach((v, i) => {
-      infoHtml += `<button class="filter-pill ${i === 0 ? 'active' : ''}"
+      infoHtml += `<button class="filter-pill ${v === variant ? 'active' : ''}"
         onclick="window._evalSelectTargetKey('${model}','${dataset}','${v}',${size},this)">${v}</button>`;
     });
     infoHtml += `</div>`;
@@ -1402,24 +1409,20 @@ async function selectExperiment(key) {
       }
       const chs = (EVAL_CHANNELS[ds] && EVAL_CHANNELS[ds][tk]) || [];
       if (chs.length) {
+        selectVariant(tk);
         initEvalViewer(m, sz, ds, tk, chs);
       }
     };
 
-    // Auto-load first variant
-    if (variants.length) {
-      const firstTK = variants[0];
-      const firstChs = (EVAL_CHANNELS[dataset] && EVAL_CHANNELS[dataset][firstTK]) || [];
-      if (firstChs.length) {
-        initEvalViewer(model, parseInt(size), dataset, firstTK, firstChs);
-      }
+    if (channels?.length) {
+      initEvalViewer(model, parseInt(size), dataset, variant, channels);
     }
     }
   }
-  ieSync();
 }
 
 function backToSummary() {
+  clearExperiment();
   document.getElementById('summary-view').style.display = 'block';
   document.getElementById('detail-view').style.display = 'none';
   const filtersEl = document.getElementById('explorer-filters');
@@ -1443,7 +1446,7 @@ document.addEventListener('DOMContentLoaded', () => {
   Chart.defaults.color = 'rgba(255,255,255,0.6)';
   Chart.defaults.borderColor = 'rgba(255,255,255,0.08)';
   Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
-  Chart.defaults.font.size = 11;
+  Chart.defaults.font.size = 12;
 });
 
 // ── 2D field prediction triptych painters (shared by detail + cmp views) ──
@@ -1539,58 +1542,13 @@ function _f2dPaintError(canvas, predGray, gtGray, W, H, errCap) {
   }
   ctx.putImageData(out, 0, 0);
 }
-function _f2dPercentile(arr, q) {
-  const sorted = Float32Array.from(arr).sort();
-  return sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
-}
-async function _f2dPaintCell(cell) {
-  const predUrl = `${cell.dataset.pred}?t=${PAGE_CACHE_BUST}`;
-  const gtUrl   = `${cell.dataset.gt}?t=${PAGE_CACHE_BUST}`;
-  let predImg, gtImg;
-  try {
-    [predImg, gtImg] = await Promise.all([_f2dLoadImage(predUrl), _f2dLoadImage(gtUrl)]);
-  } catch {
-    cell.querySelector('.f2d-triptych').style.opacity = '0.2';
-    cell.querySelector('.f2d-mae').textContent = 'N/A';
-    return;
-  }
-  let { gray: pGray, W, H } = _f2dImageToGray(predImg);
-  let { gray: gGray }       = _f2dImageToGray(gtImg);
-  // DeepJEB geometry is stored 90° off the canonical 2D-gen orientation (the
-  // scalar-shape gallery already rotates it CW); rotate the 2D-field tiles to match.
-  if (/deepjeb/i.test(cell.dataset.pred || '')) {
-    const rp = _f2dRot90CW(pGray, W, H), rg = _f2dRot90CW(gGray, W, H);
-    pGray = rp.gray; gGray = rg.gray; W = rp.W; H = rp.H;
-  }
-  let lo = Infinity, hi = -Infinity;
-  for (let i = 0; i < pGray.length; i++) {
-    if (pGray[i] < lo) lo = pGray[i]; if (pGray[i] > hi) hi = pGray[i];
-    if (gGray[i] < lo) lo = gGray[i]; if (gGray[i] > hi) hi = gGray[i];
-  }
-  const errs = new Float32Array(pGray.length);
-  let sumE = 0;
-  for (let i = 0; i < errs.length; i++) { errs[i] = Math.abs(pGray[i] - gGray[i]); sumE += errs[i]; }
-  const errCap = _f2dPercentile(errs, 0.95) || 1e-6;
-  const mae = sumE / errs.length;
-  _f2dPaintGrayscale(cell.querySelector('.f2d-gt-cv'),   gGray, W, H, lo, hi);
-  _f2dPaintGrayscale(cell.querySelector('.f2d-pred-cv'), pGray, W, H, lo, hi);
-  _f2dPaintError(cell.querySelector('.f2d-err-cv'), pGray, gGray, W, H, errCap);
-  cell.querySelector('.f2d-mae').textContent = `MAE ${mae.toFixed(3)}`;
+async function readFieldTile(path) {
+  const tile = _f2dImageToGray(await _f2dLoadImage(path + '?t=' + PAGE_CACHE_BUST));
+  return /deepjeb/i.test(path) ? _f2dRot90CW(tile.gray, tile.W, tile.H) : tile;
 }
 function initField2DCells(root) {
-  const cells = root.querySelectorAll('.f2d-cell');
-  if (!cells.length) return;
-  if (window._explorerF2DObserver) window._explorerF2DObserver.disconnect();
-  window._explorerF2DObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting && !e.target._f2dInited) {
-        e.target._f2dInited = true;
-        window._explorerF2DObserver.unobserve(e.target);
-        _f2dPaintCell(e.target);
-      }
-    });
-  }, { rootMargin: '300px' });
-  cells.forEach(c => window._explorerF2DObserver.observe(c));
+  window._explorerF2DObserver?.disconnect();
+  window._explorerF2DObserver = FieldScale.observe(root, readFieldTile, _f2dPaintGrayscale, _f2dPaintError);
 }
 
 // Cache for the per-dataset shape manifest (slot → input-shape glTF/PNG
@@ -1750,32 +1708,17 @@ function scalarBuildShapeHTML(dataset, slot) {
 function initScalarShape3DCells(root) {
   const cells = root.querySelectorAll('.scalar-shape-3d');
   if (!cells.length) return;
-  if (window._scalarShapeObs) window._scalarShapeObs.disconnect();
-  window._scalarShapeObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      const el = e.target;
-      if (e.isIntersecting && !el._scalarShapeInit && window.initScalarShapeViewer3D) {
-        el._scalarShapeInit = true;
-        window._scalarShapeObs.unobserve(el);
+  window._scalarShapeObs?.disconnect();
+  const observer = new IntersectionObserver(entries => {
+    for (const { target: el, isIntersecting } of entries) {
+      if (!el.isConnected || observer !== window._scalarShapeObs) continue;
+      if (isIntersecting && !el._scalarViewer) {
         window.initScalarShapeViewer3D(el, el.dataset.dataset, parseInt(el.dataset.slot));
-      }
-    });
-  }, { rootMargin: '200px' });
-  cells.forEach(c => window._scalarShapeObs.observe(c));
-  // Fallback init if Three.js module hasn't loaded yet on first paint
-  function _retry(n) {
-    if (!window.initScalarShapeViewer3D) {
-      if (n > 0) setTimeout(() => _retry(n - 1), 200);
-      return;
+      } else if (!isIntersecting) el._scalarViewer?.cleanup();
     }
-    cells.forEach(el => {
-      if (!el._scalarShapeInit) {
-        el._scalarShapeInit = true;
-        window.initScalarShapeViewer3D(el, el.dataset.dataset, parseInt(el.dataset.slot));
-      }
-    });
-  }
-  requestAnimationFrame(() => _retry(15));
+  }, { rootMargin:'120px' });
+  window._scalarShapeObs = observer;
+  cells.forEach(c => observer.observe(c));
 }
 
 // Resolve the active value of a filter pill by data attribute name.
@@ -1827,22 +1770,10 @@ function _datasetTokens(treeId, modelName) {
   const model = (exp.models || []).find(m => m.name === modelName);
   const datasets = (model && model.datasets) || exp.datasets || [];
   const tokens = new Set();
-  // Iteration order here is the visible order of dataset chips on each card.
-  // Keep deepjeb → deepwheel → drivaernet (matches the canonical sort in
-  // shared/data-loader.js#sortDatasets and the dataset filter pill row above).
-  datasets.forEach(d => {
-    const l = d.toLowerCase();
-    if (l.includes('deepjeb')) tokens.add('deepjeb');
-    if (l.includes('deepwheel')) tokens.add('deepwheel');
-    if (l.includes('drivaernet')) tokens.add('drivaernet');
-    if (l.includes('drivaerml')) tokens.add('drivaerml');
-    if (l.includes('hiliftaeroml')) tokens.add('hiliftaeroml');
-    if (l.includes('airfrans')) tokens.add('airfrans');
-    if (l.includes('darcy')) tokens.add('darcy');           // pdebenchdarcy_2d_2d_pressure
-    if (l.includes('concrete')) tokens.add('concrete');
-    if (l.includes('airfoil')) tokens.add('airfoil');
-    if (l.includes('cmapss')) tokens.add('cmapss');
-  });
+  for (const dataset of datasets) {
+    const family = _datasetFamily(dataset);
+    if (family) tokens.add(family === 'pdebenchdarcy' ? 'darcy' : family);
+  }
   return [...tokens].join(',');
 }
 function _datasetCaption(treeId, modelName) {
@@ -1857,108 +1788,57 @@ function _renderCard(treeId, modelName, label, kind, color) {
   const ds = _datasetTokens(treeId, modelName);
   const caption = _datasetCaption(treeId, modelName);
   return `
-    <div class="glass perf-card exp-card" style="min-width:120px; flex:1; cursor:pointer;"
+    <button type="button" class="glass perf-card exp-card"
          data-datasets="${ds}"
          onclick="navigateToModel('${treeId}','${modelName}')">
-      <div style="font-size:14px; font-weight:800; color:#fff;">${label}</div>
-      <div style="font-size:10px; color:rgba(255,255,255,0.3); margin-top:2px;">${kind}</div>
-      <div style="font-size:10px; color:${color}; margin-top:4px;">S/M/L/XL</div>
-      ${caption ? `<div style="font-size:9px; color:rgba(255,255,255,0.25); margin-top:1px;">${caption}</div>` : ''}
-    </div>
+      <span style="display:block; font-size:14px; font-weight:800; color:#fff;">${label}</span>
+      <span class="exp-family">${kind.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</span>
+      <span style="display:block; font-size:12px; color:${color}; margin-top:4px;">S/M/L/XL</span>
+      ${caption ? `<span class="exp-datasets">${caption}</span>` : ''}
+    </button>
   `;
 }
-function buildPerfSummary() {
-  const models2dGen = ['ddpm','vae','vqvae','gan','dcgan','lsgan','wgan_cp','wgan_gp','r1gan'];
-  document.getElementById('perf-cards-2d').innerHTML =
-    models2dGen.map(m => _renderCard('2d-gen', m, m.toUpperCase(), '2D Generation', '#22c55e')).join('');
+// One sorted inventory feeds the category cards, detail switcher and counts.
+function orderExplorerModels(meta) {
+  const compare = new Intl.Collator('en', {numeric:true, sensitivity:'base'});
+  for (const exp of Object.values(EXPERIMENTS)) {
+    for (const m of exp.models) m.family = meta[m.name]?.family || displayModelType(m.name) || 'Other';
+    exp.models.sort((a, b) => compare.compare(a.family, b.family) ||
+      compare.compare(_switcherModelLabel(a.name), _switcherModelLabel(b.name)));
+  }
+}
 
-  const models3dGen = [
-    { name: 'gan3d', label: '3D-GAN' },
-    { name: 'deepsdf', label: 'DeepSDF' },
-    { name: 'pointflow', label: 'PointFlow' },
-    { name: 'shapegf', label: 'ShapeGF' },
-    { name: 'atlasnet', label: 'AtlasNet' },
-    { name: 'diffusionpointcloud', label: 'Diffusion3D' },
-  ];
-  document.getElementById('perf-cards-3d-gen').innerHTML =
-    models3dGen.map(m => _renderCard('3d-gen', m.name, m.label, '3D Generation', '#22c55e')).join('');
-
-  const models3dField = [
-    { name: 'transolver_pp', label: 'Transolver++' },
-    { name: 'transolver', label: 'Transolver' },
-    { name: 'transolver3', label: 'Transolver-3' },
-    { name: 'hno', label: 'HNO' },
-    { name: 'geotransolver', label: 'GeoTransolver' },
-    { name: 'geoflare', label: 'GeoFLARE' },
-    { name: 'domino', label: 'DoMINO' },
-    { name: 'linearno', label: 'LinearNO' },
-    { name: 'pointnet', label: 'PointNet' },
-    { name: 'regdgcnn', label: 'RegDGCNN' },
-    { name: 'geofno', label: 'GeoFNO' },
-  ];
-  document.getElementById('perf-cards-3d').innerHTML =
-    models3dField.map(m => _renderCard('3d-pred-field', m.name, m.label, '3D Pred · Field', '#38bdf8')).join('');
-
-  const models3dScalar = [
-    { name: 'pointnet_scalar', label: 'PointNet' },
-    { name: 'pointnet2_scalar', label: 'PointNet++' },
-    { name: 'pointnet2_lite_scalar', label: 'PointNet++ Lite' },
-    { name: 'dgcnn_scalar', label: 'DGCNN' },
-    { name: 'pct_scalar', label: 'PCT' },
-    { name: 'pct_small_scalar', label: 'PCT-Small' },
-    { name: 'point_transformer_scalar', label: 'Point Transformer' },
-    { name: 'point_transformer_small_scalar', label: 'Point Transformer-Small' },
-    { name: 'pointmlp_scalar', label: 'PointMLP' },
-    { name: 'pointmlp_elite_scalar', label: 'PointMLP-Elite' },
-  ];
-  document.getElementById('perf-cards-3d-scalar').innerHTML =
-    models3dScalar.map(m => _renderCard('3d-pred-scalar', m.name, m.label, '3D Pred · Scalar', '#38bdf8')).join('');
-
-  const models2dField = [
-    { name: 'unet_simple',    label: 'U-Net' },
-    { name: 'resnet_unet',    label: 'ResNet-UNet' },
-    { name: 'attention_unet', label: 'Attention U-Net' },
-    { name: 'unetpp',         label: 'U-Net++' },
-    { name: 'segformer_b0',   label: 'SegFormer-B0' },
-    { name: 'fpn_resnet18',   label: 'FPN (ResNet-18)' },
-    { name: 'glpn',           label: 'GLPN' },
-    { name: 'dpt_hybrid',     label: 'DPT-Hybrid' },
-  ];
-  document.getElementById('perf-cards-2d-field').innerHTML =
-    models2dField.map(m => _renderCard('2d-pred-field', m.name, m.label, '2D Pred · Field', '#38bdf8')).join('');
-
-  const models2dScalar = [
-    { name: 'simplecnn', label: 'SimpleCNN' },
-    { name: 'resnet18', label: 'ResNet-18' },
-    { name: 'resnet34', label: 'ResNet-34' },
-    { name: 'efficientnet_b0', label: 'EfficientNet-B0' },
-    { name: 'convnext_tiny', label: 'ConvNeXt-Tiny' },
-    { name: 'densenet121', label: 'DenseNet-121' },
-    { name: 'vit_tiny', label: 'ViT-Tiny' },
-  ];
-  document.getElementById('perf-cards-2d-scalar').innerHTML =
-    models2dScalar.map(m => _renderCard('2d-pred-scalar', m.name, m.label, '2D Pred · Scalar', '#38bdf8')).join('');
-
-  const models1dScalar = [
-    { name: 'tabpfn', label: 'TabPFN' },
-    { name: 'gaussian_process', label: 'Gaussian Process' },
-    { name: 'random_forest', label: 'Random Forest' },
-    { name: 'xgboost', label: 'XGBoost' },
-    { name: 'lightgbm', label: 'LightGBM' },
-    { name: 'ridge', label: 'Ridge' },
-    { name: 'mlp', label: 'MLP' },
-    { name: 'ft_transformer', label: 'FT-Transformer' },
-    { name: 'node', label: 'NODE' },
-    { name: 'tabnet', label: 'TabNet' },
-    { name: 'lstm_rul', label: 'LSTM (RUL)' },
-    { name: 'bilstm_rul', label: 'BiLSTM (RUL)' },
-    { name: 'dcnn_rul', label: 'DCNN (RUL)' },
-    { name: 'tcn', label: 'TCN (RUL)' },
-    { name: 'cnn_lstm', label: 'CNN-LSTM (RUL)' },
-    { name: 'dast', label: 'DAST (RUL)' },
-  ];
-  document.getElementById('perf-cards-1d-scalar').innerHTML =
-    models1dScalar.map(m => _renderCard('1d-pred-scalar', m.name, m.label, '1D Pred · Scalar', '#38bdf8')).join('');
+function buildPerfSummary(meta) {
+  orderExplorerModels(meta);
+  const stats = _STAT_DETAIL;
+  const labels = models => models.map(m => _switcherModelLabel(m.name));
+  const sections = [...document.querySelectorAll('.exp-section')];
+  stats.categories.chips = sections.map(el => el.querySelector('.section-label').textContent);
+  const families = new Set();
+  for (const el of sections) {
+    const {tree, dim, task} = el.dataset;
+    const {models} = EXPERIMENTS[tree];
+    const stat = stats[dim + (task === 'generation' ? '-gen' : '-pred')];
+    if (task === 'generation') stat.chips = labels(models);
+    else if (dim === '1d') {
+      const rul = m => m.datasets.some(ds => ds.startsWith('cmapss'));
+      stat.groups[0].chips = labels(models.filter(m => !rul(m)));
+      stat.groups[1].chips = labels(models.filter(rul));
+    } else {
+      stat.groups[task === 'field' ? 0 : 1].chips = labels(models);
+    }
+    el.querySelector('[id^="perf-cards-"]').innerHTML = models.map(m => {
+      _datasetTokens(tree, m.name).split(',').filter(Boolean).forEach(ds => families.add(ds));
+      return _renderCard(tree, m.name, _switcherModelLabel(m.name), m.family, stat.color);
+    }).join('');
+  }
+  for (const chip of document.querySelectorAll('.exp-strip-chip')) {
+    const key = chip.dataset.stat, stat = stats[key];
+    const count = key === 'datasets' ? families.size :
+      stat.groups ? stat.groups.reduce((n, group) => n + group.chips.length, 0) : stat.chips.length;
+    chip.querySelector('.exp-strip-num').textContent = count;
+    stat.title = stat.title.replace(/^\d+/, count);
+  }
 }
 
 // ══════════════════════════════════════════
@@ -1970,18 +1850,29 @@ function ieSync() {
   // tree-item DOM lookup.
   if (document.getElementById('detail-view').style.display === 'block') {
     const cur = document.getElementById('detail-view').dataset.current || '';
-    pushHashState({ view: 'detail', exp: cur });
+    const ctx = window._detailPerfCtx;
+    pushHashState({ view: 'detail', exp: cur, variant: ctx?.variant, channel: ctx?.channel });
   }
   // Comparisons removed — A/B analysis lives in analysis.html now (sibling page).
 }
 
 // ── Init ──
-buildPerfSummary();
-// applyExplorerFilter doesn't change visibility on first paint (defaults are
-// all=all=all), but it does compute the reachable-dataset set and disable
-// pills accordingly. Without this, all four Dataset pills are clickable on
-// load even though only one combo is actually populated.
-applyExplorerFilter();
+async function initExplorer() {
+  const meta = await loadModelsMeta().catch(() => ({}));
+  buildPerfSummary(meta);
+  const saved = savedView('explorer');
+  if (saved) {
+    for (const kind of Object.keys(_explorerFilter)) {
+      const attr = 'data-explorer-' + kind;
+      const button = [...document.querySelectorAll('[' + attr + ']')]
+        .find(b => b.getAttribute(attr) === saved[kind]);
+      if (button && !button.disabled) explorerSetFilter(kind, saved[kind]);
+    }
+  }
+  applyExplorerFilter();
+  bindViewPreference('explorer', () => ({..._explorerFilter}));
+  ieInitFromURL();
+}
 
 // Restore state from URL hash.
 //
@@ -2007,16 +1898,16 @@ function ieInitFromURL() {
   }
   if (h.view === 'detail' && h.exp) {
     // Sidebar tree is gone — selectExperiment handles its own DOM toggling.
-    selectExperiment(h.exp);
+    selectExperiment(h.exp, h);
   }
   // Comparisons branch removed — A/B analysis lives in analysis.html now.
 }
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', ieInitFromURL);
+  document.addEventListener('DOMContentLoaded', initExplorer);
 } else {
   // Document already parsed — module scripts may or may not have run yet, but
   // queue to next task so the importmap-loaded module finishes initialising.
-  setTimeout(ieInitFromURL, 0);
+  setTimeout(initExplorer, 0);
 }
 // Browser back/forward — re-run the URL-driven view so the page stays in sync.
 window.addEventListener('hashchange', ieInitFromURL);
@@ -2064,7 +1955,8 @@ document.addEventListener('pointerdown', (e) => {
 
 // ── Point Cloud Viewer State ──
 let pcScene, pcCamera, pcRenderer, pcControls, pcPoints, pcAnimId;
-let pcAutoRotate = true;
+let pcAutoRotate = !ViewerControls.reduced();
+let pcPanel = null;
 let pcColorMode = 'height'; // 'height' | 'depth' | 'uniform'
 let pcCurrentData = null;   // Float32Array of positions
 let pcNumPoints = 0;
@@ -2079,6 +1971,7 @@ function cleanupViewer() {
     pcPoints.material.dispose();
   }
   pcScene = pcCamera = pcRenderer = pcControls = pcPoints = null;
+  pcPanel = null;
 }
 
 function createViewer(container, width, height) {
@@ -2100,7 +1993,8 @@ function createViewer(container, width, height) {
   pcControls.dampingFactor = 0.08;
   pcControls.enableZoom = false;
   pcControls.autoRotate = pcAutoRotate;
-  pcControls.autoRotateSpeed = -2.25;  // negative ⇒ +θ (azimuth increases), matching benchmark's applySpinAzimuth
+  pcControls.autoRotateSpeed = -1;
+  ViewerControls.touch(pcRenderer.domElement);
   pcControls.minDistance = 0.5;
   pcControls.maxDistance = 8;
 
@@ -2163,10 +2057,12 @@ function createViewer(container, width, height) {
   const pcWrap = container.closest('.pc-viewer-container') || container;
   window._pcRecoveryObs.observe(pcWrap);
 
-  function animate() {
+  let lastTime;
+  function animate(time = performance.now()) {
     pcAnimId = requestAnimationFrame(animate);
-    pcControls.update();
-    pcRenderer.render(pcScene, pcCamera);
+    pcControls.update(lastTime == null ? 0 : Math.min(0.05, (time - lastTime) / 1000));
+    lastTime = time;
+    ViewerControls.render(THREE, pcRenderer, pcScene, pcCamera, pcControls);
   }
   animate();
 }
@@ -2247,7 +2143,7 @@ function loadPointCloud(positions, dataset) {
   // to null before its first _pcLoadSample call). On sample switches the
   // user's camera state (position / zoom / auto-rotate) is preserved so
   // they can inspect the same region across consecutive samples.
-  const isFirstLoad = !pcPoints;
+  const retained = pcPoints && pcPanel ? ViewerControls.pose(pcPanel) : null;
 
   if (pcPoints) {
     pcScene.remove(pcPoints);
@@ -2272,24 +2168,10 @@ function loadPointCloud(positions, dataset) {
   pcPoints = new THREE.Points(geometry, material);
   pcScene.add(pcPoints);
 
-  if (isFirstLoad) {
-    // First load → set the default front-quarter camera framing.
-    // DeepWheel: camera distance = 5 × bounding radius so every sample
-    // lands at the same on-screen size (different generators output wheels
-    // at wildly different scales).  DeepJEB / DrivAerNet keep their fixed
-    // world-unit offset because samples are already consistently normalised.
-    geometry.computeBoundingSphere();
-    const center = geometry.boundingSphere.center;
-    pcControls.target.copy(center);
-    const baseLen = Math.sqrt(2.4*2.4 + 0.4*0.4 + 1.6*1.6);  // ≈ 2.92
-    const radius = (geometry.boundingSphere && geometry.boundingSphere.radius) || 1;
-    const k = isDeepWheel ? (5.0 / 1.2 * radius / baseLen) : 1.0;
-    // VIEW_ELEV_DEG three-quarter elevation: the (2.4,0.4,1.6) heading re-aimed to
-    // look slightly down (viz-common.js). Magnitude/azimuth preserved → scaling holds.
-    const _o = viewCamVec(2.4, 0.4, 1.6, k);
-    pcCamera.position.set(center.x + _o.x, center.y + _o.y, center.z + _o.z);
-  }
-  pcControls.update();
+  geometry.computeBoundingSphere();
+  pcPanel = { camera:pcCamera, controls:pcControls };
+  pcPanel.home = ViewerControls.genCamera(pcPanel, geometry.boundingSphere.center, geometry.boundingSphere.radius || 1, dataset);
+  if (retained) ViewerControls.apply(pcPanel, retained);
 }
 
 function updateColors(mode) {
@@ -2300,21 +2182,38 @@ function updateColors(mode) {
   pcPoints.geometry.attributes.color.needsUpdate = true;
 }
 
+// A pending or failed request must not show a previous sample, its
+// readout or its statistics. Keep the canvas mounted to retain the pose.
+function sampleStatus(host, message, retry) {
+  host.querySelector('.sample-status')?.remove();
+  host.classList.toggle('sample-unavailable', !!message);
+  host.setAttribute('aria-busy', String(!!message && !retry));
+  if (!message) return;
+  const note = document.createElement('div');
+  note.className = 'sample-status';
+  note.setAttribute('role', 'status');
+  note.textContent = message;
+  if (retry) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Retry';
+    button.onclick = retry;
+    note.appendChild(button);
+  }
+  host.appendChild(note);
+}
+
 // ── Main init function (called from selectExperiment) ──
 window.initPointCloudViewer = async function(model, size, dataset) {
   const root = document.getElementById('pc-viewer-root');
   if (!root) return;
-
+  const ctx = window._detailPerfCtx;
   const NUM_SAMPLES = 12;
 
   // Build viewer HTML
   root.innerHTML = `
     <div class="pc-viewer-container">
-      <div id="pc-canvas-wrap">
-        <div id="pc-loading" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.4); font-size:14px;">
-          Loading point cloud...
-        </div>
-      </div>
+      <div id="pc-canvas-wrap"></div>
       <div class="pc-info">
         <span id="pc-points-info">—</span>
         <span id="pc-file-info">—</span>
@@ -2332,14 +2231,20 @@ window.initPointCloudViewer = async function(model, size, dataset) {
         </div>
       </div>
     </div>
-    <div style="margin-top:8px; font-size:10px; color:rgba(255,255,255,0.25); text-align:center;">
-      Drag to rotate · Scroll to zoom · Right-drag to pan
+    <div class="viewer-hint">
+      Drag to rotate · Click then scroll to zoom · Right-drag to pan
     </div>
   `;
 
   // Init Three.js
   const canvasWrap = document.getElementById('pc-canvas-wrap');
   createViewer(canvasWrap, canvasWrap.clientWidth, canvasWrap.clientHeight);
+  ViewerControls.toolbar(root, name => {
+    if (!pcPanel) return;
+    pcAutoRotate = pcControls.autoRotate = false;
+    root.querySelector('#pc-rotate-btn').classList.remove('active');
+    ViewerControls.preset(pcPanel, name);
+  });
 
   // Handle resize
   const resizeObserver = new ResizeObserver(entries => {
@@ -2378,40 +2283,26 @@ window.initPointCloudViewer = async function(model, size, dataset) {
     const myToken = ++_pcSampleToken;
 
     const binPath = `output/gen3d/${model}/${dataset}/${size}/sample_${String(idx).padStart(5, '0')}.bin?v=${PAGE_CACHE_BUST}`;
-    const loadingEl = document.getElementById('pc-loading');
-
+    document.getElementById('pc-points-info').textContent = '';
+    document.getElementById('pc-file-info').textContent = '';
+    sampleStatus(canvasWrap, `Loading sample ${idx}…`);
     try {
-      if (loadingEl) {
-        // Reset to "Loading point cloud..." — the catch below replaces this
-        // with red error HTML on a 404, and the next sample-strip click would
-        // otherwise re-show the stale error while the new fetch is in flight.
-        loadingEl.innerHTML = 'Loading point cloud...';
-        loadingEl.style.display = 'flex';
-      }
       const resp = await fetch(binPath);
-      if (myToken !== _pcSampleToken) return;
+      if (ctx !== window._detailPerfCtx || myToken !== _pcSampleToken) return;
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const buffer = await resp.arrayBuffer();
-      if (myToken !== _pcSampleToken) return;
+      if (ctx !== window._detailPerfCtx || myToken !== _pcSampleToken) return;
       const positions = new Float32Array(buffer);
 
-      if (loadingEl) loadingEl.style.display = 'none';
+      if (!positions.length || positions.length % 3) throw new Error('Invalid point cloud');
       loadPointCloud(positions, dataset);
+      sampleStatus(canvasWrap);
 
       document.getElementById('pc-points-info').textContent = `${positions.length / 3} points`;
       document.getElementById('pc-file-info').textContent = `sample_${String(idx).padStart(5, '0')} · ${displayModelName(model)} · ${displayDataset(dataset)} · ${size}`;
     } catch (e) {
-      if (myToken !== _pcSampleToken) return;
-      if (loadingEl) {
-        loadingEl.style.display = 'flex';
-        loadingEl.innerHTML = `
-          <div style="text-align:center;">
-            <div style="color:rgba(255,255,255,0.4); margin-bottom:8px;">Point cloud not available</div>
-            <div style="font-size:11px; color:rgba(255,255,255,0.25);">
-              Run <code style="background:rgba(255,255,255,0.05); padding:1px 6px; border-radius:1px;">python scripts/convert_gen_pointcloud.py</code> to generate .bin files
-            </div>
-          </div>`;
-      }
+      if (ctx !== window._detailPerfCtx || myToken !== _pcSampleToken) return;
+      sampleStatus(canvasWrap, `Could not load sample ${idx}.`, () => window._pcLoadSample(idx, btn));
     }
   };
 
@@ -2439,11 +2330,24 @@ window.initPointCloudViewer = async function(model, size, dataset) {
 
 let evalPanels = [];   // [{scene, camera, renderer, controls, points, container}]
 let predAnimId = null;
-let evalAutoRotate = true;
+let evalAutoRotate = false;
 let evalCurrentChannel = 0;
 let evalData = null;   // { pos, pred, gt, numPoints }
 
+const beginEvalViewer = latestRequest();
+let evalResizeObserver;
+window.disposeDetailViewers = function() {
+  beginEvalViewer();
+  cleanupEvalViewer();
+  cleanupViewer();
+  window._pcRecoveryObs?.disconnect();
+  if (_scalarChart) { _scalarChart.destroy(); _scalarChart = null; }
+  _scalarPayload = null;
+};
+
 function cleanupEvalViewer() {
+  evalResizeObserver?.disconnect();
+  window._evalRecoveryObs?.disconnect();
   if (predAnimId) cancelAnimationFrame(predAnimId);
   predAnimId = null;
   evalPanels.forEach(p => {
@@ -2516,10 +2420,11 @@ function createEvalPanel(container, width, height, labelClass, labelText) {
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
+  ViewerControls.touch(renderer.domElement);
+  controls.enableDamping = false;
   controls.enableZoom = false;
-  controls.autoRotate = evalAutoRotate;
-  controls.autoRotateSpeed = -0.525;  // negative ⇒ +θ, matching benchmark
+  controls.autoRotate = false;
+  controls.autoRotateSpeed = -60 / 72;
   controls.minDistance = 0.5;
   controls.maxDistance = 20;
 
@@ -2585,7 +2490,6 @@ function setEvalPointCloud(panel, positions, fieldValues, vmin, vmax, isDrivAerN
   // setEvalPointCloud).  On subsequent calls (sample switch, component
   // switch) we preserve the user's camera framing so consecutive views
   // share the same vantage point.
-  const isFirstLoad = !panel.points;
   if (panel.points) {
     panel.scene.remove(panel.points);
     panel.points.geometry.dispose();
@@ -2632,58 +2536,10 @@ function setEvalPointCloud(panel, positions, fieldValues, vmin, vmax, isDrivAerN
   panel.points = new THREE.Points(geometry, material);
   panel.scene.add(panel.points);
 
-  // OrbitControls clamp scales with radius (default [0.5,20] would shove a
-  // 0.02-radius cloud back out to 0.5, re-shrinking it).
-  panel.controls.minDistance = r * 0.3;
-  panel.controls.maxDistance = r * 30;
-  // Uniform ANGULAR velocity (0.25 baseline for this page): DrivAerNet surface vs
-  // centerplane and DrivAerML surface vs volume now orbit at the same rate.
-  // Previously centerplane was slowed (0.0875) to equalise apparent on-screen edge
-  // speed, but that made a dataset's plane spin at a visibly different angular rate
-  // than its surface; equal angular velocity is the requested behaviour.
-  panel.controls.autoRotateSpeed = -0.375;
-
-  if (isFirstLoad) {
-    const center = new THREE.Vector3();
-    geometry.boundingBox.getCenter(center);
-    panel.controls.target.copy(center);
-    if (isDrivAerNet && !isBodyPressure) {
-      // Centerplane: fixed-distance framing (≈5.8), now also raised to VIEW_ELEV_DEG
-      // (keeps the +0.8 x nudge; y²+z² stays 5.8² so the distance holds).
-      const tgtY = center.y * 0.55;
-      const tgtX = center.x * 1.50;
-      panel.controls.target.set(tgtX, tgtY, center.z);
-      panel.camera.position.set(tgtX + 0.8, tgtY + 5.8 * VIEW_ELEV_SIN, center.z + 5.8 * VIEW_ELEV_COS);
-    } else if (isBodyPressure) {
-      // Body-surface pressure: side view, slightly elevated. Distance ∝ radius, matched
-      // to the deepjeb / drivaerml-surface scenes (d=2.6R — was 3.0R, which left this car
-      // ~15 % smaller than its siblings) + the same 2 % view offset. The surface is a
-      // clean car shell (no far-field tail), so 2.6R clears a full auto-rotate with margin.
-      const d = r * 2.6;
-      panel.controls.target.set(center.x, center.y, center.z);
-      panel.camera.position.set(center.x, center.y + d * VIEW_ELEV_SIN, center.z + d * VIEW_ELEV_COS);
-      const vw = panel.renderer.domElement.width, vh = panel.renderer.domElement.height;
-      panel.camera.setViewOffset(vw, vh, vw * 0.02, 0, vw, vh);
-    } else if (isVolume) {
-      // Pancake volume: box centre lands above the car (sparse y≈0.9 tail), so aim at
-      // the centroid (volC) and size the distance from the RMS radius (rEff, above) so
-      // the dense body is centred and fills ~⅓ height. Mirrors benchmark.html. d = 3.5·RMS.
-      const d = rEff * 3.5;
-      panel.controls.target.set(volC.x, volC.y, volC.z);
-      panel.camera.position.set(volC.x, volC.y + d * VIEW_ELEV_SIN, volC.z + d * VIEW_ELEV_COS);
-      const vw = panel.renderer.domElement.width, vh = panel.renderer.domElement.height;
-      panel.camera.setViewOffset(vw, vh, vw * 0.02, 0, vw, vh);
-    } else {
-      // DeepJEB + DrivAerML: distance ∝ radius so the cloud fills the view
-      // regardless of its native coordinate scale. VIEW_ELEV_DEG three-quarter
-      // elevation (d·SIN up, d·COS back → same distance d).
-      const d = r * 2.6;
-      panel.camera.position.set(center.x, center.y + d * VIEW_ELEV_SIN, center.z + d * VIEW_ELEV_COS);
-      const vw = panel.renderer.domElement.width, vh = panel.renderer.domElement.height;
-      panel.camera.setViewOffset(vw, vh, vw * 0.02, 0, vw, vh);
-    }
-  }
-  panel.controls.update();
+  const center = volC || geometry.boundingSphere.center;
+  const mode = isVolume ? 'volume' : isDrivAerNet && !isBodyPressure ? 'wake' : 'surface';
+  panel.home = ViewerControls.fieldCamera(panel, center, rEff, mode);
+  panel.home.size = r + geometry.boundingSphere.center.distanceTo(panel.controls.target);
 }
 
 function setCarMesh(panel, carPositions) {
@@ -2711,14 +2567,15 @@ function setCarMesh(panel, carPositions) {
   panel.scene.add(panel.carMesh);
 }
 
-function animatePred() {
+let lastPredTime;
+function animatePred(time = performance.now()) {
   predAnimId = requestAnimationFrame(animatePred);
-  // Update all panels' controls (each is independently controllable)
-  evalPanels.forEach(p => { if (p.controls) p.controls.update(); });
-  // Sync cameras (autoRotate on panel 0 drives the sync)
-  if (evalAutoRotate) syncEvalControls();
+  if (evalAutoRotate && evalPanels[0]?.points) {
+    evalPanels[0].controls.update(lastPredTime == null ? 0 : Math.min(0.05, (time - lastPredTime) / 1000));
+  }
+  lastPredTime = time;
   // Render all
-  evalPanels.forEach(p => p.renderer.render(p.scene, p.camera));
+  evalPanels.forEach(p => ViewerControls.render(THREE, p.renderer, p.scene, p.camera, p.controls));
 }
 
 function parseEvalBin(buffer, numPoints) {
@@ -2764,119 +2621,12 @@ function formatSci(v) {
   return v.toExponential(3);
 }
 
-let pred3dManifestPromise = null;
-let pred3dRepresentativeSamplesByGroup = {};
-let pred3dGlobalErrorRangesByKey = {};
-let pred3dGlobalValueRangesByKey = {};
-let pred3dGeomKeys = new Set();   // `${model}|${dataset}` pairs that have published bins (metrics-only gate)
-
-// getEval3DSizeCode(size) is defined in shared/viz-common.js (loaded above).
-
-function getEval3DGroupKey(dataset, targetKey, sizeCode) {
-  return `${dataset}::${targetKey}::${sizeCode}`;
-}
-
-function getEval3DErrorKey(dataset, targetKey, dimension, sizeCode, sampleSlot) {
-  return `${dataset}::${targetKey}::${dimension}::${sizeCode}::${sampleSlot}`;
-}
-
-function getSourceName(sourceFile) {
-  if (!sourceFile) return '';
-  const parts = String(sourceFile).split('/');
-  return parts[parts.length - 1] || sourceFile;
-}
-
-async function ensureEval3DManifestData() {
-  if (pred3dManifestPromise) return pred3dManifestPromise;
-  // Cache the promise so concurrent callers share a single fetch.  On failure
-  // (transient 404, network blip) we clear the cache so a later call retries
-  // — previously a single failure stuck the page with the 12-element
-  // placeholder gallery until the user reloaded.
-  const p = fetch(`output/pred3d_field/manifest.json?t=${PAGE_CACHE_BUST}`)
-    .then(resp => resp.ok ? resp.json() : null)
-    .then(manifest => {
-      pred3dRepresentativeSamplesByGroup = {};
-      pred3dGlobalErrorRangesByKey = {};
-      pred3dGlobalValueRangesByKey = {};
-      pred3dGeomKeys = new Set();
-      if (manifest) {
-        pred3dGeomKeys = new Set((manifest.entries || []).map(e => `${e.model}|${e.dataset}`));
-        (manifest.representative_samples || []).forEach(group => {
-          pred3dRepresentativeSamplesByGroup[
-            getEval3DGroupKey(group.dataset, group.target_key, group.size)
-          ] = group.samples || [];
-        });
-        (manifest.global_error_ranges || []).forEach(item => {
-          pred3dGlobalErrorRangesByKey[
-            getEval3DErrorKey(item.dataset, item.target_key, item.dimension, item.size, item.sample)
-          ] = item.max_error;
-        });
-        (manifest.global_value_ranges || []).forEach(item => {
-          pred3dGlobalValueRangesByKey[
-            getEval3DErrorKey(item.dataset, item.target_key, item.dimension, item.size, item.sample)
-          ] = { vmin: item.value_min, vmax: item.value_max };
-        });
-      }
-      return manifest;
-    });
-  pred3dManifestPromise = p;
-  try {
-    return await p;
-  } catch (e) {
-    pred3dManifestPromise = null;
-    return null;
-  }
-}
-
-function getEval3DRepresentativeSamples(dataset, targetKey, sizeCode) {
-  const samples = pred3dRepresentativeSamplesByGroup[getEval3DGroupKey(dataset, targetKey, sizeCode)];
-  if (samples && samples.length) return samples;
-  return Array.from({ length: 12 }, (_, slot) => ({
-    slot,
-    sample_index: slot,
-    source_file: '',
-  }));
-}
-
-function getEval3DRepresentativeSample(dataset, targetKey, sizeCode, sampleSlot) {
-  const samples = getEval3DRepresentativeSamples(dataset, targetKey, sizeCode);
-  return samples.find(sample => sample.slot === sampleSlot) || samples[sampleSlot] || {
-    slot: sampleSlot,
-    sample_index: sampleSlot,
-    source_file: '',
-  };
-}
-
-// Expose to global scope so regular <script> (Comparisons) can call them
-window.getEval3DSizeCode = getEval3DSizeCode;
-window.getEval3DRepresentativeSamples = getEval3DRepresentativeSamples;
-window.getEval3DRepresentativeSample = getEval3DRepresentativeSample;
-// Gate helpers for the classic-<script> selectExperiment() 3D-prediction branch
-// (it can't see these module-scoped symbols directly). pred3dGeomKeys is REASSIGNED
-// inside ensureEval3DManifestData, so wrap the lookup in a closure rather than
-// exporting the Set by reference (which would freeze to the empty initial set).
-window.ensureEval3DManifestData = ensureEval3DManifestData;
-window.pred3dHasGeom = (m, d) => pred3dGeomKeys.has(`${m}|${d}`);
-
-function getEval3DGlobalErrorMax(dataset, targetKey, dimension, sizeCode, sampleSlot) {
-  const value = pred3dGlobalErrorRangesByKey[
-    getEval3DErrorKey(dataset, targetKey, dimension, sizeCode, sampleSlot)
-  ];
-  return typeof value === 'number' ? value : null;
-}
-
-function getEval3DGlobalValueRange(dataset, targetKey, dimension, sizeCode, sampleSlot) {
-  const value = pred3dGlobalValueRangesByKey[
-    getEval3DErrorKey(dataset, targetKey, dimension, sizeCode, sampleSlot)
-  ];
-  return (value && typeof value.vmin === 'number' && typeof value.vmax === 'number') ? value : null;
-}
-
 // ── Scalar Prediction Scatter Plot ──
 let _scalarChart = null;
 let _scalarPayload = null;
 
 window._scalarSelectTarget = function(targetKey, btn) {
+  selectVariant(targetKey);
   if (btn) {
     btn.parentElement.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
@@ -2900,19 +2650,23 @@ window.renderDetailScalarGallery = async function(targetKey) {
   const root = document.getElementById('scalar-gallery-content');
   const ctx = window._detailScalarCtx;
   if (!root || !ctx) return;
+  const current = () => window._detailScalarCtx === ctx && ctx.variant === targetKey;
   // 1D (tabular concrete/airfoil + timeseries CMAPSS) has no spatial per-sample
   // shape — render a sorted pred-vs-true curve instead (CMAPSS = the RUL curve).
   if (/_1dt?_1d_/.test(ctx.dataset)) {
     root.innerHTML = '<div style="text-align:center;padding:16px;color:rgba(255,255,255,0.4);font-size:12px;">Loading…</div>';
     const predJson = await loadScalarPredJson(ctx.model, ctx.size, ctx.dataset);
+    if (!current()) return;
     renderScalar1DCurve(root, predJson, targetKey, ctx.dataset);
     return;
   }
+  clearScalarGallery();
   root.innerHTML = '<div style="text-align:center;padding:16px;color:rgba(255,255,255,0.4);font-size:12px;">Loading shapes…</div>';
   const [manifest, predJson] = await Promise.all([
     loadScalarShapeManifest(ctx.dataset),
     loadScalarPredJson(ctx.model, ctx.size, ctx.dataset),
   ]);
+  if (!current()) return;
   if (!manifest) {
     root.innerHTML = `<div style="padding:14px;color:rgba(255,255,255,0.4);font-size:12px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
       Per-sample shapes not exported yet — run <code style="background:rgba(255,255,255,0.06);padding:1px 6px;border-radius:1px;">python websites/scripts/convert_pred_scalar_shapes.py</code>
@@ -2929,7 +2683,7 @@ window.renderDetailScalarGallery = async function(targetKey) {
     return scalarBuildCard(slot, scalarBuildShapeHTML(ctx.dataset, slot), gtVal, predVal, range, '#9961FF');
   }).join('');
   root.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:10px;">${cards}</div>
-    <div style="margin-top:10px;font-size:10px;color:rgba(255,255,255,0.3);text-align:center;">
+    <div style="margin-top:10px;font-size:12px;color:var(--text-tertiary);text-align:center;">
       Axis spans the dataset's 5–95th percentile of ${targetKey}. Hollow ring = GT, filled dot = prediction.
     </div>`;
   initScalarShape3DCells(root);
@@ -2949,9 +2703,9 @@ window.renderScalar1DCurve = function(root, predJson, targetKey, dataset) {
   }
   const PURPLE = 'rgba(153,97,255,0.85)', GRID = 'rgba(255,255,255,0.06)', TICK = 'rgba(255,255,255,0.5)';
   const xLbl = isRulTarget(dataset, targetKey) ? 'actual RUL' : `actual ${targetKey}`;
-  const T = 'font-size:11px;font-weight:700;color:var(--text-tertiary);margin-bottom:6px;letter-spacing:0.4px;';
+  const T = 'font-size:12px;font-weight:700;color:var(--text-tertiary);margin-bottom:6px;letter-spacing:0.4px;';
   const W = 'position:relative;height:240px;background:rgba(0,0,0,0.25);padding:6px;';
-  const C = 'font-size:10px;color:rgba(255,255,255,0.3);margin-top:6px;line-height:1.4;';
+  const C = 'font-size:12px;color:var(--text-tertiary);margin-top:6px;line-height:1.4;';
   root.innerHTML = `
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px;">
       <div><div style="${T}">Residual vs ground truth</div><div style="${W}"><canvas id="s1d-res"></canvas></div>
@@ -2973,18 +2727,22 @@ window.renderScalar1DCurve = function(root, predJson, targetKey, dataset) {
 };
 
 window.initScalarScatter = async function(dataUrl, defaultTarget) {
+  const ctx = window._detailScalarCtx;
   _scalarPayload = null;
   if (_scalarChart) { _scalarChart.destroy(); _scalarChart = null; }
   try {
     const resp = await fetch(`${dataUrl}?t=${PAGE_CACHE_BUST}`);
     if (!resp.ok) throw new Error(`fetch ${dataUrl} → ${resp.status}`);
-    _scalarPayload = await resp.json();
+    const payload = await resp.json();
+    if (ctx !== window._detailScalarCtx) return;
+    _scalarPayload = payload;
   } catch (e) {
+    if (ctx !== window._detailScalarCtx) return;
     document.getElementById('scalar-metrics-row').innerHTML =
       `<div style="color:#ef4444;">Failed to load ${dataUrl} — run <code>scripts/convert_pred_scalar.py</code></div>`;
     return;
   }
-  drawScalarScatter(defaultTarget);
+  drawScalarScatter(ctx?.variant || defaultTarget);
 };
 
 function drawScalarScatter(targetKey) {
@@ -3109,9 +2867,10 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
   const root = document.getElementById('pred3d-viewer-root');
   if (!root) return;
 
+  const current = beginEvalViewer();
   cleanupEvalViewer();
-
   await ensureEval3DManifestData();
+  if (!current()) return;
 
   const sizeCode = getEval3DSizeCode(size);
   const representativeSamples = getEval3DRepresentativeSamples(dataset, targetKey, sizeCode);
@@ -3143,8 +2902,9 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
         <div class="pred3d-stats" id="pred3d-stats">—</div>
       </div>
     </div>
-    <div style="margin-top:6px; font-size:10px; color:rgba(255,255,255,0.25); text-align:center;">
-      Drag to rotate (synced) · Scroll to zoom · Right-drag to pan
+    <div class="field-legend"></div>
+    <div class="viewer-hint">
+      Drag to rotate (synced) · Click then scroll to zoom · Right-drag to pan
     </div>
   `;
 
@@ -3162,10 +2922,17 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
     createEvalPanel(errorWrap, w, h, 'error', '|Error|'),
   ];
 
+  ViewerControls.toolbar(root, name => {
+    if (!evalPanels[0]?.home) return;
+    evalAutoRotate = evalPanels[0].controls.autoRotate = false;
+    root.querySelector('#pred3d-rotate-btn').classList.remove('active');
+    ViewerControls.preset(evalPanels[0], name);
+    syncEvalControls();
+  });
   animatePred();
 
   // Handle resize
-  const resizeObserver = new ResizeObserver(entries => {
+  evalResizeObserver = new ResizeObserver(entries => {
     evalPanels.forEach(p => {
       const rect = p.container.getBoundingClientRect();
       if (p.renderer && rect.width > 0 && rect.height > 0) {
@@ -3175,7 +2942,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
       }
     });
   });
-  resizeObserver.observe(gtWrap);
+  evalResizeObserver.observe(gtWrap);
 
   // Context loss recovery: re-init pred viewer when panels come back into view.
   // Re-entrancy guard — if the re-init itself crashes (GPU pressure, fresh
@@ -3184,7 +2951,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
   // bounds this to one outstanding re-init at a time.
   if (window._evalRecoveryObs) window._evalRecoveryObs.disconnect();
   window._evalRecoveryObs = new IntersectionObserver(entries => {
-    if (window._evalReinitInFlight) return;
+    if (!current() || window._evalReinitInFlight) return;
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       const lost = evalPanels.some(p => {
@@ -3219,9 +2986,10 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
   });
 
   // Channel buttons
+  evalCurrentChannel = Math.max(0, channels.indexOf(window._detailPerfCtx?.channel));
   const chStrip = document.getElementById('pred3d-channel-strip');
   chStrip.innerHTML = channels.map((ch, i) =>
-    `<button class="pred3d-channel-btn ${i === 0 ? 'active' : ''}" onclick="window._evalSetChannel(${i}, this)">${ch}</button>`
+    `<button class="pred3d-channel-btn ${i === evalCurrentChannel ? 'active' : ''}" onclick="window._evalSetChannel(${i}, this)">${ch}</button>`
   ).join('');
 
   // Sample buttons
@@ -3232,7 +3000,6 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
 
   // State
   let currentSampleIdx = 0;
-  evalCurrentChannel = 0;
 
   // Load sample
   window._evalLoadSample = async function(idx, btn) {
@@ -3252,26 +3019,18 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
 
   window._evalSetChannel = async function(chIdx, btn) {
     evalCurrentChannel = chIdx;
+    selectVariant(targetKey, channels[chIdx]);
     if (btn) {
       chStrip.querySelectorAll('.pred3d-channel-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
-    // Re-arm auto-rotate when the user switches to a different component.
-    // Rationale: switching component (displacement_x → stress, etc.) is effectively
-    // a new field — the previous "stopped" state belongs to the previous
-    // view. Same idea is applied to target switches (those go through
-    // selectExperiment which already resets `evalAutoRotate = true`).
-    evalAutoRotate = true;
-    evalPanels.forEach(p => { if (p.controls) p.controls.autoRotate = true; });
-    const rotBtn = document.getElementById('pred3d-rotate-btn');
-    if (rotBtn) rotBtn.classList.add('active');
     await loadEvalData(currentSampleIdx, chIdx);
   };
 
   window._evalToggleRotate = function(btn) {
     evalAutoRotate = !evalAutoRotate;
     btn.classList.toggle('active', evalAutoRotate);
-    evalPanels.forEach(p => { if (p.controls) p.controls.autoRotate = evalAutoRotate; });
+    evalPanels[0].controls.autoRotate = evalAutoRotate;
   };
 
   const isDrivAerNet = dataset.includes('drivaernet');
@@ -3286,27 +3045,27 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
     const sampleMeta = getEval3DRepresentativeSample(dataset, targetKey, sizeCode, sampleIdx);
     const binPath = `output/pred3d_field/${model}/${dataset}/${targetKey}/${ch}/${sizeCode}_${String(sampleIdx).padStart(2, '0')}.bin?v=${PAGE_CACHE_BUST}`;
 
-    // Show loading
+    const statsEl = root.querySelector('#pred3d-stats');
+    const legend = root.querySelector('.field-legend');
+    statsEl.textContent = '';
+    legend.replaceChildren();
     evalPanels.forEach(p => {
-      const existing = p.container.querySelector('.pred3d-loading');
-      if (existing) existing.remove();
-      const el = document.createElement('div');
-      el.className = 'pred3d-loading';
-      el.style.cssText = 'position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.4); font-size:13px; z-index:5;';
-      el.textContent = 'Loading...';
-      p.container.appendChild(el);
+      if (p.readout) p.readout.hidden = true;
+      setCarMesh(p, null);
+      sampleStatus(p.container, `Loading sample ${sampleIdx}…`);
     });
 
     try {
       const resp = await fetch(binPath);
-      if (myToken !== _evalLoadToken) return;
+      if (!current() || myToken !== _evalLoadToken) return;
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const buffer = await resp.arrayBuffer();
-      if (myToken !== _evalLoadToken) return;
+      if (!current() || myToken !== _evalLoadToken) return;
 
       // Infer num_points from buffer size: N*5 floats (3 pos + 1 pred + 1 gt)
       const totalFloats = buffer.byteLength / 4;
       const numPoints = totalFloats / 5;
+      if (!Number.isInteger(numPoints) || !numPoints) throw new Error('Invalid field data');
 
       const { pos, pred, gt } = parseEvalBin(buffer, numPoints);
       const error = computeError(pred, gt);
@@ -3315,36 +3074,23 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
 
       // Shared color range for pred and gt (cross-model global)
       const globalValueRange = getEval3DGlobalValueRange(dataset, targetKey, ch, sizeCode, sampleIdx);
-      let vmin, vmax;
-      if (globalValueRange) {
-        vmin = globalValueRange.vmin;
-        vmax = globalValueRange.vmax;
-      } else {
-        // GT-only range so the GT panel colours identically across models even
-        // when the cross-model global range is unavailable. A model's pred over/
-        // undershoot must not recolour the shared ground truth (otherwise the same
-        // GT looks different per model — e.g. geotransolver/domino vorticity, whose
-        // pred slightly exceeds the GT range). Pred saturates against this range if
-        // it exceeds GT; the |error| panel captures the overshoot.
-        vmin = Infinity; vmax = -Infinity;
-        for (let i = 0; i < numPoints; i++) {
-          if (gt[i] < vmin) vmin = gt[i];
-          if (gt[i] > vmax) vmax = gt[i];
-        }
-      }
+      const { vmin, vmax } = globalValueRange || FieldScale.range(gt);
       for (let i = 0; i < numPoints; i++) {
         if (error[i] > errorMax) errorMax = error[i];
       }
       const globalErrorMax = getEval3DGlobalErrorMax(dataset, targetKey, ch, sizeCode, sampleIdx);
       const errorScaleMax = (typeof globalErrorMax === 'number' && globalErrorMax > 0) ? globalErrorMax : errorMax;
-
-      setEvalPointCloud(evalPanels[0], pos, gt, vmin, vmax, isDrivAerNet, undefined, dataset, targetKey);
-      setEvalPointCloud(evalPanels[1], pos, pred, vmin, vmax, isDrivAerNet, undefined, dataset, targetKey);
-      // All three panels share the turbo colormap (default) so the error
-      // panel reads on the same colour axis as GT / Pred — direct visual
-      // comparison across panels.  2D field prediction also uses turbo now
-      // (GT / Pred / error), for site-wide colormap consistency.
-      setEvalPointCloud(evalPanels[2], pos, error, 0, errorScaleMax, isDrivAerNet, undefined, dataset, targetKey);
+      const first = evalPanels[0];
+      const retained = first.home ? ViewerControls.pose(first) : null;
+      _evalSyncLock = true;
+      try {
+        setEvalPointCloud(evalPanels[0], pos, gt, vmin, vmax, isDrivAerNet, undefined, dataset, targetKey);
+        setEvalPointCloud(evalPanels[1], pos, pred, vmin, vmax, isDrivAerNet, undefined, dataset, targetKey);
+        setEvalPointCloud(evalPanels[2], pos, error, 0, errorScaleMax, isDrivAerNet, undefined, dataset, targetKey);
+        if (retained) ViewerControls.apply(first, retained);
+      } finally { _evalSyncLock = false; }
+      syncEvalControls();
+      ViewerControls.inspect(evalPanels, gt, pred);
 
       // Car mesh overlay for DrivAerNet center-plane (skipped for body-surface
       // pressure since pred points already lie on the car surface).
@@ -3352,10 +3098,10 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
         const carPath = `output/pred3d_field/${model}/${dataset}/${targetKey}/_car/${sizeCode}_${String(sampleIdx).padStart(2, '0')}.bin?v=${PAGE_CACHE_BUST}`;
         try {
           const carResp = await fetch(carPath);
-          if (myToken !== _evalLoadToken) return;
+          if (!current() || myToken !== _evalLoadToken) return;
           if (carResp.ok) {
             const carBuf = await carResp.arrayBuffer();
-            if (myToken !== _evalLoadToken) return;
+            if (!current() || myToken !== _evalLoadToken) return;
             const carFloats = new Float32Array(carBuf);
             const nCar = carFloats.length / 3;
             // Swap Y/Z for Three.js coordinate system (same as parseEvalBin)
@@ -3367,35 +3113,19 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
             evalPanels.forEach(p => setCarMesh(p, carFloats));
           }
         } catch(e) { /* car mesh optional */ }
-      } else {
-        evalPanels.forEach(p => setCarMesh(p, null));
       }
-
+      if (!current() || myToken !== _evalLoadToken) return;
       // Sync cameras
       syncEvalControls();
 
-      // Update stats
-      document.getElementById('pred3d-stats').textContent = `MAE: ${formatSci(stats.mae)}  RMSE: ${formatSci(stats.rmse)}`;
-      // Remove loading
-      evalPanels.forEach(p => {
-        const el = p.container.querySelector('.pred3d-loading');
-        if (el) el.remove();
-      });
+      ViewerControls.legend(legend, vmin, vmax, errorScaleMax, globalErrorMax > 0);
+      statsEl.textContent = `MAE: ${formatSci(stats.mae)}  RMSE: ${formatSci(stats.rmse)}`;
+      evalPanels.forEach(p => sampleStatus(p.container));
 
     } catch (e) {
-      if (myToken !== _evalLoadToken) return;
-      evalPanels.forEach(p => {
-        const el = p.container.querySelector('.pred3d-loading');
-        if (el) {
-          el.innerHTML = `
-            <div style="text-align:center;">
-              <div style="color:rgba(255,255,255,0.4); margin-bottom:6px;">Data not available</div>
-              <div style="font-size:10px; color:rgba(255,255,255,0.25);">
-                Run <code style="background:rgba(255,255,255,0.05); padding:1px 6px; border-radius:1px;">python scripts/convert_pred_pointcloud.py</code>
-              </div>
-            </div>`;
-        }
-      });
+      if (!current() || myToken !== _evalLoadToken) return;
+      evalPanels.forEach(p => sampleStatus(p.container,
+        `Could not load sample ${sampleIdx} (${ch}).`, () => loadEvalData(sampleIdx, chIdx)));
     }
   }
 
@@ -3564,7 +3294,7 @@ window.initCmpPCViewer = function(el, model, size, dataset, sampleIdx, side) {
       camera.position.set(c.x + _o.x, c.y + _o.y, c.z + _o.z);
       controls.update();
     } catch {
-      if (ld) ld.innerHTML = `<div style="text-align:center;color:rgba(255,255,255,0.4);font-size:11px;">Sample ${idx} N/A</div>`;
+      if (ld) ld.innerHTML = `<div style="text-align:center;color:var(--text-tertiary);font-size:12px;">Sample ${idx} N/A</div>`;
     }
   }
   loadSample(sampleIdx);
@@ -3611,45 +3341,29 @@ window.initScalarShapeViewer3D = function(el, dataset, slot) {
 
   let pts = null;
   let animId = null;
-  let lastT = performance.now();
-  // Smooth, not dizzying. 70% of the prior 0.9 — synced with the benchmark
-  // scalar viewer's slowed roll (kept on explorer's own calmer base, not the
-  // benchmark absolute, per the intentional per-page rotation-speed convention).
-  const ROLL_SPEED = 0.63;
-  let rollEnabled = true;
+  let disposed = false;
+  ViewerControls.touch(renderer.domElement);
+  const roll = ViewerControls.thumbnailMotion(el, controls, isDeepWheel);
   function animate() {
+    if (disposed) return;
     animId = requestAnimationFrame(animate);
-    const now = performance.now();
-    const dt = Math.min(0.05, (now - lastT) / 1000);
-    lastT = now;
-    if (pts && rollEnabled) pts.rotation.z += ROLL_SPEED * dt;   // Z-axis spin (wheel axle / bracket top-down)
+    if (pts) pts.rotation.z = roll();
     controls.update();
     renderer.render(scene, camera);
   }
   animate();
-  // Pause rotation while dragging so the user can inspect a static pose; resume
-  // on release to match the autoRotate-on-'end' convention used by the rest
-  // of the 3D viewers (3D gen / field pred).
-  controls.addEventListener('start', () => { rollEnabled = false; });
-  controls.addEventListener('end', () => { rollEnabled = true; });
-
-  // Pause animation when off-screen to keep many cards cheap.
-  if (!window._scalarShapeAnimObs) {
-    window._scalarShapeAnimObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        const v = e.target._scalarViewer;
-        if (!v) return;
-        if (e.isIntersecting && !v.animId) v.resume();
-        else if (!e.isIntersecting && v.animId) v.pause();
-      });
-    }, { rootMargin: '100px' });
-  }
-  window._scalarShapeAnimObs.observe(el);
-
   el._scalarViewer = {
-    get animId() { return animId; },
-    pause() { if (animId) { cancelAnimationFrame(animId); animId = null; } },
-    resume() { if (!animId) animate(); },
+    cleanup() {
+      disposed = true;
+      cancelAnimationFrame(animId);
+      ro.disconnect();
+      controls.dispose();
+      if (pts) { pts.geometry.dispose(); pts.material.dispose(); }
+      renderer.dispose();
+      renderer.forceContextLoss();
+      el.replaceChildren();
+      el._scalarViewer = null;
+    }
   };
 
   renderer.domElement.addEventListener('webglcontextlost', (e) => {
@@ -3673,6 +3387,7 @@ window.initScalarShapeViewer3D = function(el, dataset, slot) {
   fetch(binPath)
     .then(resp => resp.ok ? resp.arrayBuffer() : Promise.reject(new Error(`HTTP ${resp.status}`)))
     .then(buf => {
+      if (disposed) return;
       const positions = new Float32Array(buf);
       // Keep raw CAD coords (Z-up) for both — DeepWheel spins on its Z axle, the
       // DeepJEB bracket is viewed straight down its vertical Z axis (top / plan view)
@@ -3709,25 +3424,11 @@ window.initScalarShapeViewer3D = function(el, dataset, slot) {
         size: 0.016, vertexColors: true, sizeAttenuation: true, transparent: true, opacity: 0.75,
       }));
       scene.add(pts);
-      geom.computeBoundingBox();
-      geom.computeBoundingSphere();
-      const c = new THREE.Vector3();
-      geom.boundingBox.getCenter(c);
-      controls.target.copy(c);
-      camera.up.set(0, 1, 0);
-      if (isDeepWheel) {
-        // Dead-on back view (-Z): wheel inner face head-on, no elevation tilt.
-        camera.position.set(c.x, c.y, c.z - 2.6);
-      } else {
-        // DeepJEB: top / plan view — camera straight overhead on +Z looking down at
-        // the XY plane, distance scaled to the bracket radius so it fills the frame.
-        const radius = (geom.boundingSphere && geom.boundingSphere.radius) || 1;
-        camera.position.set(c.x, c.y, c.z + 2.8 * radius);
-      }
-      controls.update();
+      ViewerControls.scalarCamera(geom, camera, controls, isDeepWheel);
     })
     .catch(() => {
-      el.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.35);font-size:10px;text-align:center;padding:8px;">Shape N/A</div>';
+      if (disposed) return;
+      el.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-tertiary);font-size:12px;text-align:center;padding:8px;">Shape N/A</div>';
     });
 };
 </script>

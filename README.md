@@ -2,7 +2,7 @@
 
 **A non-commercial research benchmark for evaluating and ranking AI models in manufacturing and engineering domains.**
 
-**PhysicsBench** is the engineering-design benchmark behind this leaderboard, deployed publicly as the **Engineering AI Leaderboard**. Developed by [Narnia Labs](https://www.narnia.ai/), it provides transparent, standardized performance benchmarks to objectively assess AI models across seven engineering tasks: 3D geometry generation, 3D field prediction, 3D scalar prediction, 2D image generation, 2D field prediction, 2D scalar prediction, and 1D scalar prediction.
+**PhysicsBench** is the engineering-design benchmark behind the **Engineering AI Leaderboard** from [Narnia Labs](https://www.narnia.ai/). It evaluates seven tasks covering 3D point clouds, 2D images, tabular data and time series.
 
 > **Live Dashboard:** [http://leaderboard.narnia.ai/](http://leaderboard.narnia.ai/)
 
@@ -37,44 +37,41 @@ If you use PhysicsBench, its rankings, or its released per-run results in your r
 
 | Domain | Task | Description |
 |--------|------|-------------|
-| **3D Geometry Generation** | Generation | Evaluates generative models that produce 3D point cloud geometries for engineering components |
 | **3D Field Prediction** | Prediction (point cloud → field) | Per-point engineering fields — displacement, stress & mode shapes (DeepJEB), automotive aero surface/center-plane fields (DrivAerNet), surface + volume CFD fields (DrivAerML), and high-lift aircraft surface pressure & skin friction (HiLiftAeroML) |
+| **3D Geometry Generation** | Generation | Evaluates generative models that produce 3D point cloud geometries for engineering components |
 | **3D Scalar Prediction** | Prediction (point cloud → scalar) | Global engineering scalars from 3D geometries — mass & modal frequencies (DeepWheel), peak stress & displacement (DeepJEB), aircraft lift, drag & pitching-moment coefficients (HiLiftAeroML) |
-| **2D Image Generation** | Generation | Evaluates generative models on engineering image synthesis tasks |
 | **2D Field Prediction** | Prediction (image → image) | Per-pixel engineering fields from images — z-buffer depth (DeepWheel), FEA stress & displacement (DeepJEB), steady Darcy pressure (PDEBench), and RANS flow (AirfRANS) |
+| **2D Image Generation** | Generation | Evaluates generative models on engineering image synthesis tasks |
 | **2D Scalar Prediction** | Prediction (image → scalar) | Global engineering scalars from rendered views — mass & modal frequencies (DeepWheel), peak stress & displacement (DeepJEB) |
-| **1D Scalar Prediction** | Prediction (tabular / timeseries → scalar) | Tabular regression (UCI Concrete, Airfoil Self-Noise) and turbofan remaining-useful-life from timeseries (NASA C-MAPSS) |
+| **1D Scalar Prediction** | Prediction (tabular / timeseries → scalar) | Tabular regression (Airfoil Self-Noise, UCI Concrete) and turbofan remaining-useful-life from timeseries (NASA C-MAPSS) |
 
 ## Evaluated Models
 
 | Domain | Models |
 |--------|--------|
-| **3D Geometry Generation** | 3D-GAN, DeepSDF, PointFlow, ShapeGF, AtlasNet, Diffusion3D |
 | **3D Field Prediction** | Transolver++, Transolver, Transolver-3, LinearNO, HNO, GeoFNO, GeoTransolver, GeoFLARE, DoMINO, PointNet, RegDGCNN |
+| **3D Geometry Generation** | 3D-GAN, DeepSDF, PointFlow, ShapeGF, AtlasNet, Diffusion3D |
 | **3D Scalar Prediction** | PointNet, PointNet++, PointNet++ Lite, DGCNN, PCT, PCT-Small, Point Transformer, Point Transformer-Small, PointMLP, PointMLP-Elite |
-| **2D Image Generation** | GAN, VAE, DCGAN, LSGAN, WGAN-CP, WGAN-GP, R1GAN, DDPM, VQVAE |
 | **2D Field Prediction** | U-Net, ResNet-U-Net, Attention U-Net, U-Net++, SegFormer-B0, FPN-ResNet18, GLPN, DPT-Hybrid |
+| **2D Image Generation** | GAN, VAE, DCGAN, LSGAN, WGAN-CP, WGAN-GP, R1GAN, DDPM, VQVAE |
 | **2D Scalar Prediction** | SimpleCNN, ResNet-18, ResNet-34, EfficientNet-B0, ConvNeXt-Tiny, DenseNet-121, ViT-Tiny |
 | **1D Scalar Prediction** | MLP, FT-Transformer, NODE, TabNet, TabPFN, XGBoost, LightGBM, Random Forest, Gaussian Process, Ridge · *(timeseries)* LSTM, BiLSTM, DCNN, TCN, CNN-LSTM, DAST |
 
-All models are benchmarked across four dataset sizes to assess data efficiency and scalability:
-- **3D Geometry Generation:** S (20), M (50), L (100), XL (200)
-- **2D Image Generation:** S (50), M (100), L (200), XL (500)
-- **All Prediction tasks (1D / 2D / 3D, field & scalar):** S (20), M (50), L (100), XL (200)
+2D image generation uses 50, 100, 200 and 500 training examples for S, M, L and XL. All other tasks use 20, 50, 100 and 200.
 
 ## Evaluation Metrics
 
 | Domain | Metrics |
 |--------|---------|
-| **3D Geometry Generation** | MV-FID, FPD, MMD-CD, COV-CD, 1-NNA-CD, MS-SSIM, Precision, Recall, Density, Coverage, Manifold-Δ, Uniformity-Δ, Train Time, Infer Time |
 | **3D Field Prediction** | MAE, RMSE, MAPE, R², Rel-L2, MAC, Sign Agree, Extremal Agree, Train Time, Infer Time |
+| **3D Geometry Generation** | MV-FID, FPD, MMD-CD, COV-CD, 1-NNA-CD, MS-SSIM, Precision, Recall, Density, Coverage, Manifold-Δ, Uniformity-Δ, Train Time, Infer Time |
 | **3D Scalar Prediction** | MAE, RMSE, MAPE, R², Rel-L2, MaxAE, Pearson, Spearman, Train Time, Infer Time |
-| **2D Image Generation** | IS, FID, LPIPS, PSNR, MS-SSIM, Precision, Density, Recall, Coverage, Train Time, Infer Time |
 | **2D Field Prediction** | MAE, RMSE, MAPE, R², Rel-L2, PSNR, SSIM (+ AbsRel, sqRel, δ<1.25 on the depth dataset only), Train Time, Infer Time |
+| **2D Image Generation** | IS, FID, LPIPS, PSNR, MS-SSIM, Precision, Density, Recall, Coverage, Train Time, Infer Time |
 | **2D Scalar Prediction** | MAE, RMSE, MAPE, R², Rel-L2, MaxAE, Pearson, Spearman, Train Time, Infer Time |
 | **1D Scalar Prediction** | MAE, RMSE, MAPE, R², Rel-L2, MaxAE, Pearson, Spearman, Train Time, Infer Time |
 
-Every metric a task lists is both computed and ranked. What the leaderboard shows is exactly what BenchRank ranks on, with no display-only "reference" columns.
+Quality ranks the applicable output metrics. Quality + Efficiency also accounts for resource use. An empty metric is unavailable. A measured zero remains a valid observation.
 
 Two field-specific choices keep the ranking faithful to quality. MaxAE is not computed for field tasks, because the single worst-pixel error rewards blurry, under-confident "mean" predictions and is therefore anti-correlated with field quality. It stays a ranked metric for scalar tasks, where one error per sample makes it well-behaved. The monocular-depth metrics (AbsRel, sqRel, δ<1.25) are computed only for the depth dataset, where they are meaningful. Everything else, MAPE included, is ranked wherever it is computed.
 
@@ -94,26 +91,55 @@ Rankings are generated per dataset size (S/M/L/XL), with a switchable quality-on
 
 > All reported Train/Infer Time figures are standardized to the NVIDIA RTX PRO 6000 platform for cross-model comparability.
 
-## Features
+## Reading the results
 
-- **Leaderboard Rankings** — Ranked model tables with multi-metric evaluation and visual heatmaps across dataset sizes (S/M/L/XL)
-- **Interactive 3D Viewer** — Explore generated and predicted 3D point cloud geometries directly in the browser, with a shared three-quarter camera elevation and one turbo colormap (legend-matched) across every 2D-field and 3D-field panel for a consistent engineering colour language
-- **Synchronized Dual 3D Viewer** — Side-by-side 3D comparison with camera-synced rotation and navigation
-- **Scalar Error Diagnostics** — Scalar/tabular tasks (no per-sample geometry) render predicted-vs-actual (1:1) scatters, signed-residual plots, error histograms, and MAE-by-ground-truth-band charts to show *where* across the value range a model is biased
-- **Explorer** — Browse the full model inventory and drill into any model's detail view (performance metrics + interactive 3D viewer + per-sample gallery / error diagnostics, with a switcher for model · size · dataset · target)
-- **Scalability Analysis** — Benchmarks across multiple training-set sizes to assess data efficiency
-- **Cross-Page Navigation** — Benchmark model labels link directly to corresponding Explorer detail views
-- **URL State Persistence** — Filter selections preserved across page refresh and shareable via URL
-- **Responsive Design** — Mobile-friendly layout with adaptive navigation
+**Overview** opens with three interactive examples. Select a preview to open its XL model and sample in Explorer.
 
-## Pages
+| Example | Model | Output |
+|---|---|---|
+| DeepJEB | HNO | Stress under vertical loading |
+| DrivAerML | Transolver | Surface pressure |
+| DeepWheel | PointFlow | Generated 3D wheel |
 
-| Page | Description |
-|------|-------------|
-| **Overview** | Statement, purpose, mission & KPI, benchmark pipeline, domain status, roadmap, and ultimate goal |
-| **Benchmark** | Interactive model rankings with a **Dataset → Target → Component → Axis** filter ladder (atop dimension / task / data size), per-task ranked tables, and per-sample visual results (2D fields with the turbo colormap; interactive 3D field point-cloud viewer; scalar/1D tasks as per-model predicted-vs-actual + residual scatters). Model labels link straight into the matching Explorer detail view |
-| **Analysis** | Head-to-head Model A vs Model B comparison across Dataset · Data Size · Target axes — Trajectory, Qualitative, Mathematical, Frontier, Progression, Disagreement, and Distribution views |
-| **Explorer** | Per-model browse — inventory strip, model card grid, and a detail view with performance metrics, interactive 3D viewer, and a per-sample gallery (field/generation tasks) or error-diagnostics dashboard (scalar/1D tasks); switcher for model · size · dataset · target |
+Each **overall champion** has the highest geometric mean of the four domain-wide Quality Total Scores. All sizes carry equal weight. Each score has a floor of 0.01, including a missing model score. If any size has no usable board, the champion is unavailable. Expand **How overall champions are ranked** to inspect the scores and open the four source CSVs. The calculation uses unrounded CSV values.
+
+**View XL rankings** opens a single-size board. Its label identifies the dataset scope. Generation opens all datasets, 2D and 3D prediction open DeepJEB, and 1D prediction opens Airfoil. The XL leader can differ from the overall champion.
+
+### Benchmark
+
+The first visit opens DeepJEB vertical stress at XL with Quality scoring. Select a dataset, target, component and optional axis to refine the results. Where applicable, **All** combines results at that level. Select a concrete problem to open an individual model in Explorer or check two models to compare them in Analysis.
+
+For a selected 3D vector component, **Samples** counts distinct designs. With all axes selected, two designs produce six panels of results, one for each design and axis. Pin a single axis to see two. Each panel includes ground truth, prediction and absolute error.
+
+### Analysis
+
+The default **Best vs Baseline** comparison uses the Quality leader at the selected size and a reference model for the task.
+
+| Task | Reference model |
+|---|---|
+| 3D field and scalar prediction | PointNet for the selected output |
+| 3D generation | 3D-GAN |
+| 2D field prediction | U-Net |
+| 2D generation | GAN (Basic) |
+| 2D scalar prediction | SimpleCNN |
+| Airfoil and Concrete | Ridge |
+| C-MAPSS | LSTM |
+
+When the reference ranks first or has no rank, the comparison shows the two highest Quality ranks and explains the substitution. **Top 2** and **Best vs Worst** use the same Quality board. **Quality vs Efficiency** compares the Quality winner with the Quality + Efficiency winner. When they coincide, B is the runner-up on the combined board. **Custom** preserves manual selections when the models remain available.
+
+Use Trajectory to compare scaling, Mathematical to inspect metrics, and Qualitative to compare samples. The 1D calibration chart covers the entire test set. Frontier and Progression highlight the selected models. For 3D fields, Distribution and Disagreement use full-target residuals across components and axes.
+
+### Explorer and 3D controls
+
+Explorer groups models by input dimension and task, then sorts by architecture family and model name. The detail view lets you change the model, size, dataset and available outputs.
+
+- Use **Fit** to frame a cloud, **Reset** to restore the initial view, or **Ortho** for orthographic projection. Drag to rotate and select a field point to inspect its values.
+- Analysis links A/B cameras by default. On touchscreens, select **Interact** to manipulate a viewer and **Done** to resume page scrolling.
+- 2D field comparisons use normalized image values and a shared ground-truth range per sample. The error scale uses the pooled 95th percentile, with a maximum-error fallback when the percentile is zero. For 3D fields, the legend identifies shared or local error ranges.
+
+### Saving and sharing
+
+**Save default** remembers a page's settings in the current browser. **Clear default** removes that preference. An explicit link takes precedence. To share a comparison, select the desired filters and copy the Analysis URL. Explorer detail links identify the selected run and output. Camera positions and sample paging are temporary.
 
 ## Datasets & Attribution
 
@@ -123,12 +149,12 @@ This benchmark utilizes the following research datasets. All datasets are used s
 |---------|--------|---------|
 | **DeepJEB** | [Narnia Labs](https://dataset.narnia.ai/) | [ODC-By v1.0](https://opendatacommons.org/licenses/by/1-0/) |
 | **DeepWheel** | [Narnia Labs](https://dataset.narnia.ai/) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| **DrivAerNet / DrivAerNet++** | [Mohamedelrefaie/DrivAerNet](https://github.com/Mohamedelrefaie/DrivAerNet) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | **DrivAerML** | [caemldatasets.org/drivaerml](https://caemldatasets.org/drivaerml/) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | **HiLiftAeroML** | [nvidia/HiLiftAeroML](https://huggingface.co/datasets/nvidia/HiLiftAeroML) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| **DrivAerNet / DrivAerNet++** | [Mohamedelrefaie/DrivAerNet](https://github.com/Mohamedelrefaie/DrivAerNet) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | **AirfRANS** | [Bonnet et al., NeurIPS 2022](https://airfrans.readthedocs.io/) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/) |
 | **PDEBench (Darcy)** | [pdebench/PDEBench, NeurIPS 2022](https://github.com/pdebench/PDEBench) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| **UCI Concrete / Airfoil Self-Noise** | [UCI ML Repository](https://archive.ics.uci.edu/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| **UCI Airfoil Self-Noise / Concrete** | [UCI ML Repository](https://archive.ics.uci.edu/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | **NASA C-MAPSS** | [NASA Prognostics Data Repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/) | U.S. Gov — Public Domain |
 
 > Ashton et al. *HiLiftAeroML.* arXiv:2605.19565, 2026.

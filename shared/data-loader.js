@@ -1,6 +1,6 @@
 /**
  * Data Loader - CSV parsing and leaderboard data loading utilities
- * Uses PapaParse (loaded via CDN in HTML) for CSV parsing
+ * Pages load the bundled PapaParse library from shared/lib/ before this script.
  */
 
 const DATA_BASE = 'output/data';
@@ -576,19 +576,19 @@ const TARGET_KEY_ORDER = {
   // They fall back to getTargetKeysForDataset()'s unique.sort(), which is robust to either label.
   // Coupled: a single Target Key `displacement+stress` (mirrors the scalar structural
   // sibling + 3D-field vertical). The per-quantity split lives in Component (ordered
-  // displacement→stress by DIMENSION_ORDER). MUST stay in sync with the coupled summary
+  // stress→displacement by DIMENSION_ORDER). MUST stay in sync with the coupled summary
   // Target Key — the pre-coupling ['displacement','stress'] here yields an EMPTY Target
   // filter (getTargetKeysForDataset intersects order with the summary's single
   // 'displacement+stress'), so both this line and the TARGET_KEY_META entry move together.
   'deepjeb_2d_2d_structural': ['displacement+stress'],
   // Coupled scalar: a single Target Key `displacement+stress`; the per-quantity split
-  // lives in Component (ordered displacement→stress by DIMENSION_ORDER).
+  // lives in Component (ordered stress→displacement by DIMENSION_ORDER).
   'deepjeb_3d_1d_structural': ['displacement+stress'],
   'deepjeb_2d_1d_structural': ['displacement+stress'],
   'hiliftaeroml_3d_1d_loads': ['lift_coeff+drag_coeff+moment_coeff'],
   'hiliftaeroml_3d_2d_surface': ['pressure_coeff+skin_friction'],
   'pdebenchdarcy_2d_2d_pressure': ['pressure'],
-  'airfrans_2d_2d_flow': ['u', 'v', 'p_over_rho', 'nu_t'],
+  'airfrans_2d_2d_flow': ['p_over_rho', 'u', 'v', 'nu_t'],
   'deepwheel_3d_1d': ['mass', 'mode7', 'mode11'],
   'deepwheel_3d_1d_mass': ['mass'],
   'deepwheel_3d_1d_modal': ['natural_frequencies'],
@@ -605,11 +605,10 @@ const TARGET_KEY_ORDER = {
 const DIMENSION_ORDER = [
   // milestone9.x summary `Component` vocabulary (physical quantity; the x/y/z
   // split now lives in the separate `Axis` column, so components are axis-free).
-  'displacement', 'stress',
+  'stress', 'displacement',
   'mode_shape_1', 'mode_shape_2',
-  'pressure', 'wall_shear_stress', 'body_pressure',
-  'totalpcoeff', 'velocity', 'vorticity',
-  'pressure_coeff', 'skin_friction',
+  'pressure', 'body_pressure', 'totalpcoeff', 'pressure_coeff',
+  'velocity', 'wall_shear_stress', 'vorticity', 'skin_friction',
   'lift_coeff', 'drag_coeff', 'moment_coeff',
   // scalar quantities (deepwheel_*_1d) — mass first, then numeric mode order (7 before 11),
   // so the Target=All scalar gallery strips order as mass → mode7 → mode11 (filter order).
@@ -617,7 +616,7 @@ const DIMENSION_ORDER = [
   'mode_freq_7', 'mode_freq_11',
   // explorer channel tokens (axis baked into the name) — kept so any such
   // Component values still sort ahead of the alphabetic fallback.
-  'displacement_x', 'displacement_y', 'displacement_z', 'stress',
+  'displacement_x', 'displacement_y', 'displacement_z',
   'mode_x', 'mode_y', 'mode_z',
   'velocity_x', 'velocity_y', 'velocity_z',
 ];
@@ -650,7 +649,11 @@ function getDimensionsForTargetKey(data, dataset, targetKey) {
       return true;
     }).map(r => r['Component']).filter(Boolean)
   )];
-  return unique.sort((a, b) => {
+  return sortComponents(unique);
+}
+
+function sortComponents(values) {
+  return [...values].sort((a, b) => {
     const ai = DIMENSION_ORDER.indexOf(a);
     const bi = DIMENSION_ORDER.indexOf(b);
     if (ai !== -1 && bi !== -1) return ai - bi;
@@ -796,22 +799,15 @@ function displayDataset(id) {
   return DATASET_DISPLAY[id] || id;
 }
 
-// Canonical dataset order: DeepJEB → DeepWheel → DrivAerNet. CSV rows arrive
-// in Step-B insertion order (deepjeb → drivaernet → deepwheel for 3D Gen),
-// which leaks into any `[...new Set(...)]` of `r['Dataset']`. Pass the array
-// through this helper before rendering buttons / output rows so the visible
-// order matches the curated narrative on the site.
-// Canonical family order for filter pills / rows. 3D/2D engineering families
-// first, then the 1D tabular/timeseries set (airfoil → concrete → cmapss, the
-// timeseries one last). Extend here to place a new source.
-const _DATASET_RANK = {
-  deepjeb: 0, deepwheel: 1, drivaerml: 2, drivaernet: 3, hiliftaeroml: 4,
-  airfrans: 5, pdebenchdarcy: 6,
-  airfoil: 7, concrete: 8, cmapss: 9,
-};
+// Filter and gallery order. Scenario order is shared with the Target pills.
+const DATASET_FAMILIES = [
+  'deepjeb', 'deepwheel', 'drivaernet', 'drivaerml', 'hiliftaeroml',
+  'airfrans', 'pdebenchdarcy', 'airfoil', 'concrete', 'cmapss',
+];
+const _DATASET_RANK = Object.fromEntries(DATASET_FAMILIES.map((family, index) => [family,index]));
 function _datasetFamily(id) {
   const s = (id || '').toLowerCase();
-  for (const k of Object.keys(_DATASET_RANK)) if (s.startsWith(k)) return k;
+  for (const k of DATASET_FAMILIES) if (s.startsWith(k)) return k;
   return '';
 }
 function sortDatasets(arr) {
@@ -819,7 +815,9 @@ function sortDatasets(arr) {
     const ra = _DATASET_RANK[_datasetFamily(a)];
     const rb = _DATASET_RANK[_datasetFamily(b)];
     if (ra !== rb) return (ra ?? 999) - (rb ?? 999);
-    return String(a).localeCompare(String(b));
+    // Explorer can render before the dataset registry is available.
+    const rank = id => scenarioRank(datasetScenarioToken(id) || id.split('_').pop());
+    return rank(a) - rank(b) || String(a).localeCompare(String(b));
   });
 }
 
@@ -1034,7 +1032,7 @@ function getAxesFor(data, dataset, targetKey, component) {
 // to it — no data/Step-B/Step-C change, purely a friendlier presentation.
 const AIRFRANS_DATASET = 'airfrans_2d_2d_flow';
 function isAirfransLike(dataset) { return dataset === AIRFRANS_DATASET; }
-const AIRFRANS_COMPONENTS = ['velocity', 'pressure', 'turbulence'];
+const AIRFRANS_COMPONENTS = ['pressure', 'velocity', 'turbulence'];
 const _AIRFRANS_CHANNEL = {              // (component, axis) → channel Target Key
   velocity: { x: 'u', y: 'v' },
   pressure: { '': 'p_over_rho' },

@@ -49,11 +49,33 @@
 <div style="text-align:center; padding-top:10px; margin-bottom:36px;">
   <div style="font-size:32px; font-weight:900; color:#fff; line-height:1.3; letter-spacing:-0.5px;">Engineering AI Leaderboard</div>
   <div class="hero-bench"><strong>PhysicsBench</strong> ranks generative and predictive models for engineering design and simulation</div>
-  <div style="width:36px; height:2px; background:linear-gradient(90deg, transparent, #6522E1, transparent); margin:14px auto 0;"></div>
+  <div class="overview-actions">
+    <a href="benchmark.html">View rankings</a>
+    <a href="analysis.html#cat=qualitative">Compare models</a>
+    <a href="explorer.html">Explore results</a>
+  </div>
 </div>
 
+<section aria-labelledby="featured-title">
+  <h2 id="featured-title" class="overview-title">Featured benchmarks</h2>
+  <div class="featured-grid">
+    <a class="featured-card" href="explorer.html#view=detail&amp;exp=3d-pred-field%7Chno%7C200%7Cdeepjeb_3d_2d_vertical&amp;variant=vertical&amp;channel=stress">
+      <img width="720" height="320" src="shared/preview-stress.png" alt="">
+      <span><small>Structural FEA</small><strong>DeepJEB · Stress</strong>HNO · XL · Sample 0</span>
+    </a>
+    <a class="featured-card" href="explorer.html#view=detail&amp;exp=3d-pred-field%7Ctransolver%7C200%7Cdrivaerml_3d_2d_surface&amp;variant=pwss_coupled&amp;channel=pressure">
+      <img width="720" height="320" src="shared/preview-pressure.png" alt="">
+      <span><small>Automotive CFD</small><strong>DrivAerML · Surface pressure</strong>Transolver · XL · Sample 0</span>
+    </a>
+    <a class="featured-card" href="explorer.html#view=detail&amp;exp=3d-gen%7Cpointflow%7C200%7Cdeepwheel_3d_3d">
+      <img width="720" height="320" src="shared/preview-wheel.png" alt="">
+      <span><small>Generative design</small><strong>DeepWheel · 3D generation</strong>PointFlow · XL · Sample 0</span>
+    </a>
+  </div>
+</section>
+
 <!-- Statement -->
-<div class="glass has-corner-markers" style="padding:24px 28px 14px; margin-bottom:16px; position:relative; overflow:hidden; text-align:center; cursor:pointer;" onclick="togglePurpose()">
+<div role="button" tabindex="0" aria-controls="purpose-body" aria-expanded="false" class="glass has-corner-markers" style="padding:24px 28px 14px; margin-bottom:16px; position:relative; overflow:hidden; text-align:center; cursor:pointer;" onclick="togglePurpose()">
   <div class="top-line" style="background:linear-gradient(90deg, transparent, rgba(153,97,255,0.4), rgba(56,189,248,0.3), transparent);"></div>
   <div class="statement-headline" style="font-size:21px; color:#fff; font-weight:700; text-align:center; line-height:1.45; margin-bottom:14px; letter-spacing:-0.015em;">
     Real-World Engineering Decisions, <span style="white-space:nowrap;">Backed by Objective Evaluation</span>
@@ -78,23 +100,23 @@
 <div class="glass glass-section" id="pipeline-section">
   <div class="section-label section-label-purple section-header">Benchmark Pipeline</div>
   <div class="flex" style="align-items:center; justify-content:center; gap:6px;">
-    <div class="step-box" onclick="toggleStep(0)">
-      <div class="step-label">STEP A</div>
-      <div class="step-title">Train &amp; Infer</div>
-      <div class="step-desc">Train each model → produce standardized outputs</div>
-    </div>
+    <button type="button" aria-controls="step-detail-0" aria-expanded="false" class="step-box" onclick="toggleStep(0)">
+      <span class="step-label">STEP A</span>
+      <span class="step-title">Train &amp; Infer</span>
+      <span class="step-desc">Train each model → produce standardized outputs</span>
+    </button>
     <svg width="28" height="12" viewBox="0 0 28 12" style="flex-shrink:0;"><path d="M0 6h20M16 2l6 4-6 4" fill="none" stroke="rgba(153,97,255,0.4)" stroke-width="1.5" stroke-linecap="round"/></svg>
-    <div class="step-box" onclick="toggleStep(1)">
-      <div class="step-label">STEP B</div>
-      <div class="step-title">Compute Metrics</div>
-      <div class="step-desc">Inference → Metrics → Summary Report</div>
-    </div>
+    <button type="button" aria-controls="step-detail-1" aria-expanded="false" class="step-box" onclick="toggleStep(1)">
+      <span class="step-label">STEP B</span>
+      <span class="step-title">Compute Metrics</span>
+      <span class="step-desc">Inference → Metrics → Summary Report</span>
+    </button>
     <svg width="28" height="12" viewBox="0 0 28 12" style="flex-shrink:0;"><path d="M0 6h20M16 2l6 4-6 4" fill="none" stroke="rgba(153,97,255,0.4)" stroke-width="1.5" stroke-linecap="round"/></svg>
-    <div class="step-box" onclick="toggleStep(2)">
-      <div class="step-label">STEP C</div>
-      <div class="step-title">Rank Models</div>
-      <div class="step-desc">Fair multi-metric ranking via BenchRank</div>
-    </div>
+    <button type="button" aria-controls="step-detail-2" aria-expanded="false" class="step-box" onclick="toggleStep(2)">
+      <span class="step-label">STEP C</span>
+      <span class="step-title">Rank Models</span>
+      <span class="step-desc">Fair multi-metric ranking via BenchRank</span>
+    </button>
   </div>
   <div class="step-detail" id="step-detail-0">
     <span style="color:#9961FF; font-weight:600;">Why</span> — <span style="color:rgba(255,255,255,0.5);">Fair comparison requires identical conditions: same dataset, same scale, same pipeline.</span><br/>
@@ -113,59 +135,24 @@
   </div>
 </div>
 
-<!-- Domain Cards — 2×3 matrix: rows = dim (3D / 2D), cols = task (Gen / Field / Scalar).
-     HTML order is column-major (3DGen, 2DGen, 3DField, 2DField, 3DScalar, 2DScalar)
-     so `grid-auto-flow: column` lays it out as the matrix on desktop, and the same
-     order produces a clean Gen-pair → Field-pair → Scalar-pair vertical stack on mobile. -->
+<h2 class="overview-title">All benchmark domains</h2>
+<details class="champion-details glass">
+  <summary>How overall champions are ranked · View scores by size</summary>
+  <p>Each champion has the highest geometric mean of the four domain-wide Quality scores.
+    S, M, L and XL carry equal weight. A missing or zero score counts as 0.01.
+    Select a score to open its source CSV. Each card links to a separate XL ranking for the scope shown.</p>
+  <div class="champion-scroll" tabindex="0" role="region" aria-label="Overall champions by domain">
+    <table>
+      <thead><tr><th scope="col">Domain</th><th scope="col">Champion</th>
+        <th scope="col">S</th><th scope="col">M</th><th scope="col">L</th><th scope="col">XL</th>
+        <th scope="col">Geometric mean</th></tr></thead>
+      <tbody id="champion-scores"></tbody>
+    </table>
+  </div>
+</details>
 <div class="domain-matrix" id="domain-cards-grid">
-  <!-- 3D Gen -->
-  <a class="glass domain-card" href="benchmark.html?dim=3d&task=generation&size=XL">
-    <div class="flex" style="justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <div style="font-size:14px; font-weight:800; color:#22c55e; letter-spacing:0.5px;">
-        3D Generation<span class="pill" style="background:#22c55e;">DONE</span>
-      </div>
-      <div class="progress-ring" style="width:46px; height:46px;">
-        <svg width="46" height="46" style="transform:rotate(-90deg);"><circle cx="23" cy="23" r="19.5" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/><circle cx="23" cy="23" r="19.5" fill="none" stroke="#22c55e" stroke-width="4" stroke-dasharray="122.52" stroke-dashoffset="0" stroke-linecap="round" class="ring-progress"/></svg>
-        <div class="label" style="color:#22c55e; font-size:10px;">100%</div>
-      </div>
-    </div>
-    <div class="domain-card-sub">DeepJEB + DeepWheel + DrivAerNet · 8192pts · S/M/L/XL</div>
-    <div class="domain-card-count">
-      <span style="color:#4ade80; font-weight:700;">6 Models Complete</span><br/>
-      <span style="font-size:11px; color:rgba(255,255,255,0.35);">3D-GAN, DeepSDF, PointFlow, ShapeGF, AtlasNet, Diffusion3D</span>
-    </div>
-    <div style="margin-top:6px;">
-      <div class="model-bar-track"><div class="model-bar-done" style="width:120px; background:#22c55e;"></div></div>
-      <div class="model-bar-info"><span><span style="color:#22c55e; font-weight:700;">24</span>/24 cells complete</span><span>0 pending</span></div>
-    </div>
-    <div class="best-box">🏆 DeepSDF — Best on Total Score</div>
-  </a>
-
-  <!-- 2D Gen -->
-  <a class="glass domain-card" href="benchmark.html?dim=2d&task=generation&size=XL">
-    <div class="flex" style="justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <div style="font-size:14px; font-weight:800; color:#22c55e; letter-spacing:0.5px;">
-        2D Generation<span class="pill" style="background:#22c55e;">DONE</span>
-      </div>
-      <div class="progress-ring" style="width:46px; height:46px;">
-        <svg width="46" height="46" style="transform:rotate(-90deg);"><circle cx="23" cy="23" r="19.5" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/><circle cx="23" cy="23" r="19.5" fill="none" stroke="#22c55e" stroke-width="4" stroke-dasharray="122.52" stroke-dashoffset="0" stroke-linecap="round" class="ring-progress"/></svg>
-        <div class="label" style="color:#22c55e; font-size:10px;">100%</div>
-      </div>
-    </div>
-    <div class="domain-card-sub">DeepJEB + DeepWheel + DrivAerNet · 128×128 · S/M/L/XL</div>
-    <div class="domain-card-count">
-      <span style="color:#4ade80; font-weight:700;">9 Models Complete</span><br/>
-      <span style="font-size:11px; color:rgba(255,255,255,0.35);">GAN (Basic), VAE (Basic), DCGAN, LSGAN, WGAN-CP, WGAN-GP, R1GAN, DDPM, VQVAE</span>
-    </div>
-    <div style="margin-top:6px;">
-      <div class="model-bar-track"><div class="model-bar-done" style="width:120px; background:#22c55e;"></div></div>
-      <div class="model-bar-info"><span><span style="color:#22c55e; font-weight:700;">9</span> done</span><span>0 pending</span></div>
-    </div>
-    <div class="best-box">🏆 DDPM — Best on Total Score</div>
-  </a>
-
   <!-- 3D Field Pred -->
-  <a class="glass domain-card" href="benchmark.html?dim=3d&task=prediction&output=field&size=XL">
+  <a class="glass domain-card" href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=field&amp;u=DeepJEB&amp;t=all&amp;scale=Extra+Large">
     <div class="flex" style="justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div style="font-size:14px; font-weight:800; color:#22c55e; letter-spacing:0.5px;">
         3D Prediction — Field<span class="pill" style="background:#22c55e;">DONE</span>
@@ -178,40 +165,46 @@
     <div class="domain-card-sub">DeepJEB + DrivAerNet + DrivAerML + HiLiftAeroML · 8192pts · S/M/L/XL</div>
     <div class="domain-card-count">
       <span style="color:#4ade80; font-weight:700;">11 Models Complete</span><br/>
-      <span style="font-size:11px; color:rgba(255,255,255,0.35);">GeoFLARE, GeoTransolver, HNO, Transolver-3, DoMINO, Transolver, Transolver++, RegDGCNN, LinearNO, GeoFNO, PointNet</span>
+      <span class="domain-models">GeoFLARE, GeoTransolver, HNO, Transolver-3, DoMINO, Transolver, Transolver++, RegDGCNN, LinearNO, GeoFNO, PointNet</span>
     </div>
     <div style="margin-top:6px;">
-      <div class="model-bar-track"><div class="model-bar-done" style="width:120px; background:#22c55e;"></div></div>
-      <div class="model-bar-info"><span><span style="color:#22c55e; font-weight:700;">12</span> done</span><span>0 pending</span></div>
+      <div class="model-bar-track"><div class="model-bar-done" style="width:100%; background:#22c55e;"></div></div>
+      <div class="model-bar-info"><span><span style="color:#22c55e; font-weight:700;">11</span> done</span><span>0 pending</span></div>
     </div>
-    <div class="best-box">🏆 GeoFLARE — Best on Total Score</div>
+    <div class="domain-result">
+      <div class="best-box">Overall champion · Quality S–XL<strong>Loading scores…</strong></div>
+      <div class="domain-link">View XL rankings · DeepJEB →</div>
+    </div>
   </a>
 
-  <!-- 2D Field Pred -->
-  <a class="glass domain-card" href="benchmark.html?dim=2d&task=prediction&output=field&size=XL">
+  <!-- 3D Gen -->
+  <a class="glass domain-card" href="benchmark.html#dim=3d&amp;task=generation&amp;scale=Extra+Large">
     <div class="flex" style="justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div style="font-size:14px; font-weight:800; color:#22c55e; letter-spacing:0.5px;">
-        2D Prediction — Field<span class="pill" style="background:#22c55e;">DONE</span>
+        3D Generation<span class="pill" style="background:#22c55e;">DONE</span>
       </div>
       <div class="progress-ring" style="width:46px; height:46px;">
         <svg width="46" height="46" style="transform:rotate(-90deg);"><circle cx="23" cy="23" r="19.5" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/><circle cx="23" cy="23" r="19.5" fill="none" stroke="#22c55e" stroke-width="4" stroke-dasharray="122.52" stroke-dashoffset="0" stroke-linecap="round" class="ring-progress"/></svg>
         <div class="label" style="color:#22c55e; font-size:10px;">100%</div>
       </div>
     </div>
-    <div class="domain-card-sub">DeepWheel + DeepJEB + PDEBench-Darcy + AirfRANS · 128×128 · S/M/L/XL</div>
+    <div class="domain-card-sub">DeepJEB + DeepWheel + DrivAerNet · 8192pts · S/M/L/XL</div>
     <div class="domain-card-count">
-      <span style="color:#4ade80; font-weight:700;">8 Models Complete</span><br/>
-      <span style="font-size:11px; color:rgba(255,255,255,0.35);">U-Net, ResNet-UNet, Attention U-Net, U-Net++, SegFormer-B0, FPN (ResNet-18), GLPN, DPT-Hybrid</span>
+      <span style="color:#4ade80; font-weight:700;">6 Models Complete</span><br/>
+      <span class="domain-models">3D-GAN, DeepSDF, PointFlow, ShapeGF, AtlasNet, Diffusion3D</span>
     </div>
     <div style="margin-top:6px;">
-      <div class="model-bar-track"><div class="model-bar-done" style="width:120px; background:#22c55e;"></div></div>
-      <div class="model-bar-info"><span><span style="color:#22c55e; font-weight:700;">8</span> done</span><span>0 pending</span></div>
+      <div class="model-bar-track"><div class="model-bar-done" style="width:100%; background:#22c55e;"></div></div>
+      <div class="model-bar-info"><span><span style="color:#22c55e; font-weight:700;">6</span> done</span><span>0 pending</span></div>
     </div>
-    <div class="best-box">🏆 FPN (ResNet-18) — Best on Total Score</div>
+    <div class="domain-result">
+      <div class="best-box">Overall champion · Quality S–XL<strong>Loading scores…</strong></div>
+      <div class="domain-link">View XL rankings · All datasets →</div>
+    </div>
   </a>
 
   <!-- 3D Scalar Pred -->
-  <a class="glass domain-card" href="benchmark.html?dim=3d&task=prediction&output=scalar&size=XL">
+  <a class="glass domain-card" href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=scalar&amp;u=DeepJEB&amp;t=all&amp;scale=Extra+Large">
     <div class="flex" style="justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div style="font-size:14px; font-weight:800; color:#22c55e; letter-spacing:0.5px;">
         3D Prediction — Scalar<span class="pill" style="background:#22c55e;">DONE</span>
@@ -221,20 +214,75 @@
         <div class="label" style="color:#22c55e; font-size:10px;">100%</div>
       </div>
     </div>
-    <div class="domain-card-sub">DeepWheel + DeepJEB + HiLiftAeroML · 8192pts · S/M/L/XL</div>
+    <div class="domain-card-sub">DeepJEB + DeepWheel + HiLiftAeroML · 8192pts · S/M/L/XL</div>
     <div class="domain-card-count">
       <span style="color:#4ade80; font-weight:700;">10 Models Complete</span><br/>
-      <span style="font-size:11px; color:rgba(255,255,255,0.35);">PointNet, DGCNN, PointNet++, PointNet++ Lite, PCT, PCT-Small, Point Transformer, Point Transformer-Small, PointMLP, PointMLP-Elite</span>
+      <span class="domain-models">PointNet, DGCNN, PointNet++, PointNet++ Lite, PCT, PCT-Small, Point Transformer, Point Transformer-Small, PointMLP, PointMLP-Elite</span>
     </div>
     <div style="margin-top:6px;">
-      <div class="model-bar-track"><div class="model-bar-done" style="width:120px; background:#22c55e;"></div></div>
+      <div class="model-bar-track"><div class="model-bar-done" style="width:100%; background:#22c55e;"></div></div>
       <div class="model-bar-info"><span><span style="color:#22c55e; font-weight:700;">10</span> done</span><span>0 pending</span></div>
     </div>
-    <div class="best-box">🏆 Point Transformer-Small — Best on Total Score</div>
+    <div class="domain-result">
+      <div class="best-box">Overall champion · Quality S–XL<strong>Loading scores…</strong></div>
+      <div class="domain-link">View XL rankings · DeepJEB →</div>
+    </div>
+  </a>
+
+  <!-- 2D Field Pred -->
+  <a class="glass domain-card" href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=field&amp;u=DeepJEB&amp;t=all&amp;scale=Extra+Large">
+    <div class="flex" style="justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div style="font-size:14px; font-weight:800; color:#22c55e; letter-spacing:0.5px;">
+        2D Prediction — Field<span class="pill" style="background:#22c55e;">DONE</span>
+      </div>
+      <div class="progress-ring" style="width:46px; height:46px;">
+        <svg width="46" height="46" style="transform:rotate(-90deg);"><circle cx="23" cy="23" r="19.5" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/><circle cx="23" cy="23" r="19.5" fill="none" stroke="#22c55e" stroke-width="4" stroke-dasharray="122.52" stroke-dashoffset="0" stroke-linecap="round" class="ring-progress"/></svg>
+        <div class="label" style="color:#22c55e; font-size:10px;">100%</div>
+      </div>
+    </div>
+    <div class="domain-card-sub">DeepJEB + DeepWheel + AirfRANS + PDEBench-Darcy · 128×128 · S/M/L/XL</div>
+    <div class="domain-card-count">
+      <span style="color:#4ade80; font-weight:700;">8 Models Complete</span><br/>
+      <span class="domain-models">U-Net, ResNet-UNet, Attention U-Net, U-Net++, SegFormer-B0, FPN (ResNet-18), GLPN, DPT-Hybrid</span>
+    </div>
+    <div style="margin-top:6px;">
+      <div class="model-bar-track"><div class="model-bar-done" style="width:100%; background:#22c55e;"></div></div>
+      <div class="model-bar-info"><span><span style="color:#22c55e; font-weight:700;">8</span> done</span><span>0 pending</span></div>
+    </div>
+    <div class="domain-result">
+      <div class="best-box">Overall champion · Quality S–XL<strong>Loading scores…</strong></div>
+      <div class="domain-link">View XL rankings · DeepJEB →</div>
+    </div>
+  </a>
+
+  <!-- 2D Gen -->
+  <a class="glass domain-card" href="benchmark.html#dim=2d&amp;task=generation&amp;scale=Extra+Large">
+    <div class="flex" style="justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div style="font-size:14px; font-weight:800; color:#22c55e; letter-spacing:0.5px;">
+        2D Generation<span class="pill" style="background:#22c55e;">DONE</span>
+      </div>
+      <div class="progress-ring" style="width:46px; height:46px;">
+        <svg width="46" height="46" style="transform:rotate(-90deg);"><circle cx="23" cy="23" r="19.5" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/><circle cx="23" cy="23" r="19.5" fill="none" stroke="#22c55e" stroke-width="4" stroke-dasharray="122.52" stroke-dashoffset="0" stroke-linecap="round" class="ring-progress"/></svg>
+        <div class="label" style="color:#22c55e; font-size:10px;">100%</div>
+      </div>
+    </div>
+    <div class="domain-card-sub">DeepJEB + DeepWheel + DrivAerNet · 128×128 · S/M/L/XL</div>
+    <div class="domain-card-count">
+      <span style="color:#4ade80; font-weight:700;">9 Models Complete</span><br/>
+      <span class="domain-models">GAN (Basic), VAE (Basic), DCGAN, LSGAN, WGAN-CP, WGAN-GP, R1GAN, DDPM, VQVAE</span>
+    </div>
+    <div style="margin-top:6px;">
+      <div class="model-bar-track"><div class="model-bar-done" style="width:100%; background:#22c55e;"></div></div>
+      <div class="model-bar-info"><span><span style="color:#22c55e; font-weight:700;">9</span> done</span><span>0 pending</span></div>
+    </div>
+    <div class="domain-result">
+      <div class="best-box">Overall champion · Quality S–XL<strong>Loading scores…</strong></div>
+      <div class="domain-link">View XL rankings · All datasets →</div>
+    </div>
   </a>
 
   <!-- 2D Scalar Pred -->
-  <a class="glass domain-card" href="benchmark.html?dim=2d&task=prediction&output=scalar&size=XL">
+  <a class="glass domain-card" href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=scalar&amp;u=DeepJEB&amp;t=all&amp;scale=Extra+Large">
     <div class="flex" style="justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div style="font-size:14px; font-weight:800; color:#22c55e; letter-spacing:0.5px;">
         2D Prediction — Scalar<span class="pill" style="background:#22c55e;">DONE</span>
@@ -244,20 +292,23 @@
         <div class="label" style="color:#22c55e; font-size:10px;">100%</div>
       </div>
     </div>
-    <div class="domain-card-sub">DeepWheel + DeepJEB · 128×128 · S/M/L/XL</div>
+    <div class="domain-card-sub">DeepJEB + DeepWheel · 128×128 · S/M/L/XL</div>
     <div class="domain-card-count">
       <span style="color:#4ade80; font-weight:700;">7 Models Complete</span><br/>
-      <span style="font-size:11px; color:rgba(255,255,255,0.35);">SimpleCNN, ResNet-18, ResNet-34, EfficientNet-B0, ConvNeXt-Tiny, DenseNet-121, ViT-Tiny</span>
+      <span class="domain-models">SimpleCNN, ResNet-18, ResNet-34, EfficientNet-B0, ConvNeXt-Tiny, DenseNet-121, ViT-Tiny</span>
     </div>
     <div style="margin-top:6px;">
-      <div class="model-bar-track"><div class="model-bar-done" style="width:120px; background:#22c55e;"></div></div>
+      <div class="model-bar-track"><div class="model-bar-done" style="width:100%; background:#22c55e;"></div></div>
       <div class="model-bar-info"><span><span style="color:#22c55e; font-weight:700;">7</span> done</span><span>0 pending</span></div>
     </div>
-    <div class="best-box">🏆 ConvNeXt-Tiny — Best on Total Score</div>
+    <div class="domain-result">
+      <div class="best-box">Overall champion · Quality S–XL<strong>Loading scores…</strong></div>
+      <div class="domain-link">View XL rankings · DeepJEB →</div>
+    </div>
   </a>
 
   <!-- 1D Scalar Pred -->
-  <a class="glass domain-card" href="benchmark.html?dim=1d&task=prediction&output=scalar&size=XL">
+  <a class="glass domain-card" href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;u=Airfoil&amp;t=all&amp;scale=Extra+Large">
     <div class="flex" style="justify-content:space-between; align-items:center; margin-bottom:10px;">
       <div style="font-size:14px; font-weight:800; color:#22c55e; letter-spacing:0.5px;">
         1D Prediction — Scalar<span class="pill" style="background:#22c55e;">DONE</span>
@@ -267,16 +318,19 @@
         <div class="label" style="color:#22c55e; font-size:10px;">100%</div>
       </div>
     </div>
-    <div class="domain-card-sub">Concrete + Airfoil + CMAPSS · S/M/L/XL</div>
+    <div class="domain-card-sub">Airfoil + Concrete + CMAPSS · S/M/L/XL</div>
     <div class="domain-card-count">
       <span style="color:#4ade80; font-weight:700;">16 Models Complete</span><br/>
-      <span style="font-size:11px; color:rgba(255,255,255,0.35);">MLP, FT-Transformer, NODE, TabNet, TabPFN, XGBoost, LightGBM, Random Forest, Gaussian Process, Ridge, LSTM, BiLSTM, DCNN, TCN, CNN-LSTM, DAST</span>
+      <span class="domain-models">MLP, FT-Transformer, NODE, TabNet, TabPFN, XGBoost, LightGBM, Random Forest, Gaussian Process, Ridge, LSTM, BiLSTM, DCNN, TCN, CNN-LSTM, DAST</span>
     </div>
     <div style="margin-top:6px;">
-      <div class="model-bar-track"><div class="model-bar-done" style="width:120px; background:#22c55e;"></div></div>
+      <div class="model-bar-track"><div class="model-bar-done" style="width:100%; background:#22c55e;"></div></div>
       <div class="model-bar-info"><span><span style="color:#22c55e; font-weight:700;">16</span> done</span><span>0 pending</span></div>
     </div>
-    <div class="best-box">🏆 TabPFN — Best on Total Score</div>
+    <div class="domain-result">
+      <div class="best-box">Overall champion · Quality S–XL<strong>Loading scores…</strong></div>
+      <div class="domain-link">View XL rankings · Airfoil →</div>
+    </div>
   </a>
 </div>
 
@@ -314,16 +368,16 @@
 
 <!-- Roadmap -->
 <div class="glass has-corner-markers" style="margin-bottom:16px;">
-  <div class="collapsible-header" onclick="toggleRoadmap()">
-    <div class="section-label section-label-purple">Annual Roadmap</div>
+  <button type="button" aria-controls="roadmap-body" aria-expanded="true" class="collapsible-header" onclick="toggleRoadmap()">
+    <span class="section-label section-label-purple">Annual Roadmap</span>
     <span class="collapsible-toggle is-open" id="roadmap-toggle">
       <span class="collapsible-toggle-label">Hide</span>
       <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
     </span>
-  </div>
+  </button>
   <div class="collapsible-body expanded" id="roadmap-body">
   <div class="flex gap-8" id="roadmap-items">
-    <div class="roadmap-item" onclick="setRoadmap(0)" id="rm-0" style="background:rgba(153,97,255,0.03); border-color:rgba(153,97,255,0.18);">
+    <div role="button" tabindex="0" class="roadmap-item" onclick="setRoadmap(0)" id="rm-0" style="background:rgba(153,97,255,0.03); border-color:rgba(153,97,255,0.18);">
       <div class="roadmap-quarter" style="color:#9961FF;">1Q</div>
       <div class="roadmap-desc">Core Pipeline<br/>+ MVP Leaderboard</div>
       <div class="roadmap-date">~2026.02</div>
@@ -333,7 +387,7 @@
         <span style="font-size:11px; color:rgba(255,255,255,0.45); font-weight:600;">3 WF</span>
       </div>
     </div>
-    <div class="roadmap-item" onclick="setRoadmap(1)" id="rm-1" style="background:rgba(153,97,255,0.03); border-color:rgba(153,97,255,0.18);">
+    <div role="button" tabindex="0" class="roadmap-item" onclick="setRoadmap(1)" id="rm-1" style="background:rgba(153,97,255,0.03); border-color:rgba(153,97,255,0.18);">
       <div class="roadmap-quarter" style="color:#9961FF;">2Q</div>
       <div class="roadmap-desc">Model Expansion<br/>+ Domain Extension</div>
       <div class="roadmap-date">2026.03~05</div>
@@ -343,7 +397,7 @@
         <span style="font-size:11px; color:rgba(255,255,255,0.45); font-weight:600;">7 WF</span>
       </div>
     </div>
-    <div class="roadmap-item active" onclick="setRoadmap(2)" id="rm-2" style="background:rgba(153,97,255,0.03); border-color:rgba(153,97,255,0.18);">
+    <div role="button" tabindex="0" class="roadmap-item active" onclick="setRoadmap(2)" id="rm-2" style="background:rgba(153,97,255,0.03); border-color:rgba(153,97,255,0.18);">
       <div class="now-badge">NOW</div>
       <div class="roadmap-quarter" style="color:#9961FF;">3Q</div>
       <div class="roadmap-desc">Full Coverage<br/>+ 100% Validation</div>
@@ -354,7 +408,7 @@
         <span style="font-size:11px; color:rgba(255,255,255,0.45); font-weight:600;">20 WF</span>
       </div>
     </div>
-    <div class="roadmap-item" onclick="setRoadmap(3)" id="rm-3">
+    <div role="button" tabindex="0" class="roadmap-item" onclick="setRoadmap(3)" id="rm-3">
       <div class="roadmap-quarter" style="color:#9961FF;">4Q</div>
       <div class="roadmap-desc">Agentic Leaderboard<br/>+ Competitor Benchmark</div>
       <div class="roadmap-date">2026.09~11</div>
@@ -384,13 +438,13 @@
 <!-- Ultimate Goal -->
 <div class="glass goal-card has-corner-markers" id="goal-card" style="position:relative; overflow:hidden; margin-bottom:16px;">
   <div class="top-line" style="background:linear-gradient(90deg, transparent, rgba(153,97,255,0.4), rgba(56,189,248,0.3), transparent);"></div>
-  <div class="collapsible-header" onclick="toggleGoal()">
-    <div class="section-label" style="color:#9961FF; letter-spacing:3px;">Ultimate Goal</div>
+  <button type="button" aria-controls="goal-body" aria-expanded="false" class="collapsible-header" onclick="toggleGoal()">
+    <span class="section-label" style="color:#9961FF; letter-spacing:3px;">Ultimate Goal</span>
     <span class="collapsible-toggle" id="goal-toggle">
       <span class="collapsible-toggle-label">Show</span>
       <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
     </span>
-  </div>
+  </button>
   <div class="collapsible-body" id="goal-body">
     <div style="text-align:center;">
       <div style="font-size:25px; font-weight:900; color:#fff;">Agentic Leaderboard</div>
@@ -429,8 +483,17 @@
 
 <script src="shared/url-state.js"></script>
 <script>
+document.querySelectorAll('[role="button"][onclick]').forEach(card => {
+  card.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      card.click();
+    }
+  });
+});
 function togglePurpose() {
-  document.getElementById('purpose-body').classList.toggle('expanded');
+  const open = document.getElementById('purpose-body').classList.toggle('expanded');
+  document.querySelector('[aria-controls="purpose-body"]').setAttribute('aria-expanded', open);
 }
 
 function copyEmail(el) {
@@ -553,6 +616,7 @@ function toggleStep(i) {
     boxes[i].classList.add('active');
     activeStep = i;
   }
+  boxes.forEach((box, idx) => box.setAttribute('aria-expanded', idx === activeStep));
   overviewSync();
 }
 
@@ -560,6 +624,7 @@ let roadmapExpanded = true;
 function toggleRoadmap() {
   roadmapExpanded = !roadmapExpanded;
   document.getElementById('roadmap-body').classList.toggle('expanded', roadmapExpanded);
+  document.querySelector('[aria-controls="roadmap-body"]').setAttribute('aria-expanded', roadmapExpanded);
   const t = document.getElementById('roadmap-toggle');
   t.classList.toggle('is-open', roadmapExpanded);
   t.querySelector('.collapsible-toggle-label').textContent = roadmapExpanded ? 'Hide' : 'Show';
@@ -571,6 +636,7 @@ let goalHintFired = false; // becomes true after first interaction — hint stop
 function toggleGoal() {
   goalExpanded = !goalExpanded;
   document.getElementById('goal-body').classList.toggle('expanded', goalExpanded);
+  document.querySelector('[aria-controls="goal-body"]').setAttribute('aria-expanded', goalExpanded);
   const t = document.getElementById('goal-toggle');
   t.classList.toggle('is-open', goalExpanded);
   t.querySelector('.collapsible-toggle-label').textContent = goalExpanded ? 'Hide' : 'Show';
@@ -607,6 +673,7 @@ function setRoadmap(i) {
   activeRoadmap = i;
   const items = document.querySelectorAll('.roadmap-item');
   items.forEach((el, idx) => {
+    el.setAttribute('aria-pressed', idx === i);
     if (idx === i) {
       el.classList.add('active');
       // Active card uses an opaque-ish tint of the quarter's color so it still
@@ -664,55 +731,46 @@ overviewInitFromURL();
 window.addEventListener('hashchange', overviewInitFromURL);
 </script>
 
-<!-- Dynamic "Best on Total Score" — broad winner across ALL data scales -->
+<script src="shared/lib/papaparse.min.js"></script>
 <script src="shared/data-loader.js"></script>
+<script src="shared/metric-utils.js"></script>
 <script>
-// The 🏆 best-box should name the model that wins BROADLY (S/M/L/XL), not just
-// the XL #1. For each domain card we geomean each model's Total Score across the
-// four per-size category-root leaderboards (a missing size → 0.01 floor, so a
-// model must perform at every scale to win), then label the top model. Purely
-// additive + defensive: any fetch/parse miss leaves the hardcoded fallback text.
-(function () {
-  const SZ = ['S', 'M', 'L', 'XL'];
-  function catFromHref(href) {
-    const q = new URLSearchParams((href || '').split('?')[1] || '');
-    const dim = q.get('dim'), task = q.get('task'), out = q.get('output');
-    if (!dim || !task) return null;
-    return task === 'prediction' ? `dimension_${dim}/prediction/${out}` : `dimension_${dim}/${task}`;
-  }
-  async function rootBoard(cat, size) {
-    try {
-      const r = await fetch(`${DATA_BASE}/leaderboard/${cat}/quality/Quality_Leaderboard_${size}.csv?v=${DATA_BUILD}`, { cache: 'no-cache' });
-      if (!r.ok) return {};
-      const lines = (await r.text()).replace(/^﻿/, '').trim().split(/\r?\n/);
-      const hdr = lines[0].split(',');
-      const mi = hdr.indexOf('Model'), ti = hdr.indexOf('Total Score');
-      if (mi < 0 || ti < 0) return {};
-      const out = {};
-      for (let i = 1; i < lines.length; i++) {
-        const c = lines[i].split(','); const v = parseFloat(c[ti]);
-        if (c[mi] && !isNaN(v)) out[c[mi]] = v;
-      }
-      return out;
-    } catch { return {}; }
-  }
-  async function updateBest(box) {
-    const card = box.closest('.domain-card');
-    const cat = card && catFromHref(card.getAttribute('href'));
-    if (!cat) return;
-    const boards = await Promise.all(SZ.map(s => rootBoard(cat, s)));
-    const models = new Set(); boards.forEach(b => Object.keys(b).forEach(m => models.add(m)));
-    if (!models.size) return;
-    let best = null, bestScore = -1;
-    models.forEach(m => {
-      let logsum = 0;
-      boards.forEach(b => { logsum += Math.log(Math.max(b[m] || 0.01, 0.01)); });
-      const g = Math.exp(logsum / SZ.length);
-      if (g > bestScore) { bestScore = g; best = m; }
+(() => {
+  const sizes = ['S', 'M', 'L', 'XL'];
+  const table = document.getElementById('champion-scores');
+  document.querySelectorAll('.domain-card').forEach(async card => {
+    const params = new URLSearchParams(card.hash.slice(1));
+    const dim = params.get('dim'), output = params.get('ot');
+    const category = 'dimension_' + dim + (output ? '/prediction/' + output : '/generation');
+    const label = dim.toUpperCase() + ' ' + (output ? output + ' prediction' : 'generation');
+    const name = card.querySelector('.best-box strong');
+    const row = table.insertRow();
+    const heading = document.createElement('th');
+    heading.scope = 'row';
+    heading.textContent = label;
+    row.appendChild(heading);
+    const modelCell = row.insertCell();
+    modelCell.colSpan = 6;
+    modelCell.textContent = 'Loading scores…';
+    const files = sizes.map(size => DATA_BASE + '/leaderboard/' + category +
+      '/quality/Quality_Leaderboard_' + size + '.csv');
+    const boards = await Promise.all(files.map(loadCSV)).catch(() => []);
+    const best = overallChampion(boards);
+    if (!best) {
+      name.textContent = modelCell.textContent = 'Scores unavailable';
+      return;
+    }
+    modelCell.colSpan = 1;
+    name.textContent = modelCell.textContent = displayModelName(best.model);
+    best.scores.forEach((score, i) => {
+      const link = document.createElement('a');
+      link.href = files[i] + '?v=' + DATA_BUILD;
+      link.textContent = score == null ? 'Missing' : score.toFixed(2);
+      link.setAttribute('aria-label', label + ', ' + sizes[i] + ' score ' + link.textContent + ', source CSV');
+      row.insertCell().appendChild(link);
     });
-    if (best) box.textContent = `🏆 ${displayModelName(best)} — Best on Total Score`;
-  }
-  document.querySelectorAll('.best-box').forEach(updateBest);
+    row.insertCell().textContent = best.mean.toFixed(2);
+  });
 })();
 </script>
 </body>

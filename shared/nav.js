@@ -87,16 +87,26 @@ function initNav(activePageId) {
         <div class="nav-brand-text">Narnia Labs</div>
       </div>
     </a>
-    <button class="nav-hamburger" aria-label="Menu">&#9776;</button>
-    <div class="nav-links">
+    <button class="nav-hamburger" aria-label="Menu" aria-controls="site-nav-links" aria-expanded="false">&#9776;</button>
+    <div class="nav-links" id="site-nav-links">
       ${NAV_PAGES.map(p => `
-        <a href="${p.href}" class="nav-link ${p.id === activePageId ? 'active' : ''}">${p.label}</a>
+        <a href="${p.href}" ${p.id === activePageId ? 'aria-current="page"' : ''} class="nav-link ${p.id === activePageId ? 'active' : ''}">${p.label}</a>
       `).join('')}
     </div>
   `;
   const hamburger = nav.querySelector('.nav-hamburger');
   const links = nav.querySelector('.nav-links');
-  hamburger.addEventListener('click', () => links.classList.toggle('mobile-open'));
+  function setMenu(open) {
+    links.classList.toggle('mobile-open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+  }
+  hamburger.addEventListener('click', () => setMenu(!links.classList.contains('mobile-open')));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && links.classList.contains('mobile-open')) {
+      setMenu(false);
+      hamburger.focus();
+    }
+  });
   // Clicking the nav link for the page you're already on should reset to the
   // bare URL — without this, browsers treat a same-path link as a hash update
   // and the user is stuck on whatever state (?dim=...#cat=...) they navigated
@@ -104,7 +114,7 @@ function initNav(activePageId) {
   // base href.
   nav.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', (e) => {
-      links.classList.remove('mobile-open');
+      setMenu(false);
       const href = link.getAttribute('href');
       const pageOnly = window.location.pathname.split('/').pop() || 'index.html';
       if (href === pageOnly && (window.location.search || window.location.hash)) {

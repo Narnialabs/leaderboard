@@ -22,10 +22,10 @@
 // under — NOT the summary `Target Key` (a coupled label like displacement+stress that
 // cannot distinguish mode_shape_1/2). Viewer groups derive the token from these keys.
 const EVAL3D_CHANNELS = {
-  'deepjeb_3d_2d_vertical':   { 'vertical':   ['displacement_x', 'displacement_y', 'displacement_z', 'stress'] },
-  'deepjeb_3d_2d_horizontal': { 'horizontal': ['displacement_x', 'displacement_y', 'displacement_z', 'stress'] },
-  'deepjeb_3d_2d_diagonal':   { 'diagonal':   ['displacement_x', 'displacement_y', 'displacement_z', 'stress'] },
-  'deepjeb_3d_2d_torsion':    { 'torsion':    ['displacement_x', 'displacement_y', 'displacement_z', 'stress'] },
+  'deepjeb_3d_2d_vertical':   { 'vertical':   ['stress', 'displacement_x', 'displacement_y', 'displacement_z'] },
+  'deepjeb_3d_2d_horizontal': { 'horizontal': ['stress', 'displacement_x', 'displacement_y', 'displacement_z'] },
+  'deepjeb_3d_2d_diagonal':   { 'diagonal':   ['stress', 'displacement_x', 'displacement_y', 'displacement_z'] },
+  'deepjeb_3d_2d_torsion':    { 'torsion':    ['stress', 'displacement_x', 'displacement_y', 'displacement_z'] },
   'deepjeb_3d_2d_modal':      { 'mode_shape_1': ['mode_x', 'mode_y', 'mode_z'],
                                 'mode_shape_2': ['mode_x', 'mode_y', 'mode_z'] },
   'drivaernet_3d_2d_centerplane': { 'pv_coupled': ['pressure', 'velocity_x', 'velocity_y', 'velocity_z'] },

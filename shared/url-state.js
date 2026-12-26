@@ -22,3 +22,24 @@ function readHashState() {
   params.forEach(function(v, k) { obj[k] = v; });
   return obj;
 }
+
+// Move legacy entry options to the hash once. A later choice such as Axis All
+// omits x from the hash and must never inherit the old query's x on refresh.
+function readEntryState(keys) {
+  const state = readHashState();
+  const query = new URLSearchParams(window.location.search);
+  const snapshot = state.preset && state.dim && state.task && state.ds;
+  let consumed = false;
+  for (const key of keys) {
+    if (!query.has(key)) continue;
+    if (!snapshot && state[key] === undefined) state[key] = query.get(key);
+    query.delete(key);
+    consumed = true;
+  }
+  if (consumed) {
+    const search = query.toString();
+    const hash = new URLSearchParams(state).toString();
+    history.replaceState(null, '', window.location.pathname + (search ? '?' + search : '') + (hash ? '#' + hash : ''));
+  }
+  return state;
+}
