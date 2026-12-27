@@ -11,6 +11,13 @@ function selectionCategory(selection) {
   return selection.task === 'prediction' ? `${path}/${selection.outputType}` : path;
 }
 
+// On a phone the filters fold behind one line that names the current selection.
+function toggleFilters(button) {
+  const open = button.closest('.lb-filters').classList.toggle('open');
+  button.setAttribute('aria-expanded', String(open));
+  button.querySelector('.filters-action').textContent = open ? 'Close' : 'Change';
+}
+
 // Each new operation invalidates all pending writes to the same region.
 function latestRequest() {
   let version = 0;

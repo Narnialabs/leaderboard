@@ -1,0 +1,31 @@
+{
+ "hero": {
+  "source": "output/pred3d_field/transolver/drivaerml_3d_2d_surface/pwss_coupled/pressure/XL_00.bin",
+  "sha256": "6425cdfe4b85f515a94b966f389eb2ed9973821f33e2f25ae7d31f4f653c726e",
+  "files": {
+   "hero-2200.webp": "d020ee4257ef121c96e9e42a39ba257c325cd4ee274ceb8542c0aec9b80825e9",
+   "hero-1100.webp": "365db5f8a99ea26c221c0a1045f8e78f70dfc169067badf9b408e7cd8bc1b0c7"
+  }
+ },
+ "preview-stress": {
+  "source": "output/pred3d_field/hno/deepjeb_3d_2d_vertical/vertical/stress/XL_00.bin",
+  "sha256": "530831df7f2860487744128eaf87a56abbfe13efa75937a6ccdb1873a5887b2b",
+  "files": {
+   "preview-stress.webp": "73f039f518ae2beb533134642786148c3bdcd174f693cbd2c3843ef3a30a1cac"
+  }
+ },
+ "preview-pressure": {
+  "source": "output/pred3d_field/hno/hiliftaeroml_3d_2d_surface/cpcf_coupled/pressure_coeff/XL_00.bin",
+  "sha256": "7506eb751d23e6da37e98da0465edd48cf6387403c3cd1238758d0be87d8440f",
+  "files": {
+   "preview-pressure.webp": "db1dc4cf4866dbb1aebbd7d6201dc3f04512c52365530c64d7c409bf4a86f6ae"
+  }
+ },
+ "preview-wheel": {
+  "source": "output/gen3d/pointflow/deepwheel_3d_3d/200/sample_00000.bin",
+  "sha256": "f653e753765b3349701532da73cbe85d3723f13872353437030793a2251e533d",
+  "files": {
+   "preview-wheel.webp": "de929ea512e942c4c090788bfbebaeb159ec298f635626c5d556bf9a6ce9bbff"
+  }
+ }
+}

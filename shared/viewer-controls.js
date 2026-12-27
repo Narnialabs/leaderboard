@@ -35,6 +35,21 @@ const ViewerControls = (() => {
     return 1.05 * radius / Math.sin(half);
   }
 
+  // A panel that turns narrow, as three panels side by side do in full screen,
+  // moves its camera back so that a long shape keeps both ends.
+  function resize(panel, width, height) {
+    const { renderer, camera, controls, home } = panel;
+    const before = fitDistance(1, camera.aspect, camera.fov);
+    renderer.setSize(width, height);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    const scale = fitDistance(1, camera.aspect, camera.fov) / before;
+    camera.position.sub(controls.target).multiplyScalar(scale).add(controls.target);
+    if (!home) return;
+    home.offset.multiplyScalar(scale);
+    home.distance *= scale;
+  }
+
   function preset(panel, name) {
     const { home, camera, controls } = panel;
     const offset = home.offset.clone();
@@ -77,31 +92,69 @@ const ViewerControls = (() => {
     }
     set(!reduced());
     button.onclick = () => set(!active);
-    controls.addEventListener('start', () => set(false));
+    stopOnDrag(controls, () => active, set);
+    thumbnail(controls);
     return () => offset + (active ? phase() : 0);
   }
 
-  function touch(canvas) {
-    // OrbitControls sets touch-action:none on its canvas. Until the explicit
-    // activation, let touches land on the scrollable parent instead.
-    const host = canvas.parentElement;
-    if (!host) return;
-    host.classList.add('touch-view');
-    host.querySelector('.touch-toggle')?.remove();
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'touch-toggle';
-    function toggle(active) {
-      host.classList.toggle('touch-active', active);
-      button.textContent = active ? 'Done' : 'Interact';
-      button.setAttribute('aria-pressed', String(active));
-    }
-    button.onclick = () => toggle(!host.classList.contains('touch-active'));
-    button.onkeydown = e => { if (e.key === 'Escape') toggle(false); };
-    toggle(false);
-    host.appendChild(button);
+  // A small shape only turns. Panning would push it out of its frame. Two fingers
+  // belong to the page here, which zooms as it does everywhere else.
+  function thumbnail(controls) {
+    controls.enablePan = false;
+    touch(controls.domElement, false);
   }
 
+  // A drag stops the rotation. OrbitControls also starts when a finger lands to
+  // scroll the page. The browser then cancels that touch and the model turns on.
+  function stopOnDrag(controls, isTurning, turn) {
+    const canvas = controls.domElement;
+    let before = false;
+    canvas.addEventListener('pointerdown', e => { if (e.isPrimary) before = isTurning(); }, true);
+    controls.addEventListener('start', () => turn(false));
+    canvas.addEventListener('pointercancel', () => { if (before) turn(true); });
+  }
+
+  // Dragging works at once with every pointer. OrbitControls claims all touch
+  // gestures on its canvas. Give vertical swipes back to the page so that a tall
+  // gallery still scrolls: a sideways drag rotates and a pinch zooms. A viewer that
+  // fills a large screen has nothing to scroll, so CSS returns every gesture there.
+  function touch(canvas, pinch = true) {
+    canvas.style.touchAction = pinch ? '' : 'pan-y pinch-zoom';
+    canvas.classList.add('viewer-canvas');
+    // The browser needs the first pixels of a swipe to see that it is vertical.
+    // OrbitControls gets them too and would tilt the model on every scroll. Hold
+    // the moves of a single finger back until it goes sideways. Without a pinch,
+    // hold everything back once a second finger lands.
+    let held = null;
+    canvas.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch') return;
+      const page = e.isPrimary ? getComputedStyle(canvas).touchAction !== 'none' : !pinch;
+      held = page ? { x: e.clientX, y: e.clientY, single: e.isPrimary } : null;
+    }, true);
+    canvas.addEventListener('pointermove', e => {
+      if (!held || e.pointerType !== 'touch') return;
+      const x = Math.abs(e.clientX - held.x), y = Math.abs(e.clientY - held.y);
+      if (held.single && x > 6 && x > y) held = null;
+      else e.stopImmediatePropagation();
+    }, true);
+    // A pinch on the model must not also scroll the page.
+    if (pinch) for (const type of ['touchstart', 'touchmove']) {
+      canvas.addEventListener(type, e => {
+        if (e.touches.length > 1 && e.cancelable) e.preventDefault();
+      }, { passive: false });
+    }
+  }
+
+  // One wording for every viewer. CSS shows the line that fits the pointer in use.
+  function hint(synced = false) {
+    const all = synced ? ' (all panels)' : '';
+    return '<div class="viewer-hint"><span class="hint-mouse">Drag to rotate' + all +
+      ' · Click, then scroll to zoom · Right-drag to pan</span>' +
+      '<span class="hint-touch">Drag sideways to rotate · Pinch to zoom</span></div>';
+  }
+
+  // Where the page stood when a viewer went full screen.
+  let pageTop = 0;
   function toolbar(root, onAction, compare = false) {
     const bar = document.createElement('div');
     bar.className = 'viewer-tools';
@@ -122,7 +175,10 @@ const ViewerControls = (() => {
       }
       if (name === 'expand') {
         root.onfullscreenchange = () => {
-          btn.textContent = document.fullscreenElement === root ? 'Exit full screen' : label;
+          const full = document.fullscreenElement === root;
+          btn.textContent = full ? 'Exit full screen' : label;
+          // The page is shorter without the viewer, so the browser loses its place.
+          if (!full) window.scrollTo({ top: pageTop, behavior: 'instant' });
         };
       }
       btn.onclick = () => {
@@ -132,8 +188,9 @@ const ViewerControls = (() => {
           return;
         }
         if (name !== 'expand') return onAction(name);
-        if (document.fullscreenElement === root) document.exitFullscreen();
-        else root.requestFullscreen().catch(() => { btn.textContent = 'Full screen unavailable'; });
+        if (document.fullscreenElement === root) return document.exitFullscreen();
+        pageTop = window.scrollY;
+        root.requestFullscreen().catch(() => { btn.textContent = 'Full screen unavailable'; });
       };
       buttons[name] = btn;
       bar.appendChild(btn);
@@ -141,6 +198,17 @@ const ViewerControls = (() => {
     root.prepend(bar);
     root.classList.add('viewer-with-tools');
     return buttons;
+  }
+
+  // Height that the buttons and their margins will take above the content of `root`.
+  function toolbarHeight(root) {
+    const content = root.firstElementChild;
+    const before = content.offsetTop;
+    toolbar(root, () => {});
+    const height = content.offsetTop - before;
+    root.querySelector('.viewer-tools').remove();
+    root.classList.remove('viewer-with-tools');
+    return height;
   }
 
   // A single switch changes both columns without discarding the other two
@@ -172,6 +240,7 @@ const ViewerControls = (() => {
     let rotating = false, leader = null, updating = false;
     const poses = previous.poses || {};
     const buttons = toolbar(root, command, true);
+    root.querySelector('.viewer-tools').insertAdjacentHTML('afterend', hint());
     buttons.link.setAttribute('aria-pressed', String(linked));
     if (root.querySelector('.cmp-pred-viewer')) fieldTabs(root);
     function rotate(active) {
@@ -218,7 +287,8 @@ const ViewerControls = (() => {
       if (poses[side]) apply(panel, poses[side]);
       panels.add(panel);
       leader ||= panel;
-      controls.addEventListener('start', () => { leader = panel; rotate(false); });
+      controls.addEventListener('start', () => { leader = panel; });
+      stopOnDrag(controls, () => rotating, rotate);
       controls.addEventListener('change', () => { if (panel === leader) publish(panel); });
     }
     let last = 0;
@@ -253,11 +323,20 @@ const ViewerControls = (() => {
     return framing(camera, controls, radius);
   }
 
+  // Points cover a share of the shape's radius, so every dataset looks equally
+  // dense. A surface needs larger points to read as a body. In a volume they
+  // would hide the interior.
+  function pointSize(radius, volume = false) {
+    return Math.max(radius * (volume ? 0.012 : 0.018), 0.0002);
+  }
+
   function fieldCamera(panel, center, radius, mode, mobile = false) {
     const { camera, controls } = panel;
     const scale = mobile ? 1.15 : 1;
     const wake = mode === 'wake';
-    const d = scale * (wake ? 5.8 : radius * (mode === 'volume' ? 3.5 : 2.6));
+    // A volume's radius leaves out its sparse far points, so it needs more room.
+    const d = scale * (wake ? 5.8 : Math.max(mode === 'volume' ? radius * 3.5 : 0,
+      fitDistance(radius, camera.aspect, camera.fov)));
     const x = wake ? center.x * 1.5 : center.x;
     const y = wake ? center.y * 0.55 : center.y;
     controls.target.set(x, y, center.z);
@@ -269,7 +348,7 @@ const ViewerControls = (() => {
   }
   function legend(host, lo, hi, cap, common) {
     if (!host) return;
-    const number = v => Number(v.toPrecision(4)).toString();
+    const number = v => Number.isFinite(v) ? Number(v.toPrecision(4)).toString() : '–';
     host.innerHTML = '<span>GT / Pred ' + number(lo) + '</span><i class="f2d-legend-turbo"></i><span>' +
       number(hi) + '</span><span>|Error| 0</span><i class="f2d-legend-turbo"></i><span>' +
       number(cap) + '</span><small>' + (common ? 'Shared across models' : 'Local error range') +
@@ -377,6 +456,6 @@ const ViewerControls = (() => {
       });
     }
   }
-  return { scalarCamera, thumbnailMotion, genCamera, fieldCamera, legend, framing, fitDistance, pose, apply, preset,
-    touch, toolbar, comparison, reduced, render, inspect };
+  return { scalarCamera, thumbnailMotion, genCamera, pointSize, fieldCamera, legend, framing, fitDistance, resize, pose, apply, preset,
+    touch, thumbnail, stopOnDrag, hint, toolbar, toolbarHeight, comparison, reduced, render, inspect };
 })();

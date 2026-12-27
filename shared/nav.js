@@ -41,10 +41,10 @@
 // Loads once per page (nav.js is included on every page). Create a GA4 property
 // at analytics.google.com → Admin → Data streams → add a Web stream for
 // `leaderboard.narnia.ai`, then paste its Measurement ID (G-XXXXXXXXXX) below.
-// Until a real ID is set, GA is skipped so local/dev pages stay clean.
+// Only the public site reports. Local copies and automated tests stay out.
 (function() {
   const GA_MEASUREMENT_ID = 'G-ET90S4PYJX';  // GA4 Measurement ID for leaderboard.narnia.ai
-  if (!GA_MEASUREMENT_ID) return;
+  if (!GA_MEASUREMENT_ID || location.hostname !== 'leaderboard.narnia.ai') return;
   // Defer GA until after `load`. gtag.js + the /collect beacon were the single
   // heaviest network requests during initial load on a throttled connection, and
   // since GA is referenced only here (no other gtag() callers), deferring the whole

@@ -471,7 +471,7 @@ function getColumnDecimals(colMax) {
 function formatMetricValue(value, columnName, colRange) {
   if (value === null || value === undefined || isNaN(value)) return '-';
   if (columnName.includes('Parameters')) return value.toFixed(2) + 'M';
-  if (columnName.includes('Time')) return value.toFixed(2);
+  if (columnName.includes('Time')) return Math.abs(value) >= 100 ? Math.round(value).toLocaleString('en-US') : value.toFixed(2);
   var colMax = colRange ? Math.max(Math.abs(colRange.min), Math.abs(colRange.max)) : Math.abs(value);
   var decimals = getColumnDecimals(colMax);
   return value.toFixed(decimals);
@@ -906,6 +906,21 @@ function componentLabel(tok, dataset) {
   }
   return COMPONENT_DISPLAY[tok] || tok;
 }
+// A viewer channel is a component plus an axis: "wss_x" reads "Wall Shear Stress x".
+const CHANNEL_QUANTITY = { wss: 'Wall Shear Stress', cf: 'Skin Friction', mode: 'Mode Shape' };
+function channelLabel(channel, dataset) {
+  const [, quantity = channel, axis] = /^(.+)_([xyz])$/.exec(channel) || [];
+  const label = CHANNEL_QUANTITY[quantity] || componentLabel(quantity, dataset);
+  return axis ? label + ' ' + axis : label;
+}
+// A 3D panel also names its load case or region: "Vertical · Displacement x". The two
+// mode shapes share their channel names, so the bin token tells them apart.
+function panelLabel(dataset, bin, channel) {
+  const quantity = channelLabel(channel, dataset);
+  return [scenarioLabel(datasetScenarioToken(dataset)),
+    bin.startsWith('mode_shape_') ? quantity.replace(CHANNEL_QUANTITY.mode, componentLabel(bin)) : quantity]
+    .filter(Boolean).join(' · ');
+}
 function componentTooltip(tok) { return COMPONENT_TOOLTIP[tok] || ''; }
 
 // Group the dataset ids present in `data` by umbrella, preserving the canonical
@@ -1128,17 +1143,16 @@ function groupMetricsByCategory(metrics, dim, task) {
 }
 
 /**
- * Short label for metric headers (strip units/arrows)
+ * Short label for metric headers. Drops the arrow, keeps the unit of a time.
  */
 function shortMetricLabel(name) {
   return name
     .replace(' (M)','')
-    .replace(' (s)','')
     .replace(' (%)','(%)')
     .replace(' ↑','')
     .replace(' ↓','')
-    .replace('Training Time', 'Train Time')
-    .replace('Inference Time', 'Infer Time')
+    .replace('Training Time (s)', 'Train (sec)')
+    .replace('Inference Time (s)', 'Infer (sec)')
     .replace('Parameters', 'Params');
 }
 
@@ -1199,13 +1213,18 @@ async function loadFieldPerSampleResiduals(model, dataSize, dataset, targetKey) 
 }
 
 /**
- * Inline error card for failed CSV/JSON fetches.
+ * Inline error card for failed CSV/JSON fetches. `msg` is a sentence for visitors,
+ * or the caught Error, which goes to the console.
  * Used by analysis.html categories — keeps a fetch failure scoped to one
  * category container instead of leaving a blank screen.  Style follows the
  * existing site conventions (glass-like card, red accent matching .warn-box).
  */
 function renderError(container, msg, retryFn) {
   if (!container) return;
+  if (msg instanceof Error) {
+    console.error(msg);
+    msg = 'This view could not be drawn. Try again or reload the page.';
+  }
   // Build via DOM (not innerHTML) so caller-supplied `msg` — which may contain
   // URL-derived strings like target keys — cannot inject markup.  The previous
   // template literal also stringified `retryFn`, which lost its closure scope

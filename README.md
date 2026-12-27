@@ -93,17 +93,17 @@ Rankings are generated per dataset size (S/M/L/XL), with a switchable quality-on
 
 ## Reading the results
 
-**Overview** opens with three interactive examples. Select a preview to open its XL model and sample in Explorer.
+**Overview** shows the leading model of every task at each training size, then three example results. 1D scalar prediction has one row for tabular and one for time-series models, because the two groups share no dataset. The large picture compares a CFD surface-pressure field with a published prediction for one car. Select a picture or its link to open that model and sample in Explorer.
 
 | Example | Model | Output |
 |---|---|---|
 | DeepJEB | HNO | Stress under vertical loading |
-| DrivAerML | Transolver | Surface pressure |
+| HiLiftAeroML | HNO | Surface pressure on a high-lift aircraft |
 | DeepWheel | PointFlow | Generated 3D wheel |
 
-Each **overall champion** has the highest geometric mean of the four domain-wide Quality Total Scores. All sizes carry equal weight. Each score has a floor of 0.01, including a missing model score. If any size has no usable board, the champion is unavailable. Expand **How overall champions are ranked** to inspect the scores and open the four source CSVs. The calculation uses unrounded CSV values.
+Each **overall champion** has the highest geometric mean of the four domain-wide Quality Total Scores. All sizes carry equal weight. Each score has a floor of 0.01, including a missing model score. If any size has no usable board, the champion is unavailable. Expand **How the overall champions are chosen, with their scores** to inspect the scores and open the four source CSVs. The calculation uses unrounded CSV values. At a single size, models whose scores agree to two decimals share the lead.
 
-**View XL rankings** opens a single-size board. Its label identifies the dataset scope. Generation opens all datasets, 2D and 3D prediction open DeepJEB, and 1D prediction opens Airfoil. The XL leader can differ from the overall champion.
+Each **XL ranking** link opens a single-size board. Its label names the dataset scope. Generation opens all datasets, 2D and 3D prediction open DeepJEB, and the two 1D rows open Airfoil and CMAPSS. The leader of that board can differ from the leader over all datasets.
 
 ### Benchmark
 
@@ -133,9 +133,12 @@ Use Trajectory to compare scaling, Mathematical to inspect metrics, and Qualitat
 
 Explorer groups models by input dimension and task, then sorts by architecture family and model name. The detail view lets you change the model, size, dataset and available outputs.
 
-- Use **Fit** to frame a cloud, **Reset** to restore the initial view, or **Ortho** for orthographic projection. Drag to rotate and select a field point to inspect its values.
-- Analysis links A/B cameras by default. On touchscreens, select **Interact** to manipulate a viewer and **Done** to resume page scrolling.
+- Use **Fit** to frame a cloud, **Reset** to restore the initial view, or **Ortho** for orthographic projection. Drag to rotate, click and then scroll to zoom, and select a field point to inspect its values.
+- On touchscreens, drag sideways to rotate and pinch to zoom. An upward or downward swipe scrolls the page. The small shapes in the scalar galleries only rotate, and a pinch there zooms the page.
+- Analysis links A/B cameras by default.
 - 2D field comparisons use normalized image values and a shared ground-truth range per sample. The error scale uses the pooled 95th percentile, with a maximum-error fallback when the percentile is zero. For 3D fields, the legend identifies shared or local error ranges.
+
+On a phone, the filters of Benchmark, Analysis and Explorer fold behind one line that names the current selection. Select **Change** to open them.
 
 ### Saving and sharing
 

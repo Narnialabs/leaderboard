@@ -32,7 +32,16 @@
      document and the HTML preload scanner can't see imports inside an inline module,
      so without this hint the fetch starts only when parsing reaches the module.
      modulepreload starts the same-origin fetch from parse-start so three.js is ready
-     sooner: module executes, DOMContentLoaded fires, first data paint happens sooner. -->
+     sooner: module executes, DOMContentLoaded fires, first data paint happens sooner.
+     The import map has to come first: Firefox ignores one that follows a module preload. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./shared/lib/three.module.js",
+    "three/addons/": "./shared/lib/three-addons/"
+  }
+}
+</script>
 <link rel="modulepreload" href="shared/lib/three.module.js">
 <!-- Preload the subset webfonts (Latin+symbols, ~170/88 KB) so the @font-face swap
      starts at parse-time instead of after font CSS downloads+parses. crossorigin is
@@ -41,8 +50,8 @@
 <link rel="preload" href="shared/lib/fonts/D2Coding.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/lib/fonts/pretendard.css">
 <link rel="stylesheet" href="shared/lib/fonts/d2coding.css">
-<link rel="stylesheet" href="shared/style.css">
-<link rel="stylesheet" href="shared/mobile.css">
+<link rel="stylesheet" href="shared/style.css?v=74a02e87">
+<link rel="stylesheet" href="shared/mobile.css?v=0baf47b8">
 <!-- defer: download in parallel during parse, execute after parse (non-render-blocking).
      papaparse is only used inside loadCSV(); chart.js only in post-DOMContentLoaded
      render paths — so neither needs to run before first paint. (Chart.defaults is set
@@ -163,7 +172,12 @@
   .pc-color-btn.active { background:rgba(56,189,248,0.2); border-color:rgba(56,189,248,0.4); color:#38bdf8; }
 
   /* 3D Pred Viewer */
-  .pred3d-viewer-wrap { display:flex; flex-direction:column; gap:8px; }
+  .pred3d-viewer-wrap { display:grid; gap:8px; margin-top:8px; }
+  /* All three panels share one view, so show them together where they fit. */
+  @media (min-width:1000px) {
+    .pred3d-viewer-wrap { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+    .pred3d-viewer-wrap .pred3d-canvas-wrap { height:min(480px, 32vw); }
+  }
   .pred3d-panel { position:relative; border-radius:0; overflow:hidden; background:var(--bg-deep); border:1px solid rgba(255,255,255,0.08); }
   .pred3d-panel-label { position:absolute; top:8px; left:10px; z-index:10; font-size:12px; font-weight:700; letter-spacing:0.5px; padding:2px 8px; border-radius:4px; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); }
   .pred3d-panel-label.pred { color:#b794ff; }
@@ -173,6 +187,8 @@
      of truth for both explorer.html and analysis.html). */
   .pred3d-stats { position:absolute; bottom:8px; right:12px; z-index:10; font-size:12px; color:var(--text-secondary); background:rgba(0,0,0,0.5); padding:2px 8px; border-radius:4px; backdrop-filter:blur(4px); }
   .pred3d-controls { display:flex; gap:6px; align-items:center; padding:10px 14px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:0; flex-wrap:wrap; }
+  .controls-divider { width:1px; height:16px; background:rgba(255,255,255,0.1); margin:0 6px; }
+  @media (max-width:768px) { .controls-divider { display:none; } }
   .pred3d-controls label { font-size:12px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.5px; }
   .pred3d-channel-btn { min-height:28px; padding:3px 10px; border-radius:4px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); color:var(--text-tertiary); font-size:12px; cursor:pointer; transition:all 0.15s; }
   .pred3d-channel-btn.active { background:rgba(153,97,255,0.25); border-color:rgba(153,97,255,0.5); color:#dccaff; }
@@ -213,30 +229,30 @@
 <div class="glow1"></div>
 <div class="glow2"></div>
 
-<script src="shared/nav.js"></script>
+<script src="shared/nav.js?v=eca90d02"></script>
 <script>initNav('explorer');</script>
-<script src="shared/data-loader.js"></script>
-<script src="shared/viz-common.js"></script>
-<script src="shared/url-state.js"></script>
-<script src="shared/filter-state.js"></script>
-<script src="shared/viewer-controls.js"></script>
-<script src="shared/asset-paths.js"></script>
-<script src="shared/field-manifest.js"></script>
-<script src="shared/field-scale.js"></script>
+<script src="shared/data-loader.js?v=e5c703c9"></script>
+<script src="shared/viz-common.js?v=a2ed065b"></script>
+<script src="shared/url-state.js?v=8015eabd"></script>
+<script src="shared/filter-state.js?v=e912472e"></script>
+<script src="shared/viewer-controls.js?v=570343c4"></script>
+<script src="shared/asset-paths.js?v=ac1fe81d"></script>
+<script src="shared/field-manifest.js?v=343b0340"></script>
+<script src="shared/field-scale.js?v=7a4818e2"></script>
 
 <div class="page-content">
 
 <!-- Page Header -->
 <div style="padding-top:6px; margin-bottom:24px;">
-  <div style="font-size:25px; font-weight:900; color:#fff; letter-spacing:-0.3px;">Explorer</div>
-  <div style="font-size:14px; color:rgba(255,255,255,0.4); margin-top:4px;">Explore Inference Results by Model · Generated Images · Performance Metrics</div>
+  <h1 style="font-size:25px; font-weight:900; color:#fff; letter-spacing:-0.3px;">Explorer</h1>
+  <div style="font-size:14px; color:var(--text-tertiary); margin-top:4px;">Explore Inference Results by Model · Generated Images · Performance Metrics</div>
 </div>
 
 <!-- Sticky filter strip — narrows the gallery to a Task / Dimension subset
      without leaving the page. Same .glass + pill convention as Benchmark's
      filter row, replacing the old sidebar tree (sidebar gone for visual
      parity with Overview / Benchmark / Analysis). -->
-<div class="glass lb-filters" id="explorer-filters" style="padding:12px 18px 14px; margin-bottom:18px; position:sticky; top:var(--nav-bar-height); z-index:40;">
+<div class="glass lb-filters collapsible" id="explorer-filters" style="padding:12px 18px 14px; margin-bottom:18px; position:sticky; top:var(--nav-bar-height); z-index:40;">
   <!-- Header strip — explorer's identity layer on top of the shared
        benchmark-style filter convention.  Left = a quiet "Browse" tag so
        the filter card reads as "you're browsing the inventory" rather than
@@ -251,6 +267,9 @@
     <div id="explorer-result-count" style="font-size:12px; color:var(--text-tertiary); font-variant-numeric:tabular-nums;">— / — models</div>
     <div class="view-preference" id="view-preference"></div>
   </div>
+  <button type="button" class="filters-toggle" aria-expanded="false" aria-controls="explorer-filters" onclick="toggleFilters(this)">
+    <span id="filters-summary"></span><span class="filters-action">Change</span>
+  </button>
   <!-- Level 1: Dimension + Task (+ Output) — matches benchmark.html /
        analysis.html two-level task taxonomy so the site keeps one mental
        model for Task. Output is a sub-axis of Prediction (Field vs Scalar)
@@ -346,43 +365,43 @@
 
       <!-- 3D Field Prediction Summary -->
       <div class="glass exp-section" data-tree="3d-pred-field" data-task="field" data-dim="3d" style="padding:16px 20px; margin-bottom:16px;">
-        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">3D Field Prediction</div>
+        <div class="section-label" style="margin-bottom:14px;">3D Field Prediction</div>
         <div class="exp-grid" id="perf-cards-3d"></div>
       </div>
 
       <!-- 3D Generation Summary -->
       <div class="glass exp-section" data-tree="3d-gen" data-task="generation" data-dim="3d" style="padding:16px 20px; margin-bottom:16px;">
-        <div class="section-label" style="color:#22c55e; margin-bottom:14px;">3D Generation</div>
+        <div class="section-label" style="margin-bottom:14px;">3D Generation</div>
         <div class="exp-grid" id="perf-cards-3d-gen"></div>
       </div>
 
       <!-- 3D Scalar Prediction Summary -->
       <div class="glass exp-section" data-tree="3d-pred-scalar" data-task="scalar" data-dim="3d" style="padding:16px 20px; margin-bottom:16px;">
-        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">3D Scalar Prediction</div>
+        <div class="section-label" style="margin-bottom:14px;">3D Scalar Prediction</div>
         <div class="exp-grid" id="perf-cards-3d-scalar"></div>
       </div>
 
       <!-- 2D Field Prediction Summary -->
       <div class="glass exp-section" data-tree="2d-pred-field" data-task="field" data-dim="2d" style="padding:16px 20px; margin-bottom:16px;">
-        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">2D Field Prediction</div>
+        <div class="section-label" style="margin-bottom:14px;">2D Field Prediction</div>
         <div class="exp-grid" id="perf-cards-2d-field"></div>
       </div>
 
       <!-- 2D Generation Summary -->
       <div class="glass exp-section" data-tree="2d-gen" data-task="generation" data-dim="2d" style="padding:16px 20px; margin-bottom:16px;">
-        <div class="section-label" style="color:#22c55e; margin-bottom:14px;">2D Generation</div>
+        <div class="section-label" style="margin-bottom:14px;">2D Generation</div>
         <div class="exp-grid" id="perf-cards-2d"></div>
       </div>
 
       <!-- 2D Scalar Prediction Summary -->
       <div class="glass exp-section" data-tree="2d-pred-scalar" data-task="scalar" data-dim="2d" style="padding:16px 20px; margin-bottom:16px;">
-        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">2D Scalar Prediction</div>
+        <div class="section-label" style="margin-bottom:14px;">2D Scalar Prediction</div>
         <div class="exp-grid" id="perf-cards-2d-scalar"></div>
       </div>
 
       <!-- 1D Scalar Prediction Summary (tabular: concrete/airfoil; timeseries: cmapss RUL) -->
       <div class="glass exp-section" data-tree="1d-pred-scalar" data-task="scalar" data-dim="1d" style="padding:16px 20px; margin-bottom:16px;">
-        <div class="section-label" style="color:#38bdf8; margin-bottom:14px;">1D Scalar Prediction</div>
+        <div class="section-label" style="margin-bottom:14px;">1D Scalar Prediction</div>
         <div class="exp-grid" id="perf-cards-1d-scalar"></div>
       </div>
 
@@ -570,6 +589,9 @@ function applyExplorerFilter() {
       btn.disabled = disabled;
     });
   }
+  const picked = ['dim', 'task', 'output', 'dataset', 'size'].filter(kind => _explorerFilter[kind] !== 'all')
+    .map(kind => document.querySelector(`[data-explorer-${kind}="${_explorerFilter[kind]}"]`).textContent);
+  document.getElementById('filters-summary').textContent = picked.join(' · ') || 'All models';
 }
 window.explorerSetFilter = explorerSetFilter;
 
@@ -1083,6 +1105,37 @@ function resolveRunPath(exp, model, size, dataset, variant) {
     : `${exp.basePath}/${model}_${size}_${variant}/${dataset}`;
 }
 
+// performance.json holds one run, and its inference time is a total for some tasks
+// and per sample for others. The summary table behind the rankings has a single
+// definition, so read the times there and show the same numbers as Benchmark.
+async function publishedTimes(exp, model, size, dataset, variant) {
+  const category = exp.basePath.slice(exp.basePath.indexOf('dimension_'));
+  const rows = (await loadSummaryMetrics(category)).filter(row =>
+    row['Model Name'] === model && Math.round(row['Data Size']) === Number(size));
+  const run = resolveRunPath(exp, model, size, dataset, variant).split('/').pop();
+  // DeepWheel mass keeps its older run folder, without the analysis in the name.
+  let own = rows.filter(row => row.Dataset === run || row.Dataset === run + '_' + variant);
+  const target = own.filter(row => row['Target Key'] === variant);
+  if (target.length) own = target;
+  const row = own.find(item => Number.isFinite(item['Training Time (s)']));
+  return row ? { train: row['Training Time (s)'], infer: row['Inference Time (s)'] } : null;
+}
+
+function formatDuration(seconds) {
+  if (!Number.isFinite(seconds)) return '–';
+  if (seconds >= 36000) return (seconds / 3600).toFixed(0) + ' h';
+  if (seconds >= 3600) return (seconds / 3600).toFixed(1) + ' h';
+  if (seconds >= 60) return (seconds / 60).toFixed(1) + ' min';
+  if (seconds >= 1) return seconds.toFixed(1) + ' s';
+  return Number((seconds * 1000).toPrecision(2)) + ' ms';
+}
+
+// "3d-pred-field" reads "3D field prediction".
+function experimentLabel(treeId) {
+  const [dim, kind, output] = treeId.split('-');
+  return [dim.toUpperCase(), output, kind === 'pred' ? 'prediction' : 'generation'].filter(Boolean).join(' ');
+}
+
 const beginPerformance = latestRequest();
 
 function selectVariant(variant, channel = null) {
@@ -1110,25 +1163,25 @@ async function renderDetailPerf(variant) {
     const resp = await fetch(`${base}/performance.json?t=${PAGE_CACHE_BUST}`);
     if (!active()) return;
     if (!resp.ok) {
-      perfDiv.innerHTML = `<div style="font-size:13px; color:rgba(255,255,255,0.3);">performance.json not found</div>`;
+      perfDiv.innerHTML = `<div style="font-size:13px; color:rgba(255,255,255,0.3);">No performance data for this run.</div>`;
       return;
     }
     const perf = await resp.json();
     if (!active()) return;
     perfDiv.innerHTML = `
-      <div class="section-label" style="color:#9961FF; margin-bottom:12px;">Performance — ${displayModelName(ctx.model)} · ${ctx.sizeCode}</div>
+      <div class="section-label" style="margin-bottom:12px;">Performance — ${displayModelName(ctx.model)} · ${ctx.sizeCode}</div>
       <div class="flex gap-12">
         <div class="glass perf-card flex-1">
           <div class="perf-value" style="color:#9961FF; font-size:20px;">${(perf.model_parameters / 1e6).toFixed(2)}M</div>
           <div class="perf-label">Parameters</div>
         </div>
         <div class="glass perf-card flex-1">
-          <div class="perf-value" style="color:#34d399; font-size:20px;">${perf.training_time_sec.toFixed(1)}s</div>
-          <div class="perf-label">Training Time</div>
+          <div class="perf-value" data-time="train" style="color:#34d399; font-size:20px;">…</div>
+          <div class="perf-label">Training time<small>Mean of 3 seeds</small></div>
         </div>
         <div class="glass perf-card flex-1">
-          <div class="perf-value" style="color:#38bdf8; font-size:20px;">${perf.inference_time_sec.toFixed(2)}s</div>
-          <div class="perf-label">Inference Time</div>
+          <div class="perf-value" data-time="infer" style="color:#38bdf8; font-size:20px;">…</div>
+          <div class="perf-label">Inference time<small>Per sample</small></div>
         </div>
         <div class="glass perf-card flex-1">
           <div class="perf-value" style="color:#f59e0b; font-size:20px;">${perf.total_generated}</div>
@@ -1136,9 +1189,15 @@ async function renderDetailPerf(variant) {
         </div>
       </div>
     `;
+    // The viewers wait for this function. The summary table can take far longer
+    // than they do, so the two times follow when it arrives.
+    publishedTimes(exp, ctx.model, ctx.size, ctx.dataset, variant).catch(() => null).then(times => {
+      if (!active()) return;
+      for (const el of perfDiv.querySelectorAll('[data-time]')) el.textContent = formatDuration(times?.[el.dataset.time]);
+    });
   } catch {
     if (!active()) return;
-    perfDiv.innerHTML = `<div style="font-size:13px; color:rgba(255,255,255,0.3);">Could not load performance data</div>`;
+    perfDiv.innerHTML = `<div style="font-size:13px; color:rgba(255,255,255,0.3);">The performance data could not be loaded.</div>`;
   }
 }
 // Explicit export: _scalarSelectTarget lives in the <script type="module"> block below,
@@ -1205,7 +1264,7 @@ async function selectExperiment(key, selection) {
 
   const sizeCode = (exp.type === '2d' ? SIZE_CODE_2D : SIZE_CODE_3D)[size] || size;
   document.getElementById('detail-breadcrumb').textContent =
-    `${treeId.replace(/-/g, ' ')} / ${displayModelName(model)} · ${sizeCode} · ${detailDatasetLabel(dataset)}`;
+    `${experimentLabel(treeId)} / ${displayModelName(model)} · ${sizeCode} · ${detailDatasetLabel(dataset)}`;
 
   // Rebuild the model/size/dataset pill row so the active pills reflect the
   // current selection.  Has to happen after the !exp guard above but before
@@ -1231,7 +1290,7 @@ async function selectExperiment(key, selection) {
   // Show images for 2D or info for 3D
   if (exp.type === '2d') {
     const imgPath = `output/gen2d/${model}/${dataset}/${size}`;
-    let imagesHtml = '<div class="section-label" style="color:#22c55e; margin-bottom:12px;">Generated Samples</div>';
+    let imagesHtml = '<div class="section-label" style="margin-bottom:12px;">Generated Samples</div>';
     imagesHtml += '<div class="image-grid">';
     for (let i = 0; i < 12; i++) {
       const idx = String(i).padStart(5, '0');
@@ -1294,7 +1353,7 @@ async function selectExperiment(key, selection) {
       return g + _F2D_LEGEND;
     };
     const _tk0 = variant || 'depth';
-    let html = `<div class="section-label" id="f2d-section-label" style="color:#38bdf8; margin-bottom:12px;">2D Field Prediction — ${_f2dLabel(_tk0)} (GT · Pred · |Error|, first ${PRED_2D_GRID_COUNT})</div>`;
+    let html = `<div class="section-label" id="f2d-section-label" style="margin-bottom:12px;">2D Field Prediction — ${_f2dLabel(_tk0)} (GT · Pred · |Error|, first ${PRED_2D_GRID_COUNT})</div>`;
     if (_v2d.length > 1) {
       html += '<div id="f2d-target-btns" style="margin-bottom:12px; display:flex; gap:6px; flex-wrap:wrap;">';
       _v2d.forEach((v, i) => {
@@ -1327,7 +1386,7 @@ async function selectExperiment(key, selection) {
     // target per dataset (variantsByDataset); 2D/3D share a flat variants list.
     const variants = (exp.variantsByDataset ? exp.variantsByDataset[dataset] : exp.variants) || [];
     const dataUrl = `${exp.scalarBase}/${model}_${size}/${dataset}.json`;
-    let html = `<div class="section-label" style="color:#38bdf8; margin-bottom:12px;">Scalar Prediction — Pred vs Ground Truth</div>`;
+    let html = `<div class="section-label" style="margin-bottom:12px;">Scalar Prediction — Pred vs Ground Truth</div>`;
     html += '<div id="scalar-target-btns" style="margin-bottom:12px; display:flex; gap:6px; flex-wrap:wrap;">';
     variants.forEach((v, i) => {
       html += `<button class="filter-pill ${v === variant ? 'active' : ''}"
@@ -1338,7 +1397,7 @@ async function selectExperiment(key, selection) {
     html += '<div id="scalar-metrics-row" style="margin-top:10px; font-size:12px; color:rgba(255,255,255,0.7);"></div>';
     const _is1D = /_1dt?_1d_/.test(dataset);
     html += `<div style="margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.06);">
-      <div class="section-label" style="color:#9961FF; margin-bottom:10px;">${_is1D ? 'Error Diagnostics' : 'Per-Sample Gallery'}</div>
+      <div class="section-label" style="margin-bottom:10px;">${_is1D ? 'Error Diagnostics' : 'Per-Sample Gallery'}</div>
       <div id="scalar-gallery-content"></div>
     </div>`;
     contentDiv.innerHTML = html;
@@ -1349,7 +1408,7 @@ async function selectExperiment(key, selection) {
     // 3D generation — interactive Three.js point cloud viewer
     const sizeMap3d = { '20': 'S', '50': 'M', '100': 'L', '200': 'XL' };
     const sizeCode3d = sizeMap3d[String(size)] || 'S';
-    let viewerHtml = `<div class="section-label" style="color:#22c55e; margin-bottom:12px;">3D Generation — Interactive Point Cloud Viewer</div>`;
+    let viewerHtml = `<div class="section-label" style="margin-bottom:12px;">3D Generation — Interactive Point Cloud Viewer</div>`;
     viewerHtml += `<div id="pc-viewer-root" data-model="${model}" data-size="${size}" data-dataset="${dataset}" data-size-code="${sizeCode3d}"></div>`;
     contentDiv.innerHTML = viewerHtml;
     initPointCloudViewer(model, parseInt(size), dataset);
@@ -1379,7 +1438,7 @@ async function selectExperiment(key, selection) {
       hasGeometry = !manifest || pred3dHasGeom(model, dataset);
     }
     if (!hasGeometry) {
-      contentDiv.innerHTML = `<div class="section-label" style="color:#38bdf8; margin-bottom:12px;">3D Prediction — Metrics Only</div>
+      contentDiv.innerHTML = `<div class="section-label" style="margin-bottom:12px;">3D Prediction — Metrics Only</div>
         <div class="glass" style="padding:18px 20px; border-radius:0; color:rgba(255,255,255,0.6); font-size:13px; line-height:1.6;">
           <div style="font-weight:700; color:#38bdf8; margin-bottom:6px;">Per-sample 3D fields not published for this dataset</div>
           <span style="color:rgba(255,255,255,0.5);">${displayDataset(dataset)} was scored from reused predictions, so only metrics (above) are available here — no interactive point-cloud samples. See the ranked comparison on the
@@ -1387,15 +1446,17 @@ async function selectExperiment(key, selection) {
         </div>`;
     } else {
     const variants = datasetVariants || exp.variants || [];
-    let infoHtml = `<div class="section-label" style="color:#38bdf8; margin-bottom:12px;">3D Prediction — Interactive Viewer (Prediction / GT / Error)</div>`;
+    let infoHtml = `<div class="section-label" style="margin-bottom:12px;">3D field — ground truth, prediction and error</div>`;
 
-    // Target key selector
-    infoHtml += `<div style="margin-bottom:12px; display:flex; gap:6px; flex-wrap:wrap;" id="pred3d-tk-btns">`;
-    variants.forEach((v, i) => {
-      infoHtml += `<button class="filter-pill ${v === variant ? 'active' : ''}"
-        onclick="window._evalSelectTargetKey('${model}','${dataset}','${v}',${size},this)">${v}</button>`;
-    });
-    infoHtml += `</div>`;
+    // Only the modal dataset publishes more than one group (two mode shapes).
+    if (variants.length > 1) {
+      infoHtml += `<div style="margin-bottom:12px; display:flex; gap:6px; flex-wrap:wrap;" id="pred3d-tk-btns">`;
+      variants.forEach(v => {
+        infoHtml += `<button class="filter-pill ${v === variant ? 'active' : ''}"
+          onclick="window._evalSelectTargetKey('${model}','${dataset}','${v}',${size},this)">${componentLabel(v, dataset)}</button>`;
+      });
+      infoHtml += `</div>`;
+    }
 
     // Viewer container
     infoHtml += `<div id="pred3d-viewer-root"></div>`;
@@ -1874,6 +1935,17 @@ async function initExplorer() {
   ieInitFromURL();
 }
 
+// The pictures on the Overview promise the viewer, which sits below the metrics.
+// offsetTop is the final position: the entry animations are transforms, so a
+// measured rectangle would be up to 20px off.
+function scrollToViewer() {
+  const bar = document.getElementById('detail-switcher');
+  let top = -document.querySelector('.nav-bar').offsetHeight - 12;
+  if (getComputedStyle(bar).position === 'sticky') top -= bar.offsetHeight;
+  for (let el = document.getElementById('detail-content'); el; el = el.offsetParent) top += el.offsetTop;
+  window.scrollTo(0, top);
+}
+
 // Restore state from URL hash.
 //
 // IMPORTANT: this MUST run after the <script type="module"> block at the bottom
@@ -1898,7 +1970,10 @@ function ieInitFromURL() {
   }
   if (h.view === 'detail' && h.exp) {
     // Sidebar tree is gone — selectExperiment handles its own DOM toggling.
-    selectExperiment(h.exp, h);
+    const opened = selectExperiment(h.exp, h);
+    if (h.at === 'viewer') opened.then(() => requestAnimationFrame(() => {
+      if (document.getElementById('detail-view').dataset.current === h.exp) scrollToViewer();
+    }));
   }
   // Comparisons branch removed — A/B analysis lives in analysis.html now.
 }
@@ -1914,14 +1989,6 @@ window.addEventListener('hashchange', ieInitFromURL);
 </script>
 
 <!-- Three.js for 3D point cloud viewer -->
-<script type="importmap">
-{
-  "imports": {
-    "three": "./shared/lib/three.module.js",
-    "three/addons/": "./shared/lib/three-addons/"
-  }
-}
-</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -1998,12 +2065,10 @@ function createViewer(container, width, height) {
   pcControls.minDistance = 0.5;
   pcControls.maxDistance = 8;
 
-  // Stop autoRotate on user interaction + sync button state
-  pcControls.addEventListener('start', () => {
-    pcControls.autoRotate = false;
-    pcAutoRotate = false;
-    const btn = document.getElementById('pc-rotate-btn');
-    if (btn) btn.classList.remove('active');
+  const controls = pcControls;
+  ViewerControls.stopOnDrag(controls, () => pcAutoRotate, on => {
+    pcAutoRotate = controls.autoRotate = on;
+    document.getElementById('pc-rotate-btn')?.classList.toggle('active', on);
   });
 
   // Zoom activation on click
@@ -2231,9 +2296,7 @@ window.initPointCloudViewer = async function(model, size, dataset) {
         </div>
       </div>
     </div>
-    <div class="viewer-hint">
-      Drag to rotate · Click then scroll to zoom · Right-drag to pan
-    </div>
+    ${ViewerControls.hint()}
   `;
 
   // Init Three.js
@@ -2523,10 +2586,7 @@ function setEvalPointCloud(panel, positions, fieldValues, vmin, vmax, isDrivAerN
   }
 
   const material = new THREE.PointsMaterial({
-    // Point size ∝ effective radius so tiny/dense clouds aren't overlapping blobs
-    // (center plane keeps its hand-tuned 0.018). Floor 0.0002 keeps the proportional
-    // rEff*0.012 down to DrivAerML's tiny-scale surface (see benchmark.html).
-    size: (isDrivAerNet && !isBodyPressure) ? 0.018 : Math.max(rEff * 0.012, 0.0002),
+    size: (isDrivAerNet && !isBodyPressure) ? 0.018 : ViewerControls.pointSize(rEff, isVolume),
     vertexColors: true,
     sizeAttenuation: true,
     transparent: true,
@@ -2669,7 +2729,7 @@ window.renderDetailScalarGallery = async function(targetKey) {
   if (!current()) return;
   if (!manifest) {
     root.innerHTML = `<div style="padding:14px;color:rgba(255,255,255,0.4);font-size:12px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
-      Per-sample shapes not exported yet — run <code style="background:rgba(255,255,255,0.06);padding:1px 6px;border-radius:1px;">python websites/scripts/convert_pred_scalar_shapes.py</code>
+      Per-sample shapes are not published for this model.
     </div>`;
     return;
   }
@@ -2739,7 +2799,7 @@ window.initScalarScatter = async function(dataUrl, defaultTarget) {
   } catch (e) {
     if (ctx !== window._detailScalarCtx) return;
     document.getElementById('scalar-metrics-row').innerHTML =
-      `<div style="color:#ef4444;">Failed to load ${dataUrl} — run <code>scripts/convert_pred_scalar.py</code></div>`;
+      `<div style="color:#ef4444;">Could not load the predictions for this model.</div>`;
     return;
   }
   drawScalarScatter(ctx?.variant || defaultTarget);
@@ -2851,8 +2911,6 @@ function drawScalarScatter(targetKey) {
   ].join('');
   const fields = [
     ['model_parameters', 'Params', v => `${(v/1e6).toFixed(2)}M`],
-    ['training_time_sec', 'Train', v => `${v.toFixed(1)}s`],
-    ['inference_time_sec', 'Infer', v => `${v.toFixed(2)}s`],
     ['best_epoch', 'Best Epoch', v => `${v}`],
   ];
   const timingChips = fields
@@ -2877,20 +2935,20 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
   const sampleCount = representativeSamples.length;
 
   root.innerHTML = `
-    <div class="pred3d-viewer-wrap" id="pred3d-panels">
-      <div class="pred3d-panel">
-        <div class="pred3d-panel-label gt">GROUND TRUTH</div>
-        <div class="pred3d-canvas-wrap" id="pred3d-canvas-gt"></div>
-      </div>
-      <div class="pred3d-controls">
+    <div class="pred3d-controls">
         <label>Channel</label>
         <div id="pred3d-channel-strip" style="display:flex; gap:4px; flex-wrap:wrap;"></div>
-        <div style="width:1px; height:16px; background:rgba(255,255,255,0.1); margin:0 6px;"></div>
+        <div class="controls-divider"></div>
         <label>Sample</label>
         <div class="pc-sample-strip" id="pred3d-sample-strip"></div>
         <div style="margin-left:auto; display:flex; gap:6px; align-items:center;">
           <button class="pc-color-btn ${evalAutoRotate ? 'active' : ''}" id="pred3d-rotate-btn" onclick="window._evalToggleRotate(this)">Auto-Rotate</button>
         </div>
+    </div>
+    <div class="pred3d-viewer-wrap" id="pred3d-panels">
+      <div class="pred3d-panel">
+        <div class="pred3d-panel-label gt">GROUND TRUTH</div>
+        <div class="pred3d-canvas-wrap" id="pred3d-canvas-gt"></div>
       </div>
       <div class="pred3d-panel">
         <div class="pred3d-panel-label pred">PREDICTION</div>
@@ -2903,9 +2961,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
       </div>
     </div>
     <div class="field-legend"></div>
-    <div class="viewer-hint">
-      Drag to rotate (synced) · Click then scroll to zoom · Right-drag to pan
-    </div>
+    ${ViewerControls.hint(true)}
   `;
 
   // Create 3 panels: GT, Prediction, Error
@@ -2935,11 +2991,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
   evalResizeObserver = new ResizeObserver(entries => {
     evalPanels.forEach(p => {
       const rect = p.container.getBoundingClientRect();
-      if (p.renderer && rect.width > 0 && rect.height > 0) {
-        p.renderer.setSize(rect.width, rect.height);
-        p.camera.aspect = rect.width / rect.height;
-        p.camera.updateProjectionMatrix();
-      }
+      if (p.renderer && rect.width > 0 && rect.height > 0) ViewerControls.resize(p, rect.width, rect.height);
     });
   });
   evalResizeObserver.observe(gtWrap);
@@ -2977,11 +3029,9 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
   // Sync: all panels can be controlled independently, but camera syncs across all
   evalPanels.forEach((panel, idx) => {
     panel.controls.addEventListener('change', () => syncEvalFromPanel(idx));
-    panel.controls.addEventListener('start', () => {
-      // Stop autoRotate on all panels when user interacts with any
-      evalPanels.forEach(p => { p.controls.autoRotate = false; });
-      const rotBtn = document.getElementById('pred3d-rotate-btn');
-      if (rotBtn) { rotBtn.classList.remove('active'); evalAutoRotate = false; }
+    ViewerControls.stopOnDrag(panel.controls, () => evalAutoRotate, on => {
+      evalAutoRotate = evalPanels[0].controls.autoRotate = on;
+      document.getElementById('pred3d-rotate-btn')?.classList.toggle('active', on);
     });
   });
 
@@ -2989,7 +3039,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
   evalCurrentChannel = Math.max(0, channels.indexOf(window._detailPerfCtx?.channel));
   const chStrip = document.getElementById('pred3d-channel-strip');
   chStrip.innerHTML = channels.map((ch, i) =>
-    `<button class="pred3d-channel-btn ${i === evalCurrentChannel ? 'active' : ''}" onclick="window._evalSetChannel(${i}, this)">${ch}</button>`
+    `<button class="pred3d-channel-btn ${i === evalCurrentChannel ? 'active' : ''}" onclick="window._evalSetChannel(${i}, this)">${channelLabel(ch, dataset)}</button>`
   ).join('');
 
   // Sample buttons
@@ -3125,7 +3175,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
     } catch (e) {
       if (!current() || myToken !== _evalLoadToken) return;
       evalPanels.forEach(p => sampleStatus(p.container,
-        `Could not load sample ${sampleIdx} (${ch}).`, () => loadEvalData(sampleIdx, chIdx)));
+        `Could not load sample ${sampleIdx} (${channelLabel(ch, dataset)}).`, () => loadEvalData(sampleIdx, chIdx)));
     }
   }
 
@@ -3342,7 +3392,6 @@ window.initScalarShapeViewer3D = function(el, dataset, slot) {
   let pts = null;
   let animId = null;
   let disposed = false;
-  ViewerControls.touch(renderer.domElement);
   const roll = ViewerControls.thumbnailMotion(el, controls, isDeepWheel);
   function animate() {
     if (disposed) return;

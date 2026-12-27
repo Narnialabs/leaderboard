@@ -1,0 +1,196 @@
+/* Overview only. The page has one image, one table and short text. Hairlines
+   separate the parts, so nothing needs a box of its own. */
+.landing { padding-top: 0; }
+.landing > * { animation: none; }
+.landing a { color: #cbb4ff; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.hero {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: clamp(520px, calc(100svh - 190px), 760px);
+  padding: 56px 0 72px;
+}
+.hero-image {
+  position: absolute;
+  top: calc(50% - 20px);  /* the caption stays clear of the front wheel */
+  right: -7%;
+  width: min(1180px, 80%);
+  height: auto;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.hero-copy { position: relative; max-width: 620px; }
+.hero h1 {
+  font-size: clamp(42px, 5.5vw, 84px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.hero-copy > p {
+  max-width: 460px;
+  margin-top: 24px;
+  color: #c9c7d1;
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.hero-copy strong { color: #fff; font-weight: 600; }
+.hero-caption {
+  position: absolute;
+  right: 0;
+  bottom: 24px;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: right;
+}
+.hero-caption a { margin-left: 8px; white-space: nowrap; }
+
+.overview-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.overview-actions a {
+  padding: 13px 20px;
+  color: #fff;
+  background: rgba(12, 12, 12, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.overview-actions a:first-child { background: var(--purple-500); border-color: var(--purple-500); }
+.overview-actions a:hover { border-color: #fff; }
+
+.landing > section:not(.hero) { padding: 64px 0 0; border-top: 1px solid var(--grid-line); }
+.landing > section + section:not(:nth-child(2)) { margin-top: 72px; }
+.overview-title { font-size: clamp(26px, 2.6vw, 38px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.overview-lead { max-width: 82ch; margin: 12px 0 32px; color: var(--text-tertiary); font-size: 16px; line-height: 1.6; }
+.overview-lead p + p { margin-top: 8px; }
+.overview-lead strong { color: #fff; font-weight: 600; }
+
+/* ── Leaders ── */
+/* Both tables fit at the usual text size. If the text is enlarged they scroll,
+   because the page itself clips. The 4px keep focus outlines whole. */
+.leaders-scroll, .champion-scroll { margin: 0 -4px; padding: 0 4px; overflow-x: auto; }
+.leaders { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.leaders :is(th, td) { padding: 18px 16px 18px 0; text-align: left; vertical-align: top; }
+.leaders thead th { padding: 0 16px 12px 0; color: var(--text-tertiary); font-size: 14px; font-weight: 500; }
+.leaders tbody tr { border-top: 1px solid var(--grid-line); }
+/* Task, four sizes, champion, link. */
+.leaders thead th { width: 11%; }
+.leaders thead th:first-child { width: 23%; }
+.leaders thead th:nth-child(6) { width: 15%; }
+.leaders thead th:last-child { width: 18%; }
+.leaders tbody th { color: #fff; font-size: 18px; font-weight: 600; line-height: 1.4; }
+.leaders small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 13px; font-weight: 400; }
+.leaders details { margin-top: 4px; color: var(--text-tertiary); font-size: 13px; font-weight: 400; line-height: 1.55; }
+.leaders summary { width: max-content; cursor: pointer; }
+.leaders summary:hover { color: #fff; }
+.leaders details[open] summary { margin-bottom: 4px; }
+.leaders td { color: #aeacb8; font-size: 15px; line-height: 1.68; }
+.leaders td.is-champion { color: #fff; font-weight: 600; }
+.leaders td.overall { color: #fff; font-size: 17px; font-weight: 600; line-height: 1.5; }
+.leaders td:last-child { padding-right: 0; text-align: right; white-space: nowrap; }
+.task-link { text-decoration: none; font-size: 14px; }
+.landing .task-link:hover, .landing .hero-caption a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+.champion-details { padding-top: 4px; border-top: 1px solid var(--grid-line); color: var(--text-tertiary); font-size: 14px; }
+.champion-details > summary, .project > summary { padding: 16px 0; color: #dcd9e4; font-weight: 500; cursor: pointer; }
+:is(.champion-details, .project) > summary:hover { color: #fff; }
+.champion-details p { max-width: 86ch; margin-bottom: 8px; line-height: 1.6; }
+.champion-scroll { padding-top: 8px; }
+.champion-scroll table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.champion-scroll :is(th, td) { padding: 10px; border-bottom: 1px solid var(--grid-line); text-align: right; white-space: nowrap; }
+.champion-scroll tr > :nth-child(-n+2) { padding-left: 0; text-align: left; }
+.champion-scroll a { text-underline-offset: 3px; }
+.champion-scroll td:last-child { color: #fff; font-weight: 600; }
+
+/* ── Examples ── */
+.featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.landing .featured-card { display: block; color: var(--text-tertiary); text-decoration: none; }
+.featured-card img { display: block; width: 100%; height: auto; background: #101010; border: 1px solid var(--grid-line); }
+.featured-card:is(:hover, :focus-visible) img { border-color: #9961ff; }
+.featured-card span { display: block; padding-top: 14px; font-size: 14px; line-height: 1.6; }
+.featured-card strong { display: block; color: #fff; font-size: 18px; font-weight: 600; }
+
+/* ── Method ── */
+.method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 32px; list-style: none; counter-reset: step; }
+.method li { counter-increment: step; }
+.method h3 { font-size: 20px; font-weight: 600; }
+.method h3::before { content: counter(step) '  '; color: #9961ff; white-space: pre; }
+.method p { max-width: 48ch; margin-top: 10px; color: var(--text-tertiary); font-size: 15px; line-height: 1.65; }
+
+/* ── Project ── */
+.project { margin: 72px 0 40px; border: solid var(--grid-line); border-width: 1px 0; font-size: 15px; }
+.project-body { max-width: 860px; padding: 8px 0 28px; color: var(--text-tertiary); line-height: 1.65; }
+.project-body p + p { margin-top: 12px; }
+.roadmap { width: 100%; margin-top: 20px; border-collapse: collapse; }
+.roadmap :is(th, td) { padding: 10px 16px 10px 0; border-top: 1px solid var(--grid-line); text-align: left; font-weight: 400; }
+.roadmap tbody th { color: #fff; font-weight: 600; white-space: nowrap; }
+.roadmap small { margin-left: 8px; color: var(--text-muted); font-size: 13px; font-weight: 400; }
+.rm-status { white-space: nowrap; }
+
+/* Smaller screens: the car starts where the text ends. */
+@media (max-width: 1400px) {
+  .hero-image { right: -11%; }
+}
+@media (max-width: 1260px) {
+  /* The link takes two lines, so that model names get the width. */
+  .leaders :is(th, td) { padding-right: 10px; }
+  .leaders thead th { width: 12%; }
+  .leaders thead th:nth-child(6) { width: 15%; }
+  .leaders thead th:last-child { width: 14%; }
+  .leaders td:last-child { white-space: normal; text-wrap: balance; }
+  .task-link { font-size: 13px; }
+}
+@media (max-width: 1240px) {
+  .hero-image { right: -16%; width: 76%; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero-image { right: -14%; width: 64%; }
+  .hero h1 { max-width: 11em; }  /* two lines, short of the car */
+}
+@media (max-width: 900px) {
+  /* The picture follows the text and bleeds past both edges of the screen. */
+  .hero { display: flex; flex-direction: column; min-height: 0; padding: 36px 0 28px; }
+  .hero-image { position: static; order: 1; align-self: center; width: 135vw; max-width: none; margin: 4px 0 -4px; transform: none; }
+  .hero-caption { position: static; order: 2; text-align: left; text-wrap: pretty; }
+  .hero-caption span, .hero-caption a { display: block; margin: 0; }
+  .hero-caption a { padding: 6px 0; }
+  .hero-copy > p { max-width: 60ch; margin-top: 16px; font-size: 16px; }
+  .overview-actions { display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; }
+  .overview-actions a { padding: 13px 8px; text-align: center; }
+  .overview-actions a:first-child { grid-column: span 2; }
+  .landing > section:not(.hero) { padding-top: 40px; }
+  .landing > section + section:not(:nth-child(2)) { margin-top: 48px; }
+  .overview-lead { margin-bottom: 24px; }
+
+  .leaders, .leaders tbody { display: block; }
+  .leaders thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .leaders tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 20px 0; }
+  .leaders :is(tbody th, td) { width: auto; padding: 0; }
+  .leaders :is(tbody th, td.overall, td:last-child) { grid-column: 1 / -1; }
+  .leaders td:last-child { text-align: left; }
+  .leaders summary { padding: 4px 0; }
+  .leaders td::before { display: block; color: var(--text-muted); font-size: 13px; font-weight: 400; line-height: 1.4; }
+  .leaders td[data-size]::before { content: attr(data-size); }
+  .leaders td.overall::before { content: 'Overall champion'; }
+  .task-link { display: inline-block; padding: 6px 0; font-size: 15px; }
+
+  .champion-scroll table, .champion-scroll tbody { display: block; }
+  .champion-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .champion-scroll tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 12px 0; border-top: 1px solid var(--grid-line); }
+  .champion-scroll :is(td, th) { padding: 4px 0; border: 0; text-align: left; white-space: normal; }
+  .champion-scroll tr > :is(th, td:nth-child(2), td:last-child) { grid-column: 1 / -1; }
+  .champion-scroll td a { display: block; padding: 5px 0; }
+  .champion-scroll td a::before { display: block; margin-bottom: 4px; color: var(--text-tertiary); }
+  .champion-scroll td:nth-child(3) a::before { content: 'S'; }
+  .champion-scroll td:nth-child(4) a::before { content: 'M'; }
+  .champion-scroll td:nth-child(5) a::before { content: 'L'; }
+  .champion-scroll td:nth-child(6) a::before { content: 'XL'; }
+  .champion-scroll td:nth-child(7)::before { content: 'Geometric mean  '; color: var(--text-tertiary); font-weight: 400; }
+
+  .featured-grid, .method { grid-template-columns: 1fr; gap: 28px; }
+  .project { margin-top: 48px; }
+  .roadmap small { display: block; margin: 0; }
+}

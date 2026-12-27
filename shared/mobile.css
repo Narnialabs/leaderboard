@@ -160,8 +160,6 @@
   .data-table { font-size: 12px; }
   .data-table thead th { font-size: 12px; }
   .data-table .type-cell { font-size: 12px; }
-  .model-bar-overlay { font-size: 12px; }
-  .model-bar-info { font-size: 12px; }
   .visual-card-label { font-size: 12px; }
   .compare-row-label .sub { font-size: 12px; }
   .page-footer .text { font-size: 12px; }
@@ -190,67 +188,6 @@
   }
 
   /* ══════════════════════════════════════════════════════════
-     INDEX.HTML — Overview Page
-     ══════════════════════════════════════════════════════════ */
-
-  /* Statement headline: 21px is oversized for a phone and, more importantly,
-     its `Backed by Objective Evaluation` span is `white-space:nowrap` inside a
-     glass card with `overflow:hidden` — at 21px that ~300px run sits right at
-     the ~322px inner width on a 370px phone and clips outright on 320–360px
-     devices (the overflow hides, it doesn't scroll). Dropping to 18px keeps the
-     phrase intact while leaving comfortable margin down to the narrowest phones,
-     and reads better as mobile display type. */
-  .statement-headline { font-size: 18px !important; }
-  .hero-bench { font-size: 13.5px; }
-
-  /* TF Statement principles: 3 cols → 1 col */
-  #principles-row {
-    flex-direction: column !important;
-    gap: 12px !important;
-  }
-
-  /* Mission + KPI: 2 cols → 1 col */
-  #mission-kpi-row {
-    flex-direction: column !important;
-  }
-
-  /* KPI stats: wrap + hide separator */
-  #kpi-stats {
-    flex-wrap: wrap !important;
-    gap: 12px !important;
-    justify-content: center !important;
-  }
-  .kpi-separator {
-    display: none !important;
-  }
-
-  /* Pipeline: horizontal → vertical, hide arrows, uniform width */
-  #pipeline-section > .flex {
-    flex-direction: column !important;
-    gap: 10px !important;
-    align-items: stretch !important;
-  }
-  #pipeline-section > .flex > svg {
-    display: none;
-  }
-
-  /* Domain Cards: 2×3 matrix → 1 col (handled by .domain-matrix media query in style.css) */
-
-  /* Roadmap: 4 cols → 2×2 grid */
-  #roadmap-items {
-    flex-wrap: wrap !important;
-  }
-  #roadmap-items .roadmap-item {
-    flex: 1 1 calc(50% - 4px) !important;
-    min-width: calc(50% - 4px);
-  }
-
-  /* Key Issues: horizontal → vertical */
-  #key-issues-row {
-    flex-direction: column !important;
-  }
-
-  /* ══════════════════════════════════════════════════════════
      LEADERBOARD.HTML
      ══════════════════════════════════════════════════════════ */
 
@@ -258,6 +195,18 @@
   .lb-filters {
     padding: 12px 14px !important;
   }
+
+  .filters-toggle {
+    display: flex;
+    width: 100%;
+    min-height: 40px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+  }
+  .lb-filters.collapsible:not(.open) :is(.lb-filter-row, .view-preference) { display: none !important; }
+  .lb-filters.collapsible.open .filters-toggle { margin-bottom: 10px; }
 
   .lb-filter-row {
     flex-direction: column !important;
@@ -405,7 +354,6 @@
     height: auto !important;
     aspect-ratio: 1 / 1;
   }
-
 
   /* 3D viewer height is JS-driven (see render3DGenAllModels → viewerHeight,
      written inline into .lb-pc-wrap). Don't add an !important override here —
@@ -590,21 +538,6 @@
     z-index: auto !important;
   }
 
-  /* ── 3D viewer touch ──
-     The third selector was `.pred3d-panel canvas` for years, but the actual
-     class is `.lb-pred3d-panel` (3D field prediction viewer in benchmark.html).
-     That meant rotating the GT/PRED/|ERROR| panels on mobile would scroll the
-     page instead — fixed by adding the `lb-` prefix.
-     `.cmp-pc-viewer` / `.cmp-pred-viewer` (analysis.html comparison mode)
-     had the same gap until added here. */
-  .lb-pc-wrap canvas,
-  .pc-viewer-container canvas,
-  .lb-pred3d-panel canvas,
-  .cmp-pc-viewer canvas,
-  .cmp-pred-viewer canvas {
-    touch-action: none;
-  }
-
   /* ── Comparison summary cards: 2-per-row on mobile ── */
   #cmp-summary-cards .cmp-card {
     min-width: calc(50% - 6px) !important;
@@ -664,17 +597,6 @@
     white-space: nowrap;
     max-width: 60%;
     min-width: 0;
-  }
-
-  /* H7: KPI ring + label grouping — wrap as a unit */
-  #kpi-stats .progress-ring,
-  #kpi-stats .progress-ring + div {
-    flex-shrink: 0;
-  }
-
-  /* H8: model-bar-track full width */
-  .model-bar-track {
-    width: 100% !important;
   }
 
   /* Leaderboard collapsible header touch target */
@@ -779,8 +701,6 @@
   .tree-item,
   .gf-pill,
   .cmp-model-pill,
-  .step-box,
-  .roadmap-item,
   .back-btn {
     -webkit-tap-highlight-color: rgba(153,97,255,0.15);
   }

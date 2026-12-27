@@ -32,7 +32,16 @@
      document and the HTML preload scanner can't see imports inside an inline module,
      so without this hint the fetch starts only when parsing reaches the module.
      modulepreload starts the same-origin fetch from parse-start so three.js is ready
-     sooner: module executes, DOMContentLoaded fires, first data paint happens sooner. -->
+     sooner: module executes, DOMContentLoaded fires, first data paint happens sooner.
+     The import map has to come first: Firefox ignores one that follows a module preload. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./shared/lib/three.module.js",
+    "three/addons/": "./shared/lib/three-addons/"
+  }
+}
+</script>
 <link rel="modulepreload" href="shared/lib/three.module.js">
 <!-- Preload the subset webfonts (Latin+symbols, ~170/88 KB) so the @font-face swap
      starts at parse-time instead of after font CSS downloads+parses. crossorigin is
@@ -41,8 +50,8 @@
 <link rel="preload" href="shared/lib/fonts/D2Coding.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/lib/fonts/pretendard.css">
 <link rel="stylesheet" href="shared/lib/fonts/d2coding.css">
-<link rel="stylesheet" href="shared/style.css">
-<link rel="stylesheet" href="shared/mobile.css">
+<link rel="stylesheet" href="shared/style.css?v=74a02e87">
+<link rel="stylesheet" href="shared/mobile.css?v=0baf47b8">
 <!-- defer: download in parallel during parse, execute after parse (non-render-blocking).
      papaparse is only used inside loadCSV(); chart.js only in post-DOMContentLoaded
      render paths — so neither needs to run before first paint. (Chart.defaults is set
@@ -129,11 +138,15 @@
     font-size: 13px;
     color: #e5dff8;
   }
+  /* The arrow is drawn here: WebKit paints its own light box behind the white text. */
   .cmp-preset-row select {
+    -webkit-appearance: none;
+    appearance: none;
     color: white;
-    background: #211b30;
+    background: #211b30 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23c3bed0' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 11px center / 10px;
     border: 1px solid #776397;
-    padding: 8px;
+    border-radius: 0;
+    padding: 8px 32px 8px 10px;
     font: inherit;
     min-height: 38px;
     max-width: 100%;
@@ -319,17 +332,17 @@
 <div class="glow1"></div>
 <div class="glow2"></div>
 
-<script src="shared/nav.js"></script>
+<script src="shared/nav.js?v=eca90d02"></script>
 <script>initNav('analysis');</script>
-<script src="shared/data-loader.js"></script>
-<script src="shared/viz-common.js"></script>
-<script src="shared/url-state.js"></script>
-<script src="shared/filter-state.js"></script>
-<script src="shared/asset-paths.js"></script>
-<script src="shared/field-manifest.js"></script>
-<script src="shared/viewer-controls.js"></script>
-<script src="shared/metric-utils.js"></script>
-<script src="shared/field-scale.js"></script>
+<script src="shared/data-loader.js?v=e5c703c9"></script>
+<script src="shared/viz-common.js?v=a2ed065b"></script>
+<script src="shared/url-state.js?v=8015eabd"></script>
+<script src="shared/filter-state.js?v=e912472e"></script>
+<script src="shared/asset-paths.js?v=ac1fe81d"></script>
+<script src="shared/field-manifest.js?v=343b0340"></script>
+<script src="shared/viewer-controls.js?v=570343c4"></script>
+<script src="shared/metric-utils.js?v=097a2f70"></script>
+<script src="shared/field-scale.js?v=7a4818e2"></script>
 
 <div class="page-content">
 
@@ -339,8 +352,8 @@
      every dashboard page — same vertical rhythm regardless of which page
      the user is on. -->
 <div style="padding-top:6px; margin-bottom:24px;">
-  <div style="font-size:25px; font-weight:900; color:#fff; letter-spacing:-0.3px;">Analysis</div>
-  <div style="font-size:14px; color:rgba(255,255,255,0.4); margin-top:4px;">Cross-model analysis, from field-wide trends down to head-to-head comparison</div>
+  <h1 style="font-size:25px; font-weight:900; color:#fff; letter-spacing:-0.3px;">Analysis</h1>
+  <div style="font-size:14px; color:var(--text-tertiary); margin-top:4px;">Cross-model analysis, from field-wide trends down to head-to-head comparison</div>
 </div>
 
 
@@ -349,7 +362,10 @@
      Target / Component) shared across every category tab below. Mirrors
      benchmark.html's filter row convention. IDs (#cmp-*) are kept stable so
      the lifted cmp* code wires into them without modification. -->
-<div class="glass lb-filters" id="analysis-filters-panel" style="padding:16px 20px; margin-bottom:14px;">
+<div class="glass lb-filters collapsible" id="analysis-filters-panel" style="padding:16px 20px; margin-bottom:14px;">
+  <button type="button" class="filters-toggle" aria-expanded="false" aria-controls="analysis-filters-panel" onclick="toggleFilters(this)">
+    <span id="filters-summary"></span><span class="filters-action">Change</span>
+  </button>
   <div class="lb-filter-row" style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
     <div class="filter-group">
       <span class="filter-label">Dimension</span>
@@ -504,7 +520,7 @@
         <!-- Visual Inference -->
         <div class="glass" style="padding:16px 20px; margin-bottom:12px; display:none;" id="cmp-visual-section">
           <div class="flex justify-between items-center" style="margin-bottom:14px;">
-            <div class="section-label section-label-green" id="cmp-visual-label">Inference Results — Side by Side</div>
+            <div class="section-label" id="cmp-visual-label">Inference Results — Side by Side</div>
             <div id="cmp-sample-nav" style="display:flex; align-items:center; gap:8px;">
               <span class="filter-label">Sample</span>
               <button class="filter-pill" aria-label="Previous samples" onclick="cmpPrevSample()" style="padding:3px 8px;">◀</button>
@@ -533,20 +549,20 @@
 
         <!-- Bar Chart -->
         <div class="glass" style="padding:16px 20px; margin-bottom:12px; display:none;" id="cmp-bar-section">
-          <div class="section-label section-label-purple" style="margin-bottom:12px;">Normalized Score Comparison</div>
+          <div class="section-label" style="margin-bottom:12px;">Normalized Score Comparison</div>
           <div style="height:300px;"><canvas id="cmp-bar-chart"></canvas></div>
         </div>
 
         <!-- Radar -->
         <div class="glass" style="padding:16px 20px; margin-bottom:12px; display:none;" id="cmp-radar-section">
-          <div class="section-label section-label-purple" style="margin-bottom:12px;">Radar Comparison</div>
+          <div class="section-label" style="margin-bottom:12px;">Radar Comparison</div>
           <div style="height:340px;"><canvas id="cmp-radar-chart"></canvas></div>
         </div>
 
         <!-- Metric Table -->
         <div class="glass" style="padding:16px 20px; margin-bottom:12px; display:none;" id="cmp-metrics-section">
           <div class="flex justify-between items-center" style="margin-bottom:12px;">
-            <div class="section-label" style="color:var(--amber-400);">Metric-by-Metric Comparison</div>
+            <div class="section-label">Metric-by-Metric Comparison</div>
             <div id="cmp-metrics-info" style="font-size:12px; color:var(--text-muted);"></div>
           </div>
           <div id="cmp-metrics-table-wrap"></div>
@@ -584,14 +600,6 @@
 
 </div><!-- /page-content -->
 
-<script type="importmap">
-{
-  "imports": {
-    "three": "./shared/lib/three.module.js",
-    "three/addons/": "./shared/lib/three-addons/"
-  }
-}
-</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -943,10 +951,7 @@ window.initPointCloudViewer = async function(model, size, dataset) {
         loadingEl.style.display = 'flex';
         loadingEl.innerHTML = `
           <div style="text-align:center;">
-            <div style="color:rgba(255,255,255,0.4); margin-bottom:8px;">Point cloud not available</div>
-            <div style="font-size:11px; color:rgba(255,255,255,0.25);">
-              Run <code style="background:rgba(255,255,255,0.05); padding:1px 6px; border-radius:1px;">python scripts/convert_gen_pointcloud.py</code> to generate .bin files
-            </div>
+            <div style="color:var(--text-tertiary);">This sample is not available</div>
           </div>`;
       }
     }
@@ -1166,10 +1171,7 @@ function setEvalPointCloud(panel, positions, fieldValues, vmin, vmax, dataset, c
   }
 
   const material = new THREE.PointsMaterial({
-    // Point size ∝ effective radius (center-plane 'wake' keeps its hand-tuned size).
-    // Floor 0.0002 keeps the proportional rEff*0.012 down to DrivAerML's tiny-scale
-    // surface (see benchmark.html).
-    size: profile.cameraMode === 'wake' ? profile.pointSize : Math.max(rEff * 0.012, 0.0002),
+    size: profile.cameraMode === 'wake' ? profile.pointSize : ViewerControls.pointSize(rEff, isVolume),
     vertexColors: true,
     sizeAttenuation: true,
     transparent: true,
@@ -1329,7 +1331,7 @@ window.renderDetailScalarGallery = async function(targetKey) {
   ]);
   if (!manifest) {
     root.innerHTML = `<div style="padding:14px;color:rgba(255,255,255,0.4);font-size:12px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
-      Per-sample shapes not exported yet — run <code style="background:rgba(255,255,255,0.06);padding:1px 6px;border-radius:1px;">python websites/scripts/convert_pred_scalar_shapes.py</code>
+      The shapes of this dataset could not be loaded. Reload the page to try again.
     </div>`;
     return;
   }
@@ -1553,7 +1555,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
   // Channel buttons
   const chStrip = document.getElementById('pred3d-channel-strip');
   chStrip.innerHTML = channels.map((ch, i) =>
-    `<button class="pred3d-channel-btn ${i === 0 ? 'active' : ''}" onclick="window._evalSetChannel(${i}, this)">${ch}</button>`
+    `<button class="pred3d-channel-btn ${i === 0 ? 'active' : ''}" onclick="window._evalSetChannel(${i}, this)">${channelLabel(ch, dataset)}</button>`
   ).join('');
 
   // Sample buttons
@@ -1695,10 +1697,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
         if (el) {
           el.innerHTML = `
             <div style="text-align:center;">
-              <div style="color:rgba(255,255,255,0.4); margin-bottom:6px;">Data not available</div>
-              <div style="font-size:10px; color:rgba(255,255,255,0.25);">
-                Run <code style="background:rgba(255,255,255,0.05); padding:1px 6px; border-radius:1px;">python scripts/convert_pred_pointcloud.py</code>
-              </div>
+              <div style="color:var(--text-tertiary);">This sample is not available</div>
             </div>`;
         }
       });
@@ -1905,7 +1904,7 @@ window.initCmpEvalViewer = async function(el) {
       </div>
       <div class="field-legend"></div>
       <div class="field-scale-note" style="padding:6px 12px;">
-        ${tk} · ${channels[chIdx]} · #${sampleIdx}
+        ${panelLabel(ds, tk, channels[chIdx])} · #${sampleIdx}
       </div>
     </div>`;
 
@@ -2002,7 +2001,7 @@ window.initCmpEvalViewer = async function(el) {
       peer.container.closest('.pred3d-panel')?.classList.add('zoom-active');
     });
   }));
-  const ro=new ResizeObserver(()=>{panels.forEach(p=>{const r=p.container.getBoundingClientRect();if(r.width>0&&r.height>0){p.renderer.setSize(r.width,r.height);p.camera.aspect=r.width/r.height;p.camera.updateProjectionMatrix();}});});
+  const ro=new ResizeObserver(()=>{panels.forEach(p=>{const r=p.container.getBoundingClientRect();if(r.width>0&&r.height>0)ViewerControls.resize(p,r.width,r.height);});});
   ro.observe(gtW);
 
   const profile = getDatasetViewProfile(ds, tk);
@@ -2051,9 +2050,7 @@ window.initCmpEvalViewer = async function(el) {
           for(let i=0;i<npv;i++){const ax=pos[i*3]-mx,ay=pos[i*3+1]-my,az=pos[i*3+2]-mz;s2+=ax*ax+ay*ay+az*az;}
           rEff=(Math.sqrt(s2/npv)||r); volC=new THREE.Vector3(mx,my,mz);
         }
-        // Point size matches the single-model (PC) eval viewer: radius-relative so DrivAerML's
-        // small-scale clouds (~0.02 surface) aren't over-sized; centerplane keeps absolute 0.018.
-        const ptSize=profile.cameraMode==='wake'?profile.pointSize:Math.max(rEff*0.012,0.0002);
+        const ptSize=profile.cameraMode==='wake'?profile.pointSize:ViewerControls.pointSize(rEff, isVolume);
         panel.points=new THREE.Points(g,new THREE.PointsMaterial({size:ptSize,vertexColors:true,sizeAttenuation:true,transparent:true,opacity:0.85}));
         panel.scene.add(panel.points);
         ViewerControls.fieldCamera(panel, volC, rEff, isVolume ? 'volume' : profile.cameraMode, isMobileCmpPred);
@@ -2084,7 +2081,7 @@ window.initCmpEvalViewer = async function(el) {
       const st=document.getElementById(`${id}-stats`);if(st)st.textContent=`MAE: ${formatSci(mae)}  RMSE: ${formatSci(rmse)}`;
     } catch(e) {
       if (disposed) return;
-      [gtW,prW,erW].forEach(c=>{c.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100%;color:rgba(255,255,255,0.4);font-size:10px;">Data N/A</div>`;});
+      [gtW,prW,erW].forEach(c=>{c.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100%;color:rgba(255,255,255,0.4);font-size:12px;">This sample could not be loaded</div>`;});
     }
   }
   load();
@@ -2140,7 +2137,7 @@ window.initScalarShapeViewer3D = function(el, dataset, slot) {
   }
   animate();
   // Static, repeatable plan views by default on the comparison page.
-  ViewerControls.touch(renderer.domElement);
+  ViewerControls.thumbnail(controls);
 
   // Pause animation when off-screen to keep many cards cheap.
   if (!window._scalarShapeAnimObs) {
@@ -3078,7 +3075,22 @@ window.cmpSetPreset = function(preset) {
   cmpRefreshPair();
 };
 
+// Name the current scope from the pills that are in use, in Benchmark's order.
+function cmpFilterSummary() {
+  const targets = document.getElementById('cmp-level3').style.display !== 'none';
+  const picked = (kind, shown = targets) =>
+    shown && document.querySelector(`#cmp-${kind}-pills .active`)?.textContent.trim();
+  // The component row of AirfRANS holds the axis of its velocity.
+  const axisName = axis => axis && (axis === 'All' ? 'All axes' : 'Axis ' + axis);
+  const component = picked('dimfilter');
+  return [`${cmpState.dim.toUpperCase()} ${cmpState.task === 'generation' ? 'generation' : cmpState.outputType}`,
+    picked('dataset', true), picked('tk'), isAirfransLike(cmpState.dataset) ? axisName(component) : component,
+    axisName(picked('axisfilter')),
+    SCALE_MAP[cmpState.dataScale]].filter(Boolean).join(' · ');
+}
+
 async function cmpApplyFilters() {
+  document.getElementById('filters-summary').textContent = cmpFilterSummary();
   const isCurrent = beginComparison();
   invalidateComparisonVisual();
   const sampleScope = [cmpCategory(), cmpState.dataset, cmpState.dataScale].join('/');
@@ -3398,7 +3410,7 @@ function cmpRenderMetricTable(rowA, rowB, metrics, groups, ranges) {
     if (cmpState.target) parts.push(componentLabel(cmpState.target));
     if (cmpState.dimension) parts.push('Axis ' + cmpState.dimension);
   } else {
-    if (cmpState.targetKey) parts.push(cmpState.targetKey);
+    if (cmpState.targetKey) parts.push(getTargetKeyLabel(cmpState.dataset, cmpState.targetKey));
     if (cmpState.dimension) parts.push(componentLabel(cmpState.dimension));
     // Name the axis scope — the values shown are one channel's or the mean of all
     // three, and those are different numbers under an otherwise identical caption.
@@ -3427,7 +3439,7 @@ function cmpRenderBarChart(rowA, rowB, metrics, ranges) {
       animation: { duration: 350 },
       plugins:{ legend:{labels:{font:{size:12},boxWidth:12,padding:10}}, tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${(ctx.raw*100).toFixed(1)}%`}} },
       scales:{
-        x:{grid:{display:false},ticks:{font:{size:8},maxRotation:45}},
+        x:{grid:{display:false},ticks:{font:{size:12},maxRotation:45}},
         y:{min:0,max:1,grid:{color:'rgba(255,255,255,0.05)'},ticks:{callback:v=>(v*100).toFixed(0)+'%',font:{size:12}},title:{display:true,text:'Normalized (best=100%)',font:{size:12},color:'#b0b0b0'}},
       },
     },
@@ -3514,7 +3526,7 @@ function cmpRender2DPred(container) {
   // the 128 px detail-view default.
   function buildHalf(modelName, color, basePath, sizeN) {
     return `<div class="cmp-half">
-      <div style="font-size:12px;font-weight:700;color:${color};margin-bottom:6px;">${modelName} · N=${sizeN} · ${tk}</div>
+      <div style="font-size:12px;font-weight:700;color:${color};margin-bottom:6px;">${modelName} · N=${sizeN} · ${getTargetKeyLabel(ds, tk)}</div>
       <div class="f2d-cell f2d-cell-cmp"
         data-pred="${basePath}/img_${idx}.png"
         data-gt="${gt}/img_${idx}.png">
@@ -3590,7 +3602,7 @@ async function cmpRenderScalar(container) {
   if (revision !== container._revision) return;
   if (!manifest) {
     container.innerHTML = `<div style="padding:20px;color:rgba(255,255,255,0.4);font-size:13px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
-      Per-sample shapes not exported yet — run <code style="background:rgba(255,255,255,0.06);padding:1px 6px;border-radius:1px;">python websites/scripts/convert_pred_scalar_shapes.py</code>
+      The shapes of this dataset could not be loaded. Reload the page to try again.
     </div>`;
     return;
   }
@@ -3660,13 +3672,13 @@ async function cmpRender1DRibbon(container, ds, tk, revision) {
     return;
   }
 
-  const xLbl = isRulTarget(ds, tk) ? 'actual RUL' : `actual (${tk})`;
+  const xLbl = isRulTarget(ds, tk) ? 'actual RUL' : `actual (${getTargetKeyLabel(ds, tk)})`;
   const stA = scalar1DStats(tA.gt, tA.pred), stB = scalar1DStats(tB.gt, tB.pred);
   const fmt = (v) => isFinite(v) ? (Math.abs(v) < 0.01 && v !== 0 ? v.toExponential(2) : v.toFixed(3)) : '—';
 
   container.innerHTML = `
     <div class="glass" style="padding:16px 20px; margin-top:14px;">
-      <div class="section-label section-label-purple" style="margin-bottom:10px;">Predicted vs actual — A/B head-to-head</div>
+      <div class="section-label" style="margin-bottom:10px;">Predicted vs actual — A/B head-to-head</div>
       <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:10px; font-size:12px;">
         <span><span style="color:#38bdf8; font-weight:700;">${nA}</span> <span style="color:var(--text-muted);">R² ${fmt(stA.r2)} · MAE ${fmt(stA.mae)} · N=${sA}</span></span>
         <span><span style="color:#f472b6; font-weight:700;">${nB}</span> <span style="color:var(--text-muted);">R² ${fmt(stB.r2)} · MAE ${fmt(stB.mae)} · N=${sB}</span></span>
@@ -4178,7 +4190,7 @@ window.analysisSetAxis = analysisSetAxis;
 // each tab's primary card so first-time visitors don't have to guess.
 const _METHODOLOGY_COPY = {
   progression:  "Each dot is a model's score; the dashed line is the per-year median. Look for points sitting clearly above the trend — those are punching above the field.",
-  frontier:     "Top-left is the sweet spot: small parameters with strong metrics. Models on the amber Pareto curve are non-dominated; the amber tint below the curve marks the dominated region (you could do better with the same parameter budget).",
+  frontier:     "Top-left is the sweet spot: small parameters with strong metrics. No smaller model beats a model on the amber line. A model in the tinted region is beaten by one of the same size or smaller.",
   trajectory:   "Each line shows how one model's metric scales with training-set size. Slope is data efficiency; the gap between cyan and pink shows which model benefits more from more data.",
   qualitative:  "Side-by-side renders of the same sample. Use the arrows to step through samples and spot consistent failure modes.",
   disagreement: "Top samples ranked by |err A − err B|. The 'Both wrong' cluster reveals genuinely hard inputs; 'Both right' reveals overlapping competence.",
@@ -4293,7 +4305,7 @@ function _analysisEmptyState(title, body, sketch, actions) {
   }
   return `<div class="glass" style="padding:22px 26px; margin-top:14px; display:flex; gap:24px; align-items:center; flex-wrap:wrap;">
     <div style="flex: 1; min-width: 260px;">
-      <div class="section-label section-label-purple" style="margin-bottom:10px;">${title}</div>
+      <div class="section-label" style="margin-bottom:10px;">${title}</div>
       <div style="font-size:14px; color:rgba(255,255,255,0.65); line-height:1.7; max-width:560px;">${body}</div>
       ${_analysisEmptyActions(actions)}
     </div>
@@ -4558,7 +4570,7 @@ function analysisRenderTrajectory() {
   let html = `
     <div class="glass" style="padding:16px 20px; margin-top:14px; margin-bottom:12px;">
       <div class="flex justify-between items-center" style="margin-bottom:10px;">
-        <div class="section-label section-label-purple">Trajectory — Metric vs Data Size</div>
+        <div class="section-label">Trajectory — Metric vs Data Size</div>
         <div style="font-size:12px; color:var(--text-muted);">N = ${sizeOrder.join(', ')}</div>
       </div>
       ${_methodologyHTML('trajectory')}
@@ -4689,9 +4701,9 @@ async function analysisRenderDistribution() {
       loadScalarPredJson(mb, +rowB['Data Size'], assetDs),
     ]);
     if (signal && signal.aborted) return;
-    if (!jsonA || !jsonB) { renderError(c, `Per-sample predictions not found for ${assetDs} (N=${+rowA['Data Size']}/${+rowB['Data Size']}).`, () => analysisRenderDistribution()); return; }
+    if (!jsonA || !jsonB) { renderError(c, 'The predictions of one of these runs could not be loaded.', () => analysisRenderDistribution()); return; }
     const tA = jsonA.targets[tkKey], tB = jsonB.targets[tkKey];
-    if (!tA || !tB) { renderError(c, `Target "${tkKey}" not found in one of the JSONs.`); return; }
+    if (!tA || !tB) { renderError(c, `One of these runs has no predictions for ${componentLabel(tkKey)}.`); return; }
 
     const errA = tA.gt.map((g,i) => g - tA.pred[i]);
     const errB = tB.gt.map((g,i) => g - tB.pred[i]);
@@ -4759,9 +4771,9 @@ async function analysisRenderDistribution() {
     // visual weight) so Distribution feels like a primary analysis, not a
     // footer.
     c.innerHTML = `<div class="glass" style="padding:18px 22px; margin-top:14px;">
-      <div class="section-label section-label-purple" style="margin-bottom:10px; font-size:13px;">Distribution — Residual Analysis</div>
+      <div class="section-label" style="margin-bottom:10px; font-size:13px;">Distribution — Residual Analysis</div>
       ${_methodologyHTML('distribution')}
-      <div style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${componentLabel(tkKey)}</strong> (${ds}, N=${+rowA['Data Size']}/${+rowB['Data Size']})</div>
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${componentLabel(tkKey)}</strong> (${displayDataset(ds)}, N=${+rowA['Data Size']}/${+rowB['Data Size']})</div>
 
       <!-- A/B headline cards — Distribution's loudest element. bias is the
            focal number, with MAE/RMSE/R² and outlier share spelled out
@@ -4871,7 +4883,7 @@ async function analysisRenderDistribution() {
         },
       }}));
   } catch (e) {
-    renderError(c, e.message || String(e), () => analysisRenderDistribution());
+    renderError(c, e, () => analysisRenderDistribution());
   }
 }
 
@@ -4922,9 +4934,9 @@ async function analysisRenderDisagreement() {
       loadScalarPredJson(mb, +rowB['Data Size'], assetDs),
     ]);
     if (signal && signal.aborted) return;
-    if (!jsonA || !jsonB) { renderError(c, `Per-sample predictions not found for ${assetDs} (N=${+rowA['Data Size']}/${+rowB['Data Size']}).`, () => analysisRenderDisagreement()); return; }
+    if (!jsonA || !jsonB) { renderError(c, 'The predictions of one of these runs could not be loaded.', () => analysisRenderDisagreement()); return; }
     const tA = jsonA.targets[tkKey], tB = jsonB.targets[tkKey];
-    if (!tA || !tB) { renderError(c, `Target "${tkKey}" not found.`); return; }
+    if (!tA || !tB) { renderError(c, `One of these runs has no predictions for ${componentLabel(tkKey)}.`); return; }
     const N = Math.min(tA.gt.length, tB.gt.length);
     const samples = Array.from({length: N}, (_, i) => {
       const errA = Math.abs(tA.gt[i] - tA.pred[i]);
@@ -4973,17 +4985,17 @@ async function analysisRenderDisagreement() {
     }
 
     c.innerHTML = `<div class="glass" style="padding:16px 20px; margin-top:14px;">
-      <div class="section-label section-label-purple" style="margin-bottom:8px;">Disagreement — sample-level</div>
+      <div class="section-label" style="margin-bottom:8px;">Disagreement — sample-level</div>
       ${_methodologyHTML('disagreement')}
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">
-        ${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${componentLabel(tkKey)}</strong> (${ds}, N=${N} samples)
+        ${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${componentLabel(tkKey)}</strong> (${displayDataset(ds)}, ${N} samples)
       </div>
       ${table('Top 10 — largest |err A − err B|', topK, '#fbbf24')}
       ${table('Both wrong — both errors above median + MAD', bothWrong, '#f87171')}
       ${table('Both right — both errors below median − MAD', bothRight, '#34d399')}
     </div>`;
   } catch (e) {
-    renderError(c, e.message || String(e), () => analysisRenderDisagreement());
+    renderError(c, e, () => analysisRenderDisagreement());
   }
 }
 
@@ -5013,7 +5025,7 @@ async function _analysisRenderDistributionField(c) {
     const maesA = samplesA.filter(Number.isFinite);
     const maesB = samplesB.filter(Number.isFinite);
     if (maesA.length < 2 || maesB.length < 2) {
-      renderError(c, 'Could not decode enough GT/pred PNG pairs (network or path mismatch).');
+      renderError(c, 'The images of one of these runs could not be loaded.');
       return;
     }
     const all = [...maesA, ...maesB];
@@ -5028,10 +5040,10 @@ async function _analysisRenderDistributionField(c) {
     const meanB = maesB.reduce((s,x)=>s+x,0)/maesB.length;
 
     c.innerHTML = `<div class="glass" style="padding:16px 20px; margin-top:14px;">
-      <div class="section-label section-label-purple" style="margin-bottom:10px;">Distribution — 2D Field per-sample MAE</div>
+      <div class="section-label" style="margin-bottom:10px;">Distribution — 2D Field per-sample MAE</div>
       ${_methodologyHTML('distribution')}
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
-        ${displayModelName(ma)} (mean MAE ${meanA.toFixed(3)}) vs ${displayModelName(mb)} (mean MAE ${meanB.toFixed(3)}) on <strong>${tk}</strong> · ${ds} · ${maesA.length}/${maesB.length} samples decoded
+        ${displayModelName(ma)} (mean MAE ${meanA.toFixed(3)}) vs ${displayModelName(mb)} (mean MAE ${meanB.toFixed(3)}) on <strong>${getTargetKeyLabel(ds, tk)}</strong> (${displayDataset(ds)}, ${maesA.length === maesB.length ? maesA.length : maesA.length + ' and ' + maesB.length} samples)
       </div>
       <div style="height:300px;"><canvas id="dist-field-hist"></canvas></div>
       <div style="margin-top:10px; font-size:12px; color:var(--text-muted);">MAE = mean(|gt − pred|) over grayscale-normalised pixels (0–1).</div>
@@ -5050,7 +5062,7 @@ async function _analysisRenderDistributionField(c) {
       },
     })];
   } catch (e) {
-    renderError(c, e.message || String(e), () => _analysisRenderDistributionField(c));
+    renderError(c, e, () => _analysisRenderDistributionField(c));
   }
 }
 
@@ -5081,7 +5093,7 @@ async function _analysisRenderDisagreementField(c) {
       idx, errA, errB: maesB[idx], diff: Math.abs(errA - maesB[idx]),
     })).filter(s => Number.isFinite(s.errA) && Number.isFinite(s.errB));
     const N = samples.length;
-    if (N < 2) { renderError(c, 'Could not decode enough GT/pred PNG pairs.'); return; }
+    if (N < 2) { renderError(c, 'The images of one of these runs could not be loaded.'); return; }
     function median(a){ const s=[...a].sort((x,y)=>x-y); return s[Math.floor(s.length/2)] || 0; }
     const medA = median(samples.map(s=>s.errA)), medB = median(samples.map(s=>s.errB));
     const madA = median(samples.map(s=>Math.abs(s.errA - medA)));
@@ -5115,17 +5127,17 @@ async function _analysisRenderDisagreementField(c) {
     }
 
     c.innerHTML = `<div class="glass" style="padding:16px 20px; margin-top:14px;">
-      <div class="section-label section-label-purple" style="margin-bottom:8px;">Disagreement — 2D Field per-sample MAE</div>
+      <div class="section-label" style="margin-bottom:8px;">Disagreement — 2D Field per-sample MAE</div>
       ${_methodologyHTML('disagreement')}
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">
-        ${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${tk}</strong> (${ds}, ${N} paired samples decoded)
+        ${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${getTargetKeyLabel(ds, tk)}</strong> (${displayDataset(ds)}, ${N} paired samples)
       </div>
       ${table('Top 10 — largest |MAE_A − MAE_B|', topK, '#fbbf24')}
       ${table('Both wrong — both MAEs above median + MAD', bothWrong, '#f87171')}
       ${table('Both right — both MAEs below median − MAD', bothRight, '#34d399')}
     </div>`;
   } catch (e) {
-    renderError(c, e.message || String(e), () => _analysisRenderDisagreementField(c));
+    renderError(c, e, () => _analysisRenderDisagreementField(c));
   }
 }
 
@@ -5159,7 +5171,7 @@ async function _analysisRenderDistributionField3D(c) {
     const maeB = (jsonB.samples || {}).mae || [];
     const rmseA = (jsonA.samples || {}).rmse || [];
     const rmseB = (jsonB.samples || {}).rmse || [];
-    if (maeA.length < 2 || maeB.length < 2) { renderError(c, 'Per-sample residual JSON is empty or malformed.'); return; }
+    if (maeA.length < 2 || maeB.length < 2) { renderError(c, 'One of these runs has no per-sample errors.'); return; }
 
     // Histogram — bumped to 40 bins for finer resolution at the larger chart size.
     const all = [...maeA, ...maeB];
@@ -5252,13 +5264,13 @@ async function _analysisRenderDistributionField3D(c) {
     }
 
     c.innerHTML = `<div class="glass" style="padding:18px 22px; margin-top:14px;">
-      <div class="section-label section-label-purple" style="margin-bottom:10px;">Distribution — 3D Field per-sample residuals</div>
+      <div class="section-label" style="margin-bottom:10px;">Distribution — 3D Field per-sample residuals</div>
       ${_methodologyHTML('distribution')}
-      <div style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${tk}</strong> (${ds}, ${jsonA.n_samples}/${jsonB.n_samples} samples). Residuals cover the full target across all components and axes.</div>
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${getTargetKeyLabel(ds, tk)}</strong> (${displayDataset(ds)}, ${jsonA.n_samples === jsonB.n_samples ? jsonA.n_samples : jsonA.n_samples + ' and ' + jsonB.n_samples} samples). Residuals cover the full target across all components and axes.</div>
       <div style="display:flex; flex-direction:column; gap:16px;">
         <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle); border-radius:0; padding:14px 16px;">
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:4px;">
-            <div style="font-size:14px; font-weight:700; color:#fff;">Per-sample MAE histogram <span style="font-weight:500; color:var(--text-muted); font-size:12px;">— residual spread across ${sA.n + sB.n} inference samples (${nBins} bins · dashed = median, dotted = p95)</span></div>
+            <div style="font-size:14px; font-weight:700; color:#fff;">Per-sample MAE histogram <span style="font-weight:500; color:var(--text-muted); font-size:12px;">— ${sA.n === sB.n ? sA.n : sA.n + ' and ' + sB.n} test samples per model (${nBins} bins · dashed = median, dotted = 95th percentile)</span></div>
           </div>
           ${_statChips(displayModelName(ma), sA, '#38bdf8')}
           ${_statChips(displayModelName(mb), sB, '#f472b6')}
@@ -5292,7 +5304,7 @@ async function _analysisRenderDistributionField3D(c) {
         const x = chart.scales.x, y = chart.scales.y;
         if (!x || !y) return;
         const top = y.getPixelForValue(y.max), bot = y.getPixelForValue(y.min);
-        function drawLine(idx, color, dash, label) {
+        function drawLine(idx, color, dash, label, row) {
           const px = x.getPixelForValue(idx);
           if (isNaN(px)) return;
           ctx.save();
@@ -5302,15 +5314,15 @@ async function _analysisRenderDistributionField3D(c) {
           ctx.beginPath(); ctx.moveTo(px, top); ctx.lineTo(px, bot); ctx.stroke();
           ctx.setLineDash([]);
           ctx.fillStyle = color;
-          ctx.font = '600 9px Inter, system-ui, sans-serif';
+          ctx.font = '600 11px Inter, system-ui, sans-serif';
           ctx.textAlign = 'left';
-          ctx.fillText(label, px + 3, top + 10);
+          ctx.fillText(label, px + 4, top + 11 + row * 14);
           ctx.restore();
         }
-        drawLine(refIdxA.med, '#38bdf8', [5,4], 'A med');
-        drawLine(refIdxA.p95, '#38bdf8', [2,3], 'A p95');
-        drawLine(refIdxB.med, '#f472b6', [5,4], 'B med');
-        drawLine(refIdxB.p95, '#f472b6', [2,3], 'B p95');
+        drawLine(refIdxA.med, '#38bdf8', [5,4], 'A median', 0);
+        drawLine(refIdxA.p95, '#38bdf8', [2,3], 'A p95', 0);
+        drawLine(refIdxB.med, '#f472b6', [5,4], 'B median', 1);
+        drawLine(refIdxB.p95, '#f472b6', [2,3], 'B p95', 1);
       },
     };
     window._distCharts.push(new Chart(document.getElementById('dist3df-hist'), {
@@ -5358,10 +5370,10 @@ async function _analysisRenderDistributionField3D(c) {
   } catch (e) {
     if (/404/.test(String(e.message || e))) {
       c.innerHTML = _analysisEmptyState('Distribution',
-        `3D Field per-sample residuals haven't been generated yet for this <strong>${ds} · ${tk}</strong>. The viewer is wired up — Step B needs to be re-run for the 3D field models so the <code style="background:rgba(255,255,255,0.05); padding:1px 5px; border-radius:1px;">per_sample_residuals.json</code> files are exported. Once that lands and <code style="background:rgba(255,255,255,0.05); padding:1px 5px; border-radius:1px;">copy_csv_data.py</code> publishes them, this view will populate automatically.`);
+        `Per-sample errors are not published for <strong>${getTargetKeyLabel(ds, tk)}</strong> (${displayDataset(ds)}). Mathematical compares the same two models on their mean scores.`);
       return;
     }
-    renderError(c, e.message || String(e), () => _analysisRenderDistributionField3D(c));
+    renderError(c, e, () => _analysisRenderDistributionField3D(c));
   }
 }
 
@@ -5397,7 +5409,7 @@ async function _analysisRenderDisagreementField3D(c) {
     const maeA = (jsonA.samples || {}).mae || [];
     const maeB = (jsonB.samples || {}).mae || [];
     const N = Math.min(maeA.length, maeB.length);
-    if (N < 2) { renderError(c, 'Per-sample residual JSON is empty or malformed.'); return; }
+    if (N < 2) { renderError(c, 'One of these runs has no per-sample errors.'); return; }
 
     const samples = Array.from({length: N}, (_, i) => ({
       idx: i, errA: maeA[i], errB: maeB[i], diff: Math.abs(maeA[i] - maeB[i]),
@@ -5424,7 +5436,7 @@ async function _analysisRenderDisagreementField3D(c) {
             <thead><tr><th>#</th><th class="val-a">MAE A</th><th class="val-b">MAE B</th><th class="val-diff">|Δ MAE|</th><th style="text-align:center;">Win</th></tr></thead>
             <tbody>${list.map(s => `<tr>
               <td class="metric-name">${slots.has(s.idx)
-                ? `<button class="filter-pill" onclick="cmpJumpToSampleInQualitative(${slots.get(s.idx)})" title="Open sample #${s.idx} in Qualitative">#${s.idx} →</button>`
+                ? `<button class="sample-link" onclick="cmpJumpToSampleInQualitative(${slots.get(s.idx)})" title="Open sample #${s.idx} in Qualitative">#${s.idx} →</button>`
                 : `<span title="No paired 3D preview for this sample">#${s.idx}</span>`}</td>
               <td class="val-a">${s.errA.toFixed(4)}</td>
               <td class="val-b">${s.errB.toFixed(4)}</td>
@@ -5437,10 +5449,10 @@ async function _analysisRenderDisagreementField3D(c) {
     }
 
     c.innerHTML = `<div class="glass" style="padding:16px 20px; margin-top:14px;">
-      <div class="section-label section-label-purple" style="margin-bottom:8px;">Disagreement — 3D Field sample-level</div>
+      <div class="section-label" style="margin-bottom:8px;">Disagreement — 3D Field sample-level</div>
       ${_methodologyHTML('disagreement')}
       <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">
-        ${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${tk}</strong> (${ds}, ${N} samples)
+        ${displayModelName(ma)} vs ${displayModelName(mb)} on <strong>${getTargetKeyLabel(ds, tk)}</strong> (${displayDataset(ds)}, ${N} samples).
         Residuals cover all components and axes. Only samples with 3D previews for both models are linked.
       </div>
       ${table('Top 10 — largest |MAE_A − MAE_B|', topK, '#fbbf24')}
@@ -5450,10 +5462,10 @@ async function _analysisRenderDisagreementField3D(c) {
   } catch (e) {
     if (/404/.test(String(e.message || e))) {
       c.innerHTML = _analysisEmptyState('Disagreement',
-        `3D Field per-sample residuals haven't been generated yet for this <strong>${ds} · ${tk}</strong>. The viewer is wired up — Step B needs to be re-run for the 3D field models so the <code style="background:rgba(255,255,255,0.05); padding:1px 5px; border-radius:1px;">per_sample_residuals.json</code> files are exported. Once that lands and <code style="background:rgba(255,255,255,0.05); padding:1px 5px; border-radius:1px;">copy_csv_data.py</code> publishes them, this view will populate automatically.`);
+        `Per-sample errors are not published for <strong>${getTargetKeyLabel(ds, tk)}</strong> (${displayDataset(ds)}). Mathematical compares the same two models on their mean scores.`);
       return;
     }
-    renderError(c, e.message || String(e), () => _analysisRenderDisagreementField3D(c));
+    renderError(c, e, () => _analysisRenderDisagreementField3D(c));
   }
 }
 
@@ -5463,6 +5475,14 @@ async function _analysisRenderDisagreementField3D(c) {
 // current task / dataset / size selection.  Model A and B highlighted in
 // cyan / pink; remaining models grey.  Pareto frontier traced.
 // ════════════════════════════════════════════════════════════════════
+// Models that no other model beats: walking up in size, each one must improve on the best
+// score so far. An equal score from a larger model is dominated.
+function paretoFront(points, higher) {
+  let best = higher ? -Infinity : Infinity;
+  return [...points].sort((a, b) => a.x - b.x || (higher ? b.y - a.y : a.y - b.y))
+    .filter(p => (higher ? p.y > best : p.y < best) && ((best = p.y), true));
+}
+
 async function analysisRenderFrontier() {
   const c = document.getElementById('analysis-frontier-content');
   if (!c) return;
@@ -5598,13 +5618,7 @@ async function analysisRenderFrontier() {
     const pts = rows.map(r => ({
       x: +r['Parameters (M)'], y: _yFor(r, col), model: r['Model Name'],
     })).filter(p => !isNaN(p.x) && !isNaN(p.y) && p.y != null);
-    const sorted = [...pts].sort((a,b) => a.x - b.x);
-    const set = new Set();
-    let best = hb ? -Infinity : Infinity;
-    sorted.forEach(p => {
-      if (hb ? p.y >= best : p.y <= best) { set.add(p.model); best = p.y; }
-    });
-    return set;
+    return new Set(paretoFront(pts, hb).map(p => p.model));
   }
   const paretoByMetric = {};
   metricCols.forEach(col => { paretoByMetric[col] = _paretoModelsFor(col); });
@@ -5619,12 +5633,11 @@ async function analysisRenderFrontier() {
   })).filter(p => !isNaN(p.y) && p.y != null);
 
   const higher = _isHigher(chosen);
-  const sorted = [...points].sort((a,b) => a.x - b.x);
-  const pareto = [];
-  let bestY = higher ? -Infinity : Infinity;
-  sorted.forEach(p => {
-    if (higher ? p.y > bestY : p.y < bestY) { pareto.push({x:p.x, y:p.y}); bestY = p.y; }
-  });
+  const pareto = paretoFront(points, higher).map(p => ({ x: p.x, y: p.y }));
+  // The best score holds until a larger model improves on it, so the frontier is a step line
+  // that ends at the largest model.
+  const frontier = pareto.length
+    ? [...pareto, { x: Math.max(...points.map(p => p.x)), y: pareto[pareto.length - 1].y }] : [];
 
   // ── Params-bin stats strip ───────────────────────────────────────────
   // Log-spaced params buckets give a Progression-style "best at each
@@ -5752,7 +5765,7 @@ async function analysisRenderFrontier() {
   const tableHTML = `
     <div style="margin-top:18px;">
       <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; flex-wrap:wrap; gap:8px;">
-        <div class="section-label" style="color:var(--amber-400);">All Metrics — click any column header to promote</div>
+        <div class="section-label">All Metrics — click any column header to promote</div>
         <div style="font-size:12px; color:var(--text-muted); letter-spacing:0.3px;"><span style="color:#9961FF;">P</span> = on Pareto for that metric · last column = Pareto count across ${metricCols.length} metrics</div>
       </div>
       <div class="data-table-wrapper">
@@ -5783,21 +5796,12 @@ async function analysisRenderFrontier() {
     ? `<div style="font-size:12px; color:var(--text-tertiary); margin:-4px 0 10px; line-height:1.55;">${shortMetricLabel(chosen)} = mean of normalized [<span style="color:#fbbf24;">${categoryMetricsUsed[chosen].map(c => shortMetricLabel(c)).join(', ')}</span>] — each metric min-max scaled to [0,1] within this view (1 = best).</div>`
     : '';
   c.innerHTML = `<div class="glass" style="padding:18px 22px; margin-top:14px;">
-    <div class="section-label section-label-purple" style="margin-bottom:8px;">Frontier — Parameters vs ${shortMetricLabel(chosen)}</div>
+    <div class="section-label" style="margin-bottom:8px;">Frontier — Parameters vs ${shortMetricLabel(chosen)}</div>
     ${_methodologyHTML('frontier')}
     ${_virtualHint}
     ${binStripHTML}
     ${calloutHTML}
     <div style="height:440px;"><canvas id="frontier-chart"></canvas></div>
-    <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--text-muted); align-items:center;">
-      <span style="display:inline-flex; align-items:center; gap:5px;"><span style="display:inline-block; width:20px; height:2px; background:#f59e0b;"></span>Pareto frontier <span style="color:rgba(255,255,255,0.4);">(cumulative best as params grow)</span></span>
-      <span style="opacity:0.5;">·</span>
-      <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:50%; background:#38bdf8; display:inline-block;"></span>Model A</span>
-      <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:50%; background:#f472b6; display:inline-block;"></span>Model B</span>
-      <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:50%; background:#fbbf24; border:1.5px solid rgba(245,158,11,0.95); display:inline-block;"></span>Pareto member</span>
-      <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,0.55); display:inline-block;"></span>Other models</span>
-      <span style="color:rgba(255,255,255,0.4);">· X log-scale · Y up = better</span>
-    </div>
     ${tableHTML}
   </div>`;
 
@@ -5837,7 +5841,7 @@ async function analysisRenderFrontier() {
       const meta = chart.getDatasetMeta(dsIdx);
       if (!meta || !meta.data) return;
       ctx.save();
-      ctx.font = '600 10px Inter, system-ui, sans-serif';
+      ctx.font = '600 12px Inter, system-ui, sans-serif';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = 'rgba(252,211,77,0.92)';
       ctx.shadowColor = 'rgba(0,0,0,0.6)';
@@ -5849,10 +5853,10 @@ async function analysisRenderFrontier() {
         if (isNaN(px) || isNaN(py)) return;
         const txt = displayModelName(p.model);
         const w = ctx.measureText(txt).width;
-        let lx = px + 10;
-        if (lx + w > chart.chartArea.right - 4) lx = px - 10 - w;
+        // Above the point: the frontier runs right and down from it.
+        const lx = Math.min(px + 6, chart.chartArea.right - 4 - w);
         ctx.textAlign = 'left';
-        ctx.fillText(txt, lx, py);
+        ctx.fillText(txt, lx, py - 14);
       });
       ctx.restore();
     },
@@ -5875,7 +5879,7 @@ async function analysisRenderFrontier() {
       // Dominated region fill — same line shape as the frontier, drawn first
       // (behind everything) with `fill: 'start'` so the area between the
       // frontier and the worse-side of the axis is gently tinted.
-      { label: '_paretoFill', data: pareto, type: 'line', borderColor: 'transparent', backgroundColor: 'rgba(245,158,11,0.07)', borderWidth: 0, pointRadius: 0, fill: 'start', showLine: true, cubicInterpolationMode: 'monotone', tension: 0.4, order: 10 },
+      { label: '_paretoFill', data: frontier, type: 'line', borderColor: 'transparent', backgroundColor: 'rgba(245,158,11,0.07)', borderWidth: 0, pointRadius: 0, fill: 'start', showLine: true, stepped: true, order: 10 },
       // Other (dominated) models — bumped from 0.3 → 0.55 alpha and r=4 → 5
       // so they remain legible context instead of fading away.
       { label: 'Other models', data: greyOff, backgroundColor: 'rgba(255,255,255,0.55)', borderColor: 'rgba(255,255,255,0.85)', borderWidth: 0.5, pointRadius: 5, pointHoverRadius: 8, order: 5 },
@@ -5885,13 +5889,13 @@ async function analysisRenderFrontier() {
       // Glow halo under the sharp line — wide & semi-transparent so the
       // sharp line "pops" against dense backgrounds. Sits between A/B and
       // greyOn so A/B's cyan/pink isn't tinted.
-      { label: '_paretoGlow', data: pareto, type: 'line', borderColor: 'rgba(245,158,11,0.28)', backgroundColor: 'transparent', borderWidth: 10, pointRadius: 0, fill: false, showLine: true, cubicInterpolationMode: 'monotone', tension: 0.4, order: 1.5 },
+      { label: '_paretoGlow', data: frontier, type: 'line', borderColor: 'rgba(245,158,11,0.28)', backgroundColor: 'transparent', borderWidth: 8, pointRadius: 0, fill: false, showLine: true, stepped: true, order: 1.5 },
       { label: ma ? displayModelName(ma) : 'Model A', data: aP, backgroundColor: '#38bdf8', pointRadius: 8.5, pointHoverRadius: 11, borderColor: '#fff', borderWidth: 1.8, order: 1 },
       { label: mb ? displayModelName(mb) : 'Model B', data: bP, backgroundColor: '#f472b6', pointRadius: 8.5, pointHoverRadius: 11, borderColor: '#fff', borderWidth: 1.8, order: 1 },
       // Sharp frontier line — drawn LAST (lowest order) so it sits above
       // every dot. The line passes visibly through Pareto-member A/Bs,
       // making frontier membership unambiguous.
-      { label: 'Pareto frontier', data: pareto, type: 'line', borderColor: 'rgba(245,158,11,0.98)', backgroundColor: 'rgba(245,158,11,0.98)', borderWidth: 3.5, pointRadius: 4, pointHoverRadius: 6, fill: false, showLine: true, cubicInterpolationMode: 'monotone', tension: 0.4, order: 0 },
+      { label: 'Pareto frontier', data: frontier, type: 'line', borderColor: 'rgba(245,158,11,0.98)', backgroundColor: 'rgba(245,158,11,0.98)', borderWidth: 2.5, pointRadius: ctx => ctx.dataIndex < pareto.length ? 4 : 0, pointHoverRadius: 6, fill: false, showLine: true, stepped: true, order: 0 },
     ]},
     options: {
       responsive: true, maintainAspectRatio: false,
@@ -5976,7 +5980,7 @@ async function analysisRenderProgression() {
   const signal = _analysisFetchAbort && _analysisFetchAbort.signal;
   let meta;
   try { meta = await loadModelsMeta(); }
-  catch (e) { renderError(c, 'Failed to load models_meta.json: ' + (e.message || e), () => analysisRenderProgression()); return; }
+  catch (e) { renderError(c, e, () => analysisRenderProgression()); return; }
   if (signal && signal.aborted) return;
 
   // Collapse a vector component's per-axis rows (x/y/z) to one component-level
@@ -6152,7 +6156,7 @@ async function analysisRenderProgression() {
   const tableHTML = `
     <div style="margin-top:18px;">
       <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; flex-wrap:wrap; gap:8px;">
-        <div class="section-label" style="color:var(--amber-400);">All Metrics × Year — click a column header to promote</div>
+        <div class="section-label">All Metrics × Year — click a column header to promote</div>
         <div style="font-size:12px; color:var(--text-muted); letter-spacing:0.3px;"><span style="color:#fbbf24;">★</span> = best on that metric · rows sorted by Model → Year (newest first)</div>
       </div>
       <div class="data-table-wrapper">
@@ -6176,7 +6180,7 @@ async function analysisRenderProgression() {
     </div>`;
 
   c.innerHTML = `<div class="glass" style="padding:16px 20px; margin-top:14px;">
-    <div class="section-label section-label-purple" style="margin-bottom:8px;">Progression — ${xAxis === 'year' ? 'Year' : 'Family'} vs ${shortMetricLabel(chosen)}</div>
+    <div class="section-label" style="margin-bottom:8px;">Progression — ${xAxis === 'year' ? 'Year' : 'Family'} vs ${shortMetricLabel(chosen)}</div>
     ${_methodologyHTML('progression')}
     <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
       <span style="font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.6px; font-weight:700;">X-axis</span>

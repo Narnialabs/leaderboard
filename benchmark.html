@@ -33,8 +33,8 @@
 <link rel="preload" href="shared/lib/fonts/D2Coding.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/lib/fonts/pretendard.css">
 <link rel="stylesheet" href="shared/lib/fonts/d2coding.css">
-<link rel="stylesheet" href="shared/style.css">
-<link rel="stylesheet" href="shared/mobile.css">
+<link rel="stylesheet" href="shared/style.css?v=74a02e87">
+<link rel="stylesheet" href="shared/mobile.css?v=0baf47b8">
 <!-- defer: download in parallel during parse, execute after parse (non-render-blocking).
      papaparse is only used inside loadCSV(); chart.js only in post-DOMContentLoaded
      render paths — so neither needs to run before first paint. (Chart.defaults is set
@@ -123,8 +123,10 @@
   /* Resize live panels and unloaded placeholders together across rotation. */
   .lb-pred3d-viewer {
     width:100%; --field-height:min(320px, 26vw);
-    min-height:calc(var(--field-height) + 170px);
+    min-height:calc(var(--field-height) + 169px);
   }
+  /* The buttons are taller for a finger, and the lines below the panels wrap on a narrow phone. */
+  @media (pointer: coarse) { .lb-pred3d-viewer { min-height:calc(var(--field-height) + 185px); } }
   .lb-pred3d-row { display:flex; gap:6px; width:100%; height:var(--field-height); }
   .lb-pred3d-panel { position:relative; flex:1; min-width:0; border-radius:0; overflow:hidden; background:var(--bg-deep); border:1px solid rgba(255,255,255,0.08); }
   .lb-pred3d-panel-label { position:absolute; top:6px; left:8px; z-index:10; font-size:12px; font-weight:700; letter-spacing:0.5px; padding:2px 6px; border-radius:4px; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); }
@@ -138,9 +140,10 @@
   .lb-pred3d-chbtn.active { background:rgba(153,97,255,0.25); border-color:rgba(153,97,255,0.5); color:#9961FF; }
   .lb-pred3d-chbtn:hover:not(.active) { background:rgba(255,255,255,0.08); color:#fff; }
   @media (max-width: 768px) {
-    .lb-pred3d-viewer { --field-height:min(720px, 210vw); min-height:calc(var(--field-height) + 220px); }
+    .lb-pred3d-viewer { --field-height:min(720px, 210vw); min-height:calc(var(--field-height) + 245px); }
     .lb-pred3d-row { flex-direction:column; }
   }
+  @media (max-width: 380px) { .lb-pred3d-viewer { min-height:calc(var(--field-height) + 263px); } }
 
   /* Preserve full model names and precision even when many metrics are available. */
   #ranking-table, #metrics-table { table-layout: auto; width: max-content; min-width: 100%; }
@@ -165,6 +168,8 @@
   .compare-check { width:18px; height:18px; margin-right:8px; vertical-align:middle; cursor:pointer; accent-color:var(--purple-400); }
   @media (pointer: coarse) {
     .compare-check, .metric-choices input { width:24px; height:24px; vertical-align:middle; }
+    #compare-selected, #metrics-options summary { padding:8px 0; }
+    #compare-selected { display:inline-block; }
   }
   /* Leave room for a complete metric header alongside the pinned model. */
   @media (max-width: 520px) {
@@ -211,27 +216,31 @@ window.addEventListener('unhandledrejection', function(e) {
 <div class="glow1"></div>
 <div class="glow2"></div>
 
-<script src="shared/nav.js"></script>
+<script src="shared/nav.js?v=eca90d02"></script>
 <script>initNav('benchmark');</script>
-<script src="shared/data-loader.js"></script>
-<script src="shared/viz-common.js"></script>
-<script src="shared/url-state.js"></script>
-<script src="shared/filter-state.js"></script>
-<script src="shared/viewer-controls.js"></script>
-<script src="shared/asset-paths.js"></script>
-<script src="shared/field-manifest.js"></script>
-<script src="shared/field-scale.js"></script>
+<script src="shared/data-loader.js?v=e5c703c9"></script>
+<script src="shared/viz-common.js?v=a2ed065b"></script>
+<script src="shared/url-state.js?v=8015eabd"></script>
+<script src="shared/filter-state.js?v=e912472e"></script>
+<script src="shared/viewer-controls.js?v=570343c4"></script>
+<script src="shared/asset-paths.js?v=ac1fe81d"></script>
+<script src="shared/field-manifest.js?v=343b0340"></script>
+<script src="shared/field-scale.js?v=7a4818e2"></script>
 
 <div class="page-content">
 
 <!-- Page Header -->
 <div style="padding-top:6px; margin-bottom:24px;">
-  <div style="font-size:25px; font-weight:900; color:#fff; letter-spacing:-0.3px;">Benchmark</div>
-  <div style="font-size:14px; color:rgba(255,255,255,0.4); margin-top:4px;">BenchRank-based Model Ranking · Metric Comparison · Inference Visualization</div>
+  <h1 style="font-size:25px; font-weight:900; color:#fff; letter-spacing:-0.3px;">Benchmark</h1>
+  <div style="font-size:14px; color:var(--text-tertiary); margin-top:4px;">BenchRank-based Model Ranking · Metric Comparison · Inference Visualization</div>
 </div>
 
 <!-- ═══ FILTERS (unified single box) ═══ -->
-<div class="glass lb-filters" style="padding:16px 20px; margin-bottom:8px;">
+<div class="glass lb-filters collapsible" id="filters" style="padding:16px 20px; margin-bottom:8px;">
+  <!-- On a phone the filters fold behind this line, so the ranking is on the first screen. -->
+  <button type="button" class="filters-toggle" aria-expanded="false" aria-controls="filters" onclick="toggleFilters(this)">
+    <span id="filters-summary"></span><span class="filters-action">Change</span>
+  </button>
 
   <!-- Level 1: choose the input dimension, then the task and output. -->
   <div class="lb-filter-row" style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
@@ -285,7 +294,7 @@ window.addEventListener('unhandledrejection', function(e) {
 <!-- ═══ 1. BENCHRANK RANKINGS (Most Important) ═══ -->
 <div class="glass" style="padding:16px 20px; margin-bottom:16px; display:none;" id="ranking-section">
   <div class="flex justify-between items-center" style="margin-bottom:12px;">
-    <div class="section-label" style="color:var(--amber-400);">BenchRank — Model Rankings</div>
+    <div class="section-label">BenchRank — Model Rankings</div>
     <div class="flex gap-8 items-center">
       <div id="ranking-info" style="font-size:12px; color:var(--text-muted);"></div>
       <a id="compare-selected" aria-disabled="true">Select 2 to compare</a>
@@ -309,14 +318,14 @@ window.addEventListener('unhandledrejection', function(e) {
 <div class="flex gap-16" style="margin-bottom:16px; display:none;" id="chart-section">
   <!-- Metric Weights -->
   <div class="glass flex-1" style="padding:16px 20px;">
-    <div class="section-label section-label-purple" style="margin-bottom:12px;">Metric Weights (Influence)</div>
+    <div class="section-label" style="margin-bottom:12px;">Metric Weights (Influence)</div>
     <div class="chart-container" style="height:320px;">
       <canvas id="weights-chart"></canvas>
     </div>
   </div>
   <!-- Radar -->
   <div class="glass flex-1" style="padding:16px 20px;">
-    <div class="section-label section-label-purple" style="margin-bottom:12px;">Model Comparison (Radar)</div>
+    <div class="section-label" style="margin-bottom:12px;">Model Comparison (Radar)</div>
     <div class="chart-container" style="height:320px;">
       <canvas id="radar-chart"></canvas>
     </div>
@@ -326,7 +335,7 @@ window.addEventListener('unhandledrejection', function(e) {
 <!-- ═══ 3. SUMMARY METRICS TABLE ═══ -->
 <div class="glass" style="padding:16px 20px; margin-bottom:16px; display:none;" id="metrics-section">
   <div class="flex justify-between items-center" style="margin-bottom:12px;">
-    <div class="section-label section-label-purple" id="metrics-section-label">Summary Metrics</div>
+    <div class="section-label" id="metrics-section-label">Summary Metrics</div>
     <div id="metrics-info" style="font-size:12px; color:var(--text-muted);"></div>
   </div>
   <details id="metrics-options">
@@ -358,13 +367,13 @@ window.addEventListener('unhandledrejection', function(e) {
 
 <!-- ═══ 5. BENCHRANK DETAILS (Collapsible) ═══ -->
 <div class="glass" style="margin-bottom:16px; display:none;" id="details-section">
-  <div class="collapsible-header" onclick="toggleDetails()">
-    <div class="section-label section-label-purple">BenchRank Details — Full Breakdown</div>
+  <button type="button" class="collapsible-header" id="details-header" aria-expanded="false" aria-controls="details-body" onclick="toggleDetails()">
+    <span class="section-label">BenchRank Details — Full Breakdown</span>
     <span class="collapsible-toggle" id="details-toggle">
       <span class="collapsible-toggle-label">Show</span>
       <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
     </span>
-  </div>
+  </button>
   <div class="collapsible-body" id="details-body">
     <div class="data-table-wrapper">
       <table class="data-table" id="details-table">
@@ -589,7 +598,7 @@ async function loadAllData() {
     if (!isCurrent()) return;
     console.error('Failed to load data:', err);
     document.getElementById('loading-indicator').innerHTML =
-      `<div style="color:var(--red-400);">Failed to load data. Run: <code style="background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">python -m http.server 8080</code> from LEADERBOARD root</div>`;
+      `<div style="color:var(--red-400);">The rankings could not be loaded. Reload the page to try again.</div>`;
   }
 }
 
@@ -896,6 +905,11 @@ function setAxis(a, btn) {
 // filter state overwrite the table.  Bump on entry, verify after the async
 // fetch, bail out if the token moved.
 let _applyFiltersToken = 0;
+function filterSummary() {
+  const task = state.task === 'generation' ? 'generation' : state.outputType;
+  return `${state.dim.toUpperCase()} ${task} · ${boardScopeLabel()} · ${getSizeCode()}`;
+}
+
 async function applyFilters(prefetched = null) {
   if (summaryCategory !== getCategory()) return;
   const myToken = ++_applyFiltersToken;
@@ -923,6 +937,7 @@ async function applyFilters(prefetched = null) {
     }
   }
   filteredSummary = filterSummaryData(allSummaryData, filters);
+  document.getElementById('filters-summary').textContent = filterSummary();
 
   // Load BenchRank leaderboard + metrics CSV (per-size, per-dataset, per-targetkey when available).
   // First-load fast path: loadAllData may have started these fetches in parallel
@@ -1606,7 +1621,6 @@ function renderVisualSection(data, rankOrder) {
   const resultLabel = state.task === 'prediction' ? 'Predicted Results' : 'Generated Results';
   const labelEl = document.getElementById('visual-section-label');
   labelEl.textContent = `${resultLabel} — ${boardScopeLabel()}`;
-  labelEl.style.color = state.task === 'prediction' ? '#38bdf8' : '#22c55e';
 
   const container = document.getElementById('visual-content');
   if (state.dim === '1d') {
@@ -1745,13 +1759,18 @@ function render3DGenAllModels(container, data, rankOrder) {
   const dataSize = Math.round(data[0]['Data Size']);
   const sampleCount = state.sampleCount;
 
-  let html = '';
+  // One line for the whole gallery instead of one below every viewer.
+  let html = ViewerControls.hint();
 
   // All viewers use the same height regardless of sample count. On mobile each
   // sample is one full-width viewer (see widthPct below), so it gets a taller
   // box (300 vs the old side-by-side 200) to avoid a wide, letterboxed canvas.
   const isMobileGen = window.matchMedia('(max-width: 768px)').matches;
   const viewerHeight = isMobileGen ? 300 : 360;
+  // Reserve the mounted height (view buttons, canvas, sample bar), so the page does not
+  // move. The buttons wrap with the width, so --tools is measured once the rows are in place.
+  const fingers = window.matchMedia('(pointer: coarse)').matches;
+  const reservedHeight = `calc(var(--tools) + ${viewerHeight + (fingers ? 49 : 41)}px)`;
 
   // Per-model: list of viewers (1, 4, or 8 samples) — same size, stacked vertically
   models.forEach(model => {
@@ -1776,7 +1795,7 @@ function render3DGenAllModels(container, data, rankOrder) {
         // Desktop: 2-up when sampleCount ≤ 2, else 4-up.
         const widthPct = isMobileGen ? '100%' : (sampleCount <= 2 ? `calc(50% - 6px)` : 'calc(25% - 6px)');
         const widthStyle = `width:${widthPct}; min-width:${widthPct};`;
-        html += `<div id="${viewerId}" class="lb-pc-viewer" data-model="${model}" data-size="${dataSize}" data-dataset="${ds}" data-sample="${s}" data-viewer-height="${viewerHeight}" data-sync-group="${syncGroup}" style="${widthStyle} min-height:${viewerHeight + (sampleCount > 1 ? 43 : 110)}px;">
+        html += `<div id="${viewerId}" class="lb-pc-viewer" data-model="${model}" data-size="${dataSize}" data-dataset="${ds}" data-sample="${s}" data-viewer-height="${viewerHeight}" data-sync-group="${syncGroup}" style="${widthStyle} min-height:${reservedHeight};">
           <div style="text-align:center; padding:20px; color:rgba(255,255,255,0.3); font-size:13px;">Sample ${s}</div>
         </div>`;
       }
@@ -1786,6 +1805,8 @@ function render3DGenAllModels(container, data, rankOrder) {
   });
 
   container.innerHTML = html;
+  const first = container.querySelector('.lb-pc-viewer');
+  if (first) container.style.setProperty('--tools', ViewerControls.toolbarHeight(first) + 'px');
 
   // Lazy-init: only initialize viewers when they enter the viewport
   if (window._lbPcObserver) window._lbPcObserver.disconnect();
@@ -2044,7 +2065,7 @@ function renderScalarPredictionAllModels(container, data, rankOrder) {
   // Visual scalar assets (pred JSON + _shapes manifest) publish per dataset. DeepWheel has
   // two analyses under one umbrella (…_mass / …_modal), so its assets live under the STRIPPED
   // umbrella name (deepwheel_{2,3}d_1d) and the summary's mass/modal token must be stripped to
-  // resolve the gallery path (else every fetch 404s → the "Per-sample shapes not exported yet"
+  // resolve the gallery path (else every fetch 404s → the "could not be loaded"
   // placeholder). DeepJEB scalar is a single COUPLED dataset published under its FULL name
   // (deepjeb_{2,3}d_1d_structural) — so strip ONLY mass|modal here; do NOT add `structural`
   // (stripping it would 404 the whole DeepJEB scalar gallery). 1D-only tokens (strength/
@@ -2238,7 +2259,7 @@ async function lbInitScalarGallery() {
   if (!manifest) {
     const body = document.getElementById('sp-gallery-body');
     if (body) body.innerHTML = `<div style="padding:14px;color:rgba(255,255,255,0.4);font-size:12px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
-      Per-sample shapes not exported yet — run <code>python websites/scripts/convert_pred_scalar_shapes.py</code>
+      The shapes of this dataset could not be loaded. Reload the page to try again.
     </div>`;
     return;
   }
@@ -2464,10 +2485,10 @@ function drawScalarTargetChart(chartEl, payload, tk, rowKey) {
       },
       scales: {
         x: { title: { display: false }, min: lineMin, max: lineMax,
-             ticks: { color: 'rgba(255,255,255,0.4)', maxTicksLimit: 4, font: { size: 8 } },
+             ticks: { color: 'rgba(255,255,255,0.4)', maxTicksLimit: 4, font: { size: 11 } },
              grid: { color: 'rgba(255,255,255,0.05)' } },
         y: { title: { display: false }, min: lineMin, max: lineMax,
-             ticks: { color: 'rgba(255,255,255,0.4)', maxTicksLimit: 4, font: { size: 8 } },
+             ticks: { color: 'rgba(255,255,255,0.4)', maxTicksLimit: 4, font: { size: 11 } },
              grid: { color: 'rgba(255,255,255,0.05)' } },
       },
     },
@@ -2693,7 +2714,6 @@ async function readFieldTile(path) {
 
 function render3DEvalAllModels(container, data, rankOrder) {
   cleanupAllViewers();
-  ensureEval3DManifestData();  // Share the availability index and ranges across rows.
   const models = sortModelsByRank([...new Set(data.map(r => r['Model Name']))], rankOrder || {});
   const dataset = state.dataset;
   // The summary Target Key (coupled label) and Component (axis-free quantity)
@@ -2784,14 +2804,10 @@ function render3DEvalAllModels(container, data, rankOrder) {
     html += `</div></div>`;
   });
 
-  if (!html) {
-    html = `<div style="text-align:center; padding:30px; color:var(--text-muted);">
-      No data for current selection.
-      Run <code>python scripts/convert_pred_pointcloud.py</code> to generate .bin files.
+  container.innerHTML = html ? ViewerControls.hint(true) + html
+    : `<div style="text-align:center; padding:30px; color:var(--text-muted);">
+      No predictions are published for this selection.
     </div>`;
-  }
-
-  container.innerHTML = html;
 
   // Lazy-init pred viewers via IntersectionObserver with pause/resume
   if (window._lbEvalObserver) window._lbEvalObserver.disconnect();
@@ -2869,6 +2885,15 @@ function render3DEvalAllModels(container, data, rankOrder) {
   container.querySelectorAll('.lb-pred3d-viewer').forEach(el => {
     window._lbEvalObserver.observe(el);
   });
+
+  // The shared index is about 1 MB. Fetch it as the gallery approaches, not with the ranking.
+  window._lbManifestObserver?.disconnect();
+  window._lbManifestObserver = new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    ensureEval3DManifestData();
+  }, { rootMargin: '600px 0px' });
+  window._lbManifestObserver.observe(container);
 }
 
 // ══════════════════════════════════════════
@@ -2880,6 +2905,7 @@ function toggleDetails() {
   detailsExpanded = !detailsExpanded;
   const body = document.querySelector('#details-section .collapsible-body');
   body.classList.toggle('expanded', detailsExpanded);
+  document.getElementById('details-header').setAttribute('aria-expanded', String(detailsExpanded));
   const t = document.getElementById('details-toggle');
   t.classList.toggle('is-open', detailsExpanded);
   t.querySelector('.collapsible-toggle-label').textContent = detailsExpanded ? 'Hide' : 'Show';
@@ -3234,7 +3260,6 @@ function createMiniViewer(canvasContainer, id, syncGroup) {
   controls.maxDistance = 8;
   ViewerControls.touch(renderer.domElement);
   controls.addEventListener('start', () => {
-    vState.setSpinning(false);
     // Mark THIS viewer as the active drag source — only the source propagates
     // its camera to peers (see the 'change' listener). Peers merely freeze.
     vState._isDragSource = true;
@@ -3272,6 +3297,7 @@ function createMiniViewer(canvasContainer, id, syncGroup) {
     }
   };
   viewers.set(id, vState);
+  ViewerControls.stopOnDrag(controls, () => vState.spinning, vState.setSpinning);
 
   // Zoom activation: enable zoom only after user clicks on canvas
   const wrapEl = renderer.domElement.closest('.lb-pc-wrap');
@@ -3405,7 +3431,6 @@ window.initLeaderboardPCViewer = async function(el, model, size, dataset, sample
   totalSamples = totalSamples || 1;
   const id = el.id;
   const NUM_SAMPLES = 12;
-  const isCompact = totalSamples > 1;
 
   el._viewerGen = (el._viewerGen || 0) + 1;
   const gen = el._viewerGen;
@@ -3423,9 +3448,6 @@ window.initLeaderboardPCViewer = async function(el, model, size, dataset, sample
       <span>Sample ${sampleIdx}</span>
       <button type="button" class="spin-toggle">Rotate</button>
     </div>
-    ${isCompact ? '' : `<div class="viewer-hint">
-      Drag to rotate · Click then scroll to zoom · Right-drag to pan
-    </div>`}
   `;
 
   const canvasWrap = document.getElementById(`${id}-canvas`);
@@ -3466,8 +3488,7 @@ window.initLeaderboardPCViewer = async function(el, model, size, dataset, sample
       if (loadingEl) {
         loadingEl.style.display = 'flex';
         loadingEl.innerHTML = `<div style="text-align:center;">
-          <div style="color:var(--text-tertiary); margin-bottom:6px; font-size:12px;">Sample ${idx} N/A</div>
-          ${isCompact ? '' : `<div style="font-size:10px; color:rgba(255,255,255,0.2);">Run <code style="background:rgba(255,255,255,0.05); padding:1px 4px; border-radius:1px;">python scripts/convert_gen_pointcloud.py</code></div>`}
+          <div style="color:var(--text-tertiary); font-size:12px;">Sample ${idx} is not available</div>
         </div>`;
       }
     }
@@ -3622,11 +3643,7 @@ function setEvalPanelCloud(panel, positions, fieldValues, vmin, vmax, isDrivAerN
     rEff = (Math.sqrt(s2/npv) || r);
     volC = new THREE.Vector3(mx, my, mz);
   }
-  // Point size scales with the effective radius (else tiny/dense clouds become
-  // overlapping blobs). Floor 0.0002 keeps the proportional rEff*0.012 down to
-  // DrivAerML's tiny-scale surface (~0.02 box) so points stay ~1.2%-of-radius like
-  // every other dataset. Still a min-visibility net.
-  const ptSize = (isDrivAerNet && !isBodyPressure) ? 0.018 : Math.max(rEff * 0.012, 0.0002);
+  const ptSize = (isDrivAerNet && !isBodyPressure) ? 0.018 : ViewerControls.pointSize(rEff, isVolume);
   panel.points = new THREE.Points(geometry, new THREE.PointsMaterial({
     size: ptSize,
     vertexColors: true, sizeAttenuation: true, transparent: true, opacity: 0.85,
@@ -3708,15 +3725,15 @@ window.initLeaderboardPredViewer = async function(el) {
         </div>
       </div>
       <div class="lb-pred3d-bar">
-        <span>${currentTK} · ${currentChs[currentChIdx]} · Sample ${currentSample}</span>
+        <span>${panelLabel(currentDS, currentTK, currentChs[currentChIdx])} · Sample ${currentSample}</span>
         <button class="spin-toggle" type="button">Rotate</button>
         <div class="field-legend"></div>
       </div>
     </div>
-    <div class="viewer-hint">
-      Drag to rotate (synced) · Click then scroll to zoom · Right-drag to pan
-    </div>
   `;
+
+  // Fill the legend now, so its lines do not appear later and push the page down.
+  ViewerControls.legend(el.querySelector('.field-legend'), NaN, NaN, NaN, true);
 
   // Create 3 panels
   const gtWrap = document.getElementById(`${id}-gt`);
@@ -3795,7 +3812,8 @@ window.initLeaderboardPredViewer = async function(el) {
     // is paused (evalSpinning=false), so without this guard each panel's damping
     // 'change' would copy its pose over the drag source and the triptych desyncs.
     panel.controls.addEventListener('change', () => { if (idx === _dragSrcIdx) syncFrom(idx); });
-    panel.controls.addEventListener('start', () => { _dragSrcIdx = idx; spin(false); });
+    panel.controls.addEventListener('start', () => { _dragSrcIdx = idx; });
+    ViewerControls.stopOnDrag(panel.controls, () => evalSpinning, spin);
     panel.controls.addEventListener('end', () => { _dragSrcIdx = -1; });
     // Zoom activation: click on any panel enables zoom on all panels
     panel.renderer.domElement.addEventListener('pointerdown', () => {
@@ -3811,11 +3829,7 @@ window.initLeaderboardPredViewer = async function(el) {
   const ro = new ResizeObserver(() => {
     panels.forEach(p => {
       const rect = p.container.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        p.renderer.setSize(rect.width, rect.height);
-        p.camera.aspect = rect.width / rect.height;
-        p.camera.updateProjectionMatrix();
-      }
+      if (rect.width > 0 && rect.height > 0) ViewerControls.resize(p, rect.width, rect.height);
     });
   });
   ro.observe(gtWrap);
@@ -3916,12 +3930,7 @@ window.initLeaderboardPredViewer = async function(el) {
       panels.forEach(p => {
         const ld = p.container.querySelector('.lb-pred3d-ld');
         if (ld) {
-          ld.innerHTML = `<div style="text-align:center;">
-            <div style="color:var(--text-tertiary); font-size:12px;">Data N/A</div>
-            <div style="font-size:9px; color:rgba(255,255,255,0.2); margin-top:4px;">
-              Run <code style="background:rgba(255,255,255,0.05); padding:1px 4px; border-radius:1px;">convert_pred_pointcloud.py</code>
-            </div>
-          </div>`;
+          ld.innerHTML = '<div style="text-align:center; color:var(--text-tertiary); font-size:12px;">This sample could not be loaded</div>';
         }
       });
     }
@@ -3997,7 +4006,6 @@ window.initLeaderboardScalarShapeViewer = async function(el) {
   let pts = null;
   let animId = null;
   let disposed = false;
-  ViewerControls.touch(renderer.domElement);
   const roll = ViewerControls.thumbnailMotion(el, controls, isDeepWheel);
   function animate() {
     if (disposed) return;

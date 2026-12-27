@@ -14,6 +14,15 @@ function meanMetric(rows, column) {
   return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
 }
 
+// The models with the highest Total Score on one board, in any row order. Scores
+// that agree to the two decimals shown on the site share the lead.
+function sizeLeaders(rows) {
+  const shown = row => Math.round(metricNumber(row['Total Score']) * 100);
+  const scored = rows.filter(row => row.Model && Number.isFinite(shown(row)));
+  const top = Math.max(...scored.map(shown));
+  return scored.filter(row => shown(row) === top).map(row => row.Model);
+}
+
 // Each size contributes one domain-level Quality score, with equal log weight.
 // Missing model scores get the established floor. A missing board suppresses the award.
 function overallChampion(boards) {
