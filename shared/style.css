@@ -21,7 +21,7 @@
   --text-primary: #FFFFFF;
   --text-secondary: rgba(255,255,255,0.82);
   --text-tertiary: #B0B0B0;
-  --text-muted: #949494;
+  --text-muted: #999999;
   /* DESIGN.md industrial accent — thin grid dividers. */
   --grid-line: #2B2B2B;
   --border-subtle: rgba(255,255,255,0.09);
@@ -460,7 +460,7 @@ button.collapsible-header { width:100%; border:0; background: transparent; }
   font-weight: 700;
 }
 .metric-worst {
-  color: rgba(255,255,255,0.25);
+  color: var(--text-muted);
 }
 
 /* ── Chart Container ── */
@@ -567,7 +567,7 @@ button.collapsible-header { width:100%; border:0; background: transparent; }
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1.4px;
-  color: rgba(255,255,255,0.32);
+  color: var(--text-muted);
   padding: 10px 6px 4px;
   margin-top: 8px;
   border-top: 1px solid rgba(255,255,255,0.05);
@@ -861,6 +861,9 @@ button.collapsible-header { width:100%; border:0; background: transparent; }
   opacity: 1;
   transform: translateY(0);
 }
+/* This table can pass a thousand rows, more than the section can grow to. */
+#details-body .data-table-wrapper { max-height: 70vh; }
+#details-body thead { position: sticky; top: 0; z-index: 1; background: var(--bg-secondary); }
 
 /* ── Score highlight ── */
 .score-highlight {
@@ -1027,7 +1030,7 @@ button.collapsible-header { width:100%; border:0; background: transparent; }
   gap: 10px; font-size: 12px; color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
-.sp-target-stats .sp-stat-name { color: rgba(255,255,255,0.4); margin-right: 3px; }
+.sp-target-stats .sp-stat-name { color: var(--text-muted); margin-right: 3px; }
 .sp-target-stats .sp-r2-val,
 .sp-target-stats .sp-mae-val { color: #fff; font-weight: 700; }
 .sp-metric-chips {
@@ -1107,8 +1110,9 @@ button.collapsible-header { width:100%; border:0; background: transparent; }
 }
 .scalar-tile .scalar-tile-label {
   font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
-  color: rgba(255,255,255,0.45); margin-bottom: 3px;
+  color: var(--text-muted); margin-bottom: 3px;
 }
+.scalar-tile-pred .scalar-tile-label { color: inherit; }
 .scalar-tile .scalar-tile-num {
   font-size: 18px; font-weight: 700;
   font-family: 'D2 coding', D2Coding, 'JetBrains Mono', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums;

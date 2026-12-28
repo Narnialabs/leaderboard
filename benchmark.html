@@ -33,8 +33,8 @@
 <link rel="preload" href="shared/lib/fonts/D2Coding.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/lib/fonts/pretendard.css">
 <link rel="stylesheet" href="shared/lib/fonts/d2coding.css">
-<link rel="stylesheet" href="shared/style.css?v=74a02e87">
-<link rel="stylesheet" href="shared/mobile.css?v=0baf47b8">
+<link rel="stylesheet" href="shared/style.css?v=a2c7603c">
+<link rel="stylesheet" href="shared/mobile.css?v=8780d42a">
 <!-- defer: download in parallel during parse, execute after parse (non-render-blocking).
      papaparse is only used inside loadCSV(); chart.js only in post-DOMContentLoaded
      render paths — so neither needs to run before first paint. (Chart.defaults is set
@@ -216,15 +216,15 @@ window.addEventListener('unhandledrejection', function(e) {
 <div class="glow1"></div>
 <div class="glow2"></div>
 
-<script src="shared/nav.js?v=eca90d02"></script>
+<script src="shared/nav.js?v=fb985beb"></script>
 <script>initNav('benchmark');</script>
-<script src="shared/data-loader.js?v=e5c703c9"></script>
-<script src="shared/viz-common.js?v=a2ed065b"></script>
+<script src="shared/data-loader.js?v=1644679a"></script>
+<script src="shared/viz-common.js?v=0b0945a5"></script>
 <script src="shared/url-state.js?v=8015eabd"></script>
 <script src="shared/filter-state.js?v=e912472e"></script>
-<script src="shared/viewer-controls.js?v=570343c4"></script>
-<script src="shared/asset-paths.js?v=ac1fe81d"></script>
-<script src="shared/field-manifest.js?v=343b0340"></script>
+<script src="shared/viewer-controls.js?v=071d42d5"></script>
+<script src="shared/asset-paths.js?v=505e2de8"></script>
+<script src="shared/field-manifest.js?v=a6bb4392"></script>
 <script src="shared/field-scale.js?v=7a4818e2"></script>
 
 <div class="page-content">
@@ -546,20 +546,37 @@ const beginSummary = latestRequest();
 const beginDetails = latestRequest();
 let summaryCategory = null;
 
+let detailsMessage = '';   // Stands in for the table while there is none.
+
 async function refreshDetails() {
   const isCurrent = beginDetails();
   const cat = getCategory();
   const branch = state.branch;
   allBenchRankDetails = [];
+  detailsMessage = 'Loading the details…';
   renderBenchRankDetails();
+  // The table can pass a thousand rows, so it waits until the section is open.
+  if (!detailsExpanded) return;
   try {
     const data = await loadBenchRankDetails(cat, branch);
     if (!isCurrent()) return;
     allBenchRankDetails = data || [];
-    if (summaryCategory === cat) renderBenchRankDetails();
+    detailsMessage = 'This ranking has no detailed table.';
   } catch (error) {
-    if (isCurrent()) console.warn('BenchRank details unavailable:', error);
+    if (!isCurrent()) return;
+    console.warn('BenchRank details unavailable:', error);
+    detailsMessage = 'The details could not be loaded. Close and open this section to try again.';
   }
+  renderBenchRankDetails();
+}
+
+// The dataset, target and component of the two views that a plain link opens.
+function openingBoard() {
+  if (state.dataScale && state.dataScale !== 'Extra Large') return null;
+  if (state.task === 'generation') return state.umbrella ? null : [null, null, null];
+  const { dim, outputType, umbrella, target, dimension, axis } = state;
+  return [dim, outputType, umbrella, target, dimension, axis].join() === '3d,field,DeepJEB,vertical,stress,'
+    ? ['deepjeb_3d_2d_vertical', 'displacement+stress', 'stress'] : null;
 }
 
 async function loadAllData() {
@@ -570,17 +587,14 @@ async function loadAllData() {
   const cat = getCategory();
   refreshDetails();
 
-  // Only an unfiltered XL generation view uses the category-root board.
-  let prefetched = null;
-  if (_initialLoad && state.task === 'generation' && !state.umbrella && (!state.dataScale || state.dataScale === 'Extra Large')) {
+  // Fetch the board of a first view next to the summary, not after it. loadCSV shares
+  // the request with applyFilters().
+  if (_initialLoad) {
     _initialLoad = false;
-    prefetched = {
-      // cat|size|dataset|targetKey|component|axis|branch — must stay in lock-step
-      // with the cacheKey applyFilters() builds, or the prefetch silently misses.
-      key: `${cat}|XL|||||${state.branch}`,
-      lb: loadLeaderboard(cat, 'XL', null, null, null, state.branch).catch(() => null),
-      mr: loadMetricsRanking(cat, 'XL', null, null, null, state.branch).catch(() => null),
-    };
+    const board = openingBoard();
+    if (board) for (const load of [loadLeaderboard, loadMetricsRanking]) {
+      load(cat, 'XL', ...board, state.branch).catch(() => {});
+    }
   }
 
   try {
@@ -592,7 +606,7 @@ async function loadAllData() {
     renderTaskFilter();
     renderLevel2Filters(opts);
     renderLevel3Filters();
-    await applyFilters(prefetched);
+    await applyFilters();
     prefetchSiblingSummaries();   // warm sibling-category summaries for the next task/output switch
   } catch (err) {
     if (!isCurrent()) return;
@@ -910,7 +924,7 @@ function filterSummary() {
   return `${state.dim.toUpperCase()} ${task} · ${boardScopeLabel()} · ${getSizeCode()}`;
 }
 
-async function applyFilters(prefetched = null) {
+async function applyFilters() {
   if (summaryCategory !== getCategory()) return;
   const myToken = ++_applyFiltersToken;
   const cat = getCategory();
@@ -940,8 +954,6 @@ async function applyFilters(prefetched = null) {
   document.getElementById('filters-summary').textContent = filterSummary();
 
   // Load BenchRank leaderboard + metrics CSV (per-size, per-dataset, per-targetkey when available).
-  // First-load fast path: loadAllData may have started these fetches in parallel
-  // with the summary fetch; reuse them when the resolved filter state still matches.
   // Component is only honored when both dataset and targetKey are pinned, and Axis only
   // when a Component is pinned too (matches Step C's output layout). BenchRank scores each
   // x/y/z channel independently, so a pinned Axis loads its own board; Axis=All keeps the
@@ -954,12 +966,10 @@ async function applyFilters(prefetched = null) {
   }
   const compForPath = (!isAirfransLike(state.dataset) && state.dataset && state.targetKey && hasComponentFilter() && state.dimension) ? state.dimension : '';
   const axisForPath = (compForPath && hasAxisFilter() && state.axis) ? state.axis : '';
-  const cacheKey = `${cat}|${sc}|${pathDataset || ''}|${state.targetKey || ''}|${compForPath}|${axisForPath}|${state.branch}`;
   let leaderboardData = [], metricsData = [];
   try {
-    const usePrefetch = prefetched && prefetched.key === cacheKey;
-    const lbP = usePrefetch ? prefetched.lb : loadLeaderboard(cat, sc, pathDataset, state.targetKey, compForPath || undefined, state.branch, axisForPath || undefined);
-    const mrP = usePrefetch ? prefetched.mr : loadMetricsRanking(cat, sc, pathDataset, state.targetKey, compForPath || undefined, state.branch, axisForPath || undefined);
+    const lbP = loadLeaderboard(cat, sc, pathDataset, state.targetKey, compForPath || undefined, state.branch, axisForPath || undefined);
+    const mrP = loadMetricsRanking(cat, sc, pathDataset, state.targetKey, compForPath || undefined, state.branch, axisForPath || undefined);
     const [lb, mr] = await Promise.all([lbP, mrP]);
     leaderboardData = lb || [];
     metricsData = mr || [];
@@ -1118,7 +1128,7 @@ function getScoreColor(score) {
   if (score >= 80) return '#22c55e';  // green (best)
   if (score >= 60) return '#eab308';  // yellow
   if (score >= 40) return '#f97316';  // orange
-  return '#ef4444';                   // red (worst)
+  return '#f25555';                   // red (worst)
 }
 
 // ══════════════════════════════════════════
@@ -1796,7 +1806,7 @@ function render3DGenAllModels(container, data, rankOrder) {
         const widthPct = isMobileGen ? '100%' : (sampleCount <= 2 ? `calc(50% - 6px)` : 'calc(25% - 6px)');
         const widthStyle = `width:${widthPct}; min-width:${widthPct};`;
         html += `<div id="${viewerId}" class="lb-pc-viewer" data-model="${model}" data-size="${dataSize}" data-dataset="${ds}" data-sample="${s}" data-viewer-height="${viewerHeight}" data-sync-group="${syncGroup}" style="${widthStyle} min-height:${reservedHeight};">
-          <div style="text-align:center; padding:20px; color:rgba(255,255,255,0.3); font-size:13px;">Sample ${s}</div>
+          <div style="text-align:center; padding:20px; color:var(--text-muted); font-size:13px;">Sample ${s}</div>
         </div>`;
       }
 
@@ -2196,7 +2206,7 @@ function lbScalarBuildShapeHTML(dataset, slot, force2D) {
   const is3D = dataset.includes('_3d_');
   if (is3D && !force2D) {
     return `<div class="scalar-shape-3d lb-scalar-shape-3d" data-dataset="${dataset}" data-slot="${slot}">
-      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.25);font-size:10px;">…</div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:10px;">…</div>
     </div>`;
   }
   const idx = String(slot).padStart(2, '0');
@@ -2224,16 +2234,16 @@ function lbScalarBuildCard(slot, dataset, gtVal, predVal, range, accentColor, fo
     <div class="scalar-card-info">
       <div class="scalar-card-header">
         <span class="scalar-card-slot">#${slot}</span>
-        <span class="scalar-card-delta" style="color:${okPred ? errColor : 'rgba(255,255,255,0.4)'};">${deltaDisplay}</span>
+        <span class="scalar-card-delta" style="color:${okPred ? errColor : 'var(--text-muted)'};">${deltaDisplay}</span>
       </div>
       <div class="scalar-card-values">
         <div class="scalar-tile scalar-tile-gt">
           <div class="scalar-tile-label">GT</div>
           <div class="scalar-tile-num">${_lbScalarFmt(gtVal)}</div>
         </div>
-        <div class="scalar-tile scalar-tile-pred" style="border-color:${accentColor}55;background:${accentColor}10;">
-          <div class="scalar-tile-label" style="color:${accentColor};">PRED</div>
-          <div class="scalar-tile-num" style="color:${accentColor};">${predDisplay}</div>
+        <div class="scalar-tile scalar-tile-pred" style="border-color:${accentColor}55;background:${accentColor}10;color:color-mix(in srgb, ${accentColor} 85%, white);">
+          <div class="scalar-tile-label">PRED</div>
+          <div class="scalar-tile-num">${predDisplay}</div>
         </div>
       </div>
       <div class="scalar-card-axis">${lbScalarBuildAxisSVG(gtVal, okPred ? predVal : gtVal, lo, hi, accentColor)}</div>
@@ -2258,7 +2268,7 @@ async function lbInitScalarGallery() {
   if (ctx !== window._lbScalarGalleryCtx) return;
   if (!manifest) {
     const body = document.getElementById('sp-gallery-body');
-    if (body) body.innerHTML = `<div style="padding:14px;color:rgba(255,255,255,0.4);font-size:12px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
+    if (body) body.innerHTML = `<div style="padding:14px;color:var(--text-muted);font-size:12px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
       The shapes of this dataset could not be loaded. Reload the page to try again.
     </div>`;
     return;
@@ -2485,10 +2495,10 @@ function drawScalarTargetChart(chartEl, payload, tk, rowKey) {
       },
       scales: {
         x: { title: { display: false }, min: lineMin, max: lineMax,
-             ticks: { color: 'rgba(255,255,255,0.4)', maxTicksLimit: 4, font: { size: 11 } },
+             ticks: { color: '#999999', maxTicksLimit: 4, font: { size: 11 } },
              grid: { color: 'rgba(255,255,255,0.05)' } },
         y: { title: { display: false }, min: lineMin, max: lineMax,
-             ticks: { color: 'rgba(255,255,255,0.4)', maxTicksLimit: 4, font: { size: 11 } },
+             ticks: { color: '#999999', maxTicksLimit: 4, font: { size: 11 } },
              grid: { color: 'rgba(255,255,255,0.05)' } },
       },
     },
@@ -2564,7 +2574,7 @@ function render1DScalarPredictionAllModels(container, data, rankOrder) {
       })
       .catch(() => {
         const l = card.querySelector('.sp-loading');
-        if (l) { l.textContent = 'no data'; l.style.color = 'rgba(255,255,255,0.25)'; }
+        if (l) { l.textContent = 'no data'; l.style.color = 'var(--text-muted)'; }
       });
   });
 }
@@ -2797,7 +2807,7 @@ function render3DEvalAllModels(container, data, rankOrder) {
            data-init-channel="${slot.chIdx}"
            data-sample="${slot.sample}"
            data-all-groups='${JSON.stringify(modelGroups)}'>
-        <div style="text-align:center; padding:30px; color:rgba(255,255,255,0.3); font-size:13px;">Loading 3D Pred Viewer...</div>
+        <div style="text-align:center; padding:30px; color:var(--text-muted); font-size:13px;">Loading 3D Pred Viewer...</div>
       </div>`;
     });
 
@@ -2820,7 +2830,7 @@ function render3DEvalAllModels(container, data, rankOrder) {
       if (!entry.isIntersecting && !el._evalViewer) el._evalInitialized = false;
       if (entry.isIntersecting && !el._evalInitialized) {
         el._evalInitialized = true;
-        el.innerHTML = `<div style="height:var(--field-height); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.4); font-size:12px; border-radius:0; border:1px solid rgba(255,255,255,0.06);">Loading...</div>`;
+        el.innerHTML = `<div style="height:var(--field-height); display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:12px; border-radius:0; border:1px solid rgba(255,255,255,0.06);">Loading...</div>`;
         ensureEval3DManifestData().then(manifest => {
           if (!el._evalVisible || !el.isConnected || el._evalViewer) return;
           if (manifest && !pred3dHasGeom(el.dataset.model, el.dataset.dataset)) {
@@ -2851,7 +2861,7 @@ function render3DEvalAllModels(container, data, rankOrder) {
               if (p.points) { p.points.geometry.dispose(); p.points.material.dispose(); }
               if (p.carMesh) { p.carMesh.geometry.dispose(); p.carMesh.material.dispose(); }
             });
-            el.innerHTML = `<div style="height:var(--field-height); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.4); font-size:12px; border-radius:0; border:1px solid rgba(255,255,255,0.06);">Loading...</div>`;
+            el.innerHTML = `<div style="height:var(--field-height); display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:12px; border-radius:0; border:1px solid rgba(255,255,255,0.06);">Loading...</div>`;
             el._evalViewer = null;
             el._evalInitialized = true;
             window.initLeaderboardPredViewer(el).catch(e => { console.warn('Pred viewer re-init failed:', e); el._evalInitialized = false; });
@@ -2886,14 +2896,7 @@ function render3DEvalAllModels(container, data, rankOrder) {
     window._lbEvalObserver.observe(el);
   });
 
-  // The shared index is about 1 MB. Fetch it as the gallery approaches, not with the ranking.
-  window._lbManifestObserver?.disconnect();
-  window._lbManifestObserver = new IntersectionObserver((entries, observer) => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    ensureEval3DManifestData();
-  }, { rootMargin: '600px 0px' });
-  window._lbManifestObserver.observe(container);
+  ensureEval3DManifestData();
 }
 
 // ══════════════════════════════════════════
@@ -2909,13 +2912,17 @@ function toggleDetails() {
   const t = document.getElementById('details-toggle');
   t.classList.toggle('is-open', detailsExpanded);
   t.querySelector('.collapsible-toggle-label').textContent = detailsExpanded ? 'Hide' : 'Show';
+  if (detailsExpanded && !allBenchRankDetails.length) refreshDetails();
 }
 
 function renderBenchRankDetails() {
-  const section = document.getElementById('details-section');
+  document.getElementById('details-section').style.display = summaryCategory === getCategory() ? 'block' : 'none';
   const data = allBenchRankDetails;
-  if (!data || !data.length) { section.style.display = 'none'; return; }
-  section.style.display = 'block';
+  if (!data.length) {
+    document.getElementById('details-head').innerHTML = '';
+    document.getElementById('details-body-table').innerHTML = `<tr><td>${detailsMessage}</td></tr>`;
+    return;
+  }
 
   // Show simplified columns
   const allHeaders = Object.keys(data[0]);
@@ -3285,8 +3292,9 @@ function createMiniViewer(canvasContainer, id, syncGroup) {
   });
 
   const vState = { scene, camera, renderer, controls, points: null, data: null, colorMode: 'height', animId: null, syncGroup: syncGroup || null,
-    spinning: !ViewerControls.reduced(), spinBase: 0, spinOffset: 0, _dragging: false, _isDragSource: false };
+    spinning: ViewerControls.startsTurning(), spinBase: 0, spinOffset: 0, _dragging: false, _isDragSource: false };
   vState.setSpinning = active => {
+    ViewerControls.choseTurning(active);
     const group = syncGroups.get(vState.syncGroup) || [id];
     for (const key of group) {
       const peer = viewers.get(key);
@@ -3439,7 +3447,7 @@ window.initLeaderboardPCViewer = async function(el, model, size, dataset, sample
   el.innerHTML = `
     <div class="lb-pc-wrap" style="height:${viewerHeight}px;">
       <div id="${id}-canvas" style="width:100%; height:100%; position:relative;">
-        <div id="${id}-loading" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.4); font-size:13px;">
+        <div id="${id}-loading" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:13px;">
           Loading...
         </div>
       </div>
@@ -3704,7 +3712,7 @@ window.initLeaderboardPredViewer = async function(el) {
   // panels mirror it, so a row revealed on scroll continues the current angle.
   // A user drag stops the spin for this row (matching the prior behaviour where
   // autoRotate was switched off on interaction and not auto-resumed).
-  let evalSpinning = false;
+  let evalSpinning = ViewerControls.startsTurning(currentDS);
   let disposed = false;
 
   el.innerHTML = `
@@ -3726,7 +3734,7 @@ window.initLeaderboardPredViewer = async function(el) {
       </div>
       <div class="lb-pred3d-bar">
         <span>${panelLabel(currentDS, currentTK, currentChs[currentChIdx])} · Sample ${currentSample}</span>
-        <button class="spin-toggle" type="button">Rotate</button>
+        <button class="spin-toggle" type="button">${evalSpinning ? 'Pause' : 'Rotate'}</button>
         <div class="field-legend"></div>
       </div>
     </div>
@@ -3754,6 +3762,7 @@ window.initLeaderboardPredViewer = async function(el) {
   const play = el.querySelector('.spin-toggle');
   function spin(active) {
     evalSpinning = active;
+    ViewerControls.choseTurning(active);
     play.textContent = active ? 'Pause' : 'Rotate';
     if (!active) return;
     const p = panels[0];
@@ -4040,7 +4049,7 @@ window.initLeaderboardScalarShapeViewer = async function(el) {
       } catch (e) {}
       try { renderer.dispose(); } catch (e) {}
       // Restore placeholder so user sees something while scrolled out / before re-init
-      el.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.25);font-size:10px;">…</div>';
+      el.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:10px;">…</div>';
       el._lbScalarShapeViewer = null;
     },
   };

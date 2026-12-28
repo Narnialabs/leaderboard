@@ -50,8 +50,8 @@
 <link rel="preload" href="shared/lib/fonts/D2Coding.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/lib/fonts/pretendard.css">
 <link rel="stylesheet" href="shared/lib/fonts/d2coding.css">
-<link rel="stylesheet" href="shared/style.css?v=74a02e87">
-<link rel="stylesheet" href="shared/mobile.css?v=0baf47b8">
+<link rel="stylesheet" href="shared/style.css?v=a2c7603c">
+<link rel="stylesheet" href="shared/mobile.css?v=8780d42a">
 <!-- defer: download in parallel during parse, execute after parse (non-render-blocking).
      papaparse is only used inside loadCSV(); chart.js only in post-DOMContentLoaded
      render paths — so neither needs to run before first paint. (Chart.defaults is set
@@ -80,7 +80,7 @@
   }
   .exp-strip-title {
     font-size: 12px; font-weight: 800; letter-spacing: 1px;
-    text-transform: uppercase; color: rgba(255,255,255,0.45);
+    text-transform: uppercase; color: var(--text-muted);
     padding-right: 6px;
   }
   .exp-strip-sep {
@@ -229,15 +229,15 @@
 <div class="glow1"></div>
 <div class="glow2"></div>
 
-<script src="shared/nav.js?v=eca90d02"></script>
+<script src="shared/nav.js?v=fb985beb"></script>
 <script>initNav('explorer');</script>
-<script src="shared/data-loader.js?v=e5c703c9"></script>
-<script src="shared/viz-common.js?v=a2ed065b"></script>
+<script src="shared/data-loader.js?v=1644679a"></script>
+<script src="shared/viz-common.js?v=0b0945a5"></script>
 <script src="shared/url-state.js?v=8015eabd"></script>
 <script src="shared/filter-state.js?v=e912472e"></script>
-<script src="shared/viewer-controls.js?v=570343c4"></script>
-<script src="shared/asset-paths.js?v=ac1fe81d"></script>
-<script src="shared/field-manifest.js?v=343b0340"></script>
+<script src="shared/viewer-controls.js?v=071d42d5"></script>
+<script src="shared/asset-paths.js?v=505e2de8"></script>
+<script src="shared/field-manifest.js?v=a6bb4392"></script>
 <script src="shared/field-scale.js?v=7a4818e2"></script>
 
 <div class="page-content">
@@ -569,8 +569,8 @@ function applyExplorerFilter() {
   if (counter) {
     counter.textContent = `${visibleTotal} / ${grandTotal} models`;
     counter.style.color = (visibleTotal === grandTotal)
-      ? 'rgba(255,255,255,0.45)'
-      : 'rgba(153,97,255,0.85)';
+      ? 'var(--text-muted)'
+      : '#a879ff';
   }
 
   // Only scalar predictions are published for 1D.
@@ -1105,10 +1105,10 @@ function resolveRunPath(exp, model, size, dataset, variant) {
     : `${exp.basePath}/${model}_${size}_${variant}/${dataset}`;
 }
 
-// performance.json holds one run, and its inference time is a total for some tasks
-// and per sample for others. The summary table behind the rankings has a single
-// definition, so read the times there and show the same numbers as Benchmark.
-async function publishedTimes(exp, model, size, dataset, variant) {
+// The training time is that of the run on display. The inference time in performance.json
+// is a total for some tasks and per sample for others, so read the per-sample time behind
+// the rankings.
+async function publishedInference(exp, model, size, dataset, variant) {
   const category = exp.basePath.slice(exp.basePath.indexOf('dimension_'));
   const rows = (await loadSummaryMetrics(category)).filter(row =>
     row['Model Name'] === model && Math.round(row['Data Size']) === Number(size));
@@ -1117,8 +1117,7 @@ async function publishedTimes(exp, model, size, dataset, variant) {
   let own = rows.filter(row => row.Dataset === run || row.Dataset === run + '_' + variant);
   const target = own.filter(row => row['Target Key'] === variant);
   if (target.length) own = target;
-  const row = own.find(item => Number.isFinite(item['Training Time (s)']));
-  return row ? { train: row['Training Time (s)'], infer: row['Inference Time (s)'] } : null;
+  return own.find(item => Number.isFinite(item['Inference Time (s)']))?.['Inference Time (s)'];
 }
 
 function formatDuration(seconds) {
@@ -1157,47 +1156,49 @@ async function renderDetailPerf(variant) {
   if (!exp) return;
   const current = beginPerformance();
   const active = () => current() && ctx === window._detailPerfCtx;
-  perfDiv.textContent = 'Loading performance…';
+  // The cards take their full height at once, so the viewer below does not move when the
+  // values arrive.
+  const cards = perf => `
+    <div class="section-label" style="margin-bottom:12px;">Performance — ${displayModelName(ctx.model)} · ${ctx.sizeCode}</div>
+    <div class="flex gap-12">
+      <div class="glass perf-card flex-1">
+        <div class="perf-value" style="color:#9961FF; font-size:20px;">${perf ? (perf.model_parameters / 1e6).toFixed(2) + 'M' : '…'}</div>
+        <div class="perf-label">Parameters</div>
+      </div>
+      <div class="glass perf-card flex-1">
+        <div class="perf-value" style="color:#34d399; font-size:20px;">${perf ? formatDuration(perf.training_time_sec) : '…'}</div>
+        <div class="perf-label">Training time<small>This run</small></div>
+      </div>
+      <div class="glass perf-card flex-1">
+        <div class="perf-value" data-time style="color:#38bdf8; font-size:20px;">…</div>
+        <div class="perf-label">Inference time<small>Per sample</small></div>
+      </div>
+      <div class="glass perf-card flex-1">
+        <div class="perf-value" style="color:#f59e0b; font-size:20px;">${perf ? perf.total_generated : '…'}</div>
+        <div class="perf-label">${ctx.treeId.includes('pred') ? 'Predicted' : 'Generated'} Samples</div>
+      </div>
+    </div>`;
+  perfDiv.innerHTML = cards(null);
   const base = resolveRunPath(exp, ctx.model, ctx.size, ctx.dataset, variant);
   try {
     const resp = await fetch(`${base}/performance.json?t=${PAGE_CACHE_BUST}`);
     if (!active()) return;
     if (!resp.ok) {
-      perfDiv.innerHTML = `<div style="font-size:13px; color:rgba(255,255,255,0.3);">No performance data for this run.</div>`;
+      perfDiv.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">No performance data for this run.</div>`;
       return;
     }
     const perf = await resp.json();
     if (!active()) return;
-    perfDiv.innerHTML = `
-      <div class="section-label" style="margin-bottom:12px;">Performance — ${displayModelName(ctx.model)} · ${ctx.sizeCode}</div>
-      <div class="flex gap-12">
-        <div class="glass perf-card flex-1">
-          <div class="perf-value" style="color:#9961FF; font-size:20px;">${(perf.model_parameters / 1e6).toFixed(2)}M</div>
-          <div class="perf-label">Parameters</div>
-        </div>
-        <div class="glass perf-card flex-1">
-          <div class="perf-value" data-time="train" style="color:#34d399; font-size:20px;">…</div>
-          <div class="perf-label">Training time<small>Mean of 3 seeds</small></div>
-        </div>
-        <div class="glass perf-card flex-1">
-          <div class="perf-value" data-time="infer" style="color:#38bdf8; font-size:20px;">…</div>
-          <div class="perf-label">Inference time<small>Per sample</small></div>
-        </div>
-        <div class="glass perf-card flex-1">
-          <div class="perf-value" style="color:#f59e0b; font-size:20px;">${perf.total_generated}</div>
-          <div class="perf-label">${ctx.treeId.includes('pred') ? 'Predicted' : 'Generated'} Samples</div>
-        </div>
-      </div>
-    `;
+    perfDiv.innerHTML = cards(perf);
     // The viewers wait for this function. The summary table can take far longer
-    // than they do, so the two times follow when it arrives.
-    publishedTimes(exp, ctx.model, ctx.size, ctx.dataset, variant).catch(() => null).then(times => {
+    // than they do, so the inference time follows when it arrives.
+    publishedInference(exp, ctx.model, ctx.size, ctx.dataset, variant).catch(() => null).then(seconds => {
       if (!active()) return;
-      for (const el of perfDiv.querySelectorAll('[data-time]')) el.textContent = formatDuration(times?.[el.dataset.time]);
+      for (const el of perfDiv.querySelectorAll('[data-time]')) el.textContent = formatDuration(seconds);
     });
   } catch {
     if (!active()) return;
-    perfDiv.innerHTML = `<div style="font-size:13px; color:rgba(255,255,255,0.3);">The performance data could not be loaded.</div>`;
+    perfDiv.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">The performance data could not be loaded.</div>`;
   }
 }
 // Explicit export: _scalarSelectTarget lives in the <script type="module"> block below,
@@ -1281,7 +1282,10 @@ async function selectExperiment(key, selection) {
   const variant = datasetVariants?.includes(selection?.variant) ? selection.variant : datasetVariants?.[0];
   const channels = EVAL3D_CHANNELS[dataset]?.[variant];
   const channel = channels?.includes(selection?.channel) ? selection.channel : null;
-  const ctx = { treeId, model, size, dataset, sizeCode, variant, channel };
+  // Not named "sample": a switch of model or size passes this object on as the
+  // selection, and must start at sample 0 again.
+  const openSample = treeId === '3d-gen' && /^\d{1,5}$/.test(selection?.sample) ? Number(selection.sample) : 0;
+  const ctx = { treeId, model, size, dataset, sizeCode, variant, channel, openSample };
   window._detailPerfCtx = ctx;
   ieSync();
   await renderDetailPerf(variant);
@@ -1732,16 +1736,16 @@ function scalarBuildCard(slot, shapeHTML, gtVal, predVal, range, accentColor) {
     <div class="scalar-card-info">
       <div class="scalar-card-header">
         <span class="scalar-card-slot">#${slot}</span>
-        <span class="scalar-card-delta" style="color:${okPred ? errColor : 'rgba(255,255,255,0.4)'};">${deltaDisplay}</span>
+        <span class="scalar-card-delta" style="color:${okPred ? errColor : 'var(--text-muted)'};">${deltaDisplay}</span>
       </div>
       <div class="scalar-card-values">
         <div class="scalar-tile scalar-tile-gt">
           <div class="scalar-tile-label">GT</div>
           <div class="scalar-tile-num">${_scalarFmt(gtVal)}</div>
         </div>
-        <div class="scalar-tile scalar-tile-pred" style="border-color:${accentColor}55;background:${accentColor}10;">
-          <div class="scalar-tile-label" style="color:${accentColor};">PRED</div>
-          <div class="scalar-tile-num" style="color:${accentColor};">${predDisplay}</div>
+        <div class="scalar-tile scalar-tile-pred" style="border-color:${accentColor}55;background:${accentColor}10;color:color-mix(in srgb, ${accentColor} 85%, white);">
+          <div class="scalar-tile-label">PRED</div>
+          <div class="scalar-tile-num">${predDisplay}</div>
         </div>
       </div>
       <div class="scalar-card-axis">${scalarBuildAxisSVG(gtVal, isFinite(predVal) ? predVal : gtVal, lo, hi, accentColor)}</div>
@@ -1758,7 +1762,7 @@ function scalarBuildShapeHTML(dataset, slot) {
   if (is3D) {
     const id = `scalar-shape-${dataset}-${slot}-${Math.random().toString(36).slice(2, 7)}`;
     return `<div id="${id}" class="scalar-shape-3d" data-dataset="${dataset}" data-slot="${slot}">
-      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.25);font-size:11px;">…</div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:11px;">…</div>
     </div>`;
   }
   const url = `output/pred2d_scalar/_shapes/${dataset}/img_${String(slot).padStart(2, '0')}.png?t=${PAGE_CACHE_BUST}`;
@@ -1912,7 +1916,7 @@ function ieSync() {
   if (document.getElementById('detail-view').style.display === 'block') {
     const cur = document.getElementById('detail-view').dataset.current || '';
     const ctx = window._detailPerfCtx;
-    pushHashState({ view: 'detail', exp: cur, variant: ctx?.variant, channel: ctx?.channel });
+    pushHashState({ view: 'detail', exp: cur, variant: ctx?.variant, channel: ctx?.channel, sample: ctx?.openSample || '' });
   }
   // Comparisons removed — A/B analysis lives in analysis.html now (sibling page).
 }
@@ -2022,7 +2026,7 @@ document.addEventListener('pointerdown', (e) => {
 
 // ── Point Cloud Viewer State ──
 let pcScene, pcCamera, pcRenderer, pcControls, pcPoints, pcAnimId;
-let pcAutoRotate = !ViewerControls.reduced();
+let pcAutoRotate = false;
 let pcPanel = null;
 let pcColorMode = 'height'; // 'height' | 'depth' | 'uniform'
 let pcCurrentData = null;   // Float32Array of positions
@@ -2068,6 +2072,7 @@ function createViewer(container, width, height) {
   const controls = pcControls;
   ViewerControls.stopOnDrag(controls, () => pcAutoRotate, on => {
     pcAutoRotate = controls.autoRotate = on;
+    ViewerControls.choseTurning(on);
     document.getElementById('pc-rotate-btn')?.classList.toggle('active', on);
   });
 
@@ -2272,6 +2277,7 @@ function sampleStatus(host, message, retry) {
 window.initPointCloudViewer = async function(model, size, dataset) {
   const root = document.getElementById('pc-viewer-root');
   if (!root) return;
+  pcAutoRotate = ViewerControls.startsTurning();
   const ctx = window._detailPerfCtx;
   const NUM_SAMPLES = 12;
 
@@ -2305,6 +2311,7 @@ window.initPointCloudViewer = async function(model, size, dataset) {
   ViewerControls.toolbar(root, name => {
     if (!pcPanel) return;
     pcAutoRotate = pcControls.autoRotate = false;
+    ViewerControls.choseTurning(false);
     root.querySelector('#pc-rotate-btn').classList.remove('active');
     ViewerControls.preset(pcPanel, name);
   });
@@ -2322,10 +2329,12 @@ window.initPointCloudViewer = async function(model, size, dataset) {
   });
   resizeObserver.observe(canvasWrap);
 
-  // Build sample buttons
+  // Build sample buttons. A link can name a sample outside the regular ones.
   const strip = document.getElementById('pc-sample-strip');
-  strip.innerHTML = Array.from({length: NUM_SAMPLES}, (_, i) =>
-    `<button class="pc-sample-btn ${i === 0 ? 'active' : ''}" onclick="window._pcLoadSample(${i}, this)">${i}</button>`
+  const samples = Array.from({length: NUM_SAMPLES}, (_, i) => i);
+  if (ctx.openSample >= NUM_SAMPLES) samples.push(ctx.openSample);
+  strip.innerHTML = samples.map(i =>
+    `<button class="pc-sample-btn ${i === ctx.openSample ? 'active' : ''}" onclick="window._pcLoadSample(${i}, this)">${i}</button>`
   ).join('');
 
   // Load first sample.
@@ -2337,6 +2346,8 @@ window.initPointCloudViewer = async function(model, size, dataset) {
     if (btn) {
       strip.querySelectorAll('.pc-sample-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      ctx.openSample = idx;
+      ieSync();
     }
     // Sample switches intentionally do NOT touch camera/controls — only the
     // point geometry is swapped under the hood. This preserves whatever
@@ -2379,12 +2390,13 @@ window.initPointCloudViewer = async function(model, size, dataset) {
 
   window._pcToggleRotate = function(btn) {
     pcAutoRotate = !pcAutoRotate;
+    ViewerControls.choseTurning(pcAutoRotate);
     btn.classList.toggle('active', pcAutoRotate);
     if (pcControls) pcControls.autoRotate = pcAutoRotate;
   };
 
   // Auto-load first sample
-  window._pcLoadSample(0, null);
+  window._pcLoadSample(ctx.openSample, null);
 };
 
 // ══════════════════════════════════════════════════════════════════════
@@ -2714,21 +2726,21 @@ window.renderDetailScalarGallery = async function(targetKey) {
   // 1D (tabular concrete/airfoil + timeseries CMAPSS) has no spatial per-sample
   // shape — render a sorted pred-vs-true curve instead (CMAPSS = the RUL curve).
   if (/_1dt?_1d_/.test(ctx.dataset)) {
-    root.innerHTML = '<div style="text-align:center;padding:16px;color:rgba(255,255,255,0.4);font-size:12px;">Loading…</div>';
+    root.innerHTML = '<div style="text-align:center;padding:16px;color:var(--text-muted);font-size:12px;">Loading…</div>';
     const predJson = await loadScalarPredJson(ctx.model, ctx.size, ctx.dataset);
     if (!current()) return;
     renderScalar1DCurve(root, predJson, targetKey, ctx.dataset);
     return;
   }
   clearScalarGallery();
-  root.innerHTML = '<div style="text-align:center;padding:16px;color:rgba(255,255,255,0.4);font-size:12px;">Loading shapes…</div>';
+  root.innerHTML = '<div style="text-align:center;padding:16px;color:var(--text-muted);font-size:12px;">Loading shapes…</div>';
   const [manifest, predJson] = await Promise.all([
     loadScalarShapeManifest(ctx.dataset),
     loadScalarPredJson(ctx.model, ctx.size, ctx.dataset),
   ]);
   if (!current()) return;
   if (!manifest) {
-    root.innerHTML = `<div style="padding:14px;color:rgba(255,255,255,0.4);font-size:12px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
+    root.innerHTML = `<div style="padding:14px;color:var(--text-muted);font-size:12px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
       Per-sample shapes are not published for this model.
     </div>`;
     return;
@@ -2758,7 +2770,7 @@ let _scalar1dCharts = [];
 window.renderScalar1DCurve = function(root, predJson, targetKey, dataset) {
   const t = predJson && predJson.targets && predJson.targets[targetKey];
   if (!t || !Array.isArray(t.pred) || !Array.isArray(t.gt)) {
-    root.innerHTML = '<div style="padding:14px;color:rgba(255,255,255,0.4);font-size:12px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);text-align:center;">Prediction arrays not available for this run.</div>';
+    root.innerHTML = '<div style="padding:14px;color:var(--text-muted);font-size:12px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);text-align:center;">Prediction arrays not available for this run.</div>';
     return;
   }
   const PURPLE = 'rgba(153,97,255,0.85)', GRID = 'rgba(255,255,255,0.06)', TICK = 'rgba(255,255,255,0.5)';
@@ -2929,6 +2941,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
   cleanupEvalViewer();
   await ensureEval3DManifestData();
   if (!current()) return;
+  evalAutoRotate = ViewerControls.startsTurning(dataset);
 
   const sizeCode = getEval3DSizeCode(size);
   const representativeSamples = getEval3DRepresentativeSamples(dataset, targetKey, sizeCode);
@@ -2978,9 +2991,11 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
     createEvalPanel(errorWrap, w, h, 'error', '|Error|'),
   ];
 
+  evalPanels[0].controls.autoRotate = evalAutoRotate;
   ViewerControls.toolbar(root, name => {
     if (!evalPanels[0]?.home) return;
     evalAutoRotate = evalPanels[0].controls.autoRotate = false;
+    ViewerControls.choseTurning(false);
     root.querySelector('#pred3d-rotate-btn').classList.remove('active');
     ViewerControls.preset(evalPanels[0], name);
     syncEvalControls();
@@ -3031,6 +3046,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
     panel.controls.addEventListener('change', () => syncEvalFromPanel(idx));
     ViewerControls.stopOnDrag(panel.controls, () => evalAutoRotate, on => {
       evalAutoRotate = evalPanels[0].controls.autoRotate = on;
+      ViewerControls.choseTurning(on);
       document.getElementById('pred3d-rotate-btn')?.classList.toggle('active', on);
     });
   });
@@ -3079,6 +3095,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
 
   window._evalToggleRotate = function(btn) {
     evalAutoRotate = !evalAutoRotate;
+    ViewerControls.choseTurning(evalAutoRotate);
     btn.classList.toggle('active', evalAutoRotate);
     evalPanels[0].controls.autoRotate = evalAutoRotate;
   };
@@ -3213,7 +3230,7 @@ window.initCmpPCViewer = function(el, model, size, dataset, sampleIdx, side) {
   el.innerHTML = `
     <div class="pc-viewer-container" style="height:${viewerHeight}px;">
       <div id="${id}-canvas" style="width:100%; height:100%; position:relative;">
-        <div id="${id}-ld" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);font-size:13px;">Loading...</div>
+        <div id="${id}-ld" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:13px;">Loading...</div>
       </div>
     </div>`;
 

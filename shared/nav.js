@@ -137,9 +137,10 @@ function initNav(activePageId) {
 // user hasn't scrolled to the end. This makes wide BenchRank tables feel
 // natural like mobile, while still hinting that more columns exist.
 (function() {
-  function updateOverflow(el) {
-    const overflows = el.scrollWidth - el.clientWidth > 1;
-    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
+  const measure = el => ({ hidden: el.scrollWidth - el.clientWidth, at: el.scrollLeft });
+  function updateOverflow(el, { hidden, at } = measure(el)) {
+    const overflows = hidden > 1;
+    const atEnd = at >= hidden - 1;
     if (overflows && !atEnd) el.setAttribute('data-overflow', 'end-cut');
     else el.removeAttribute('data-overflow');
     // Separate flag (independent of scroll position) for cursor:grab affordance —
@@ -151,7 +152,6 @@ function initNav(activePageId) {
     if (el.__edgeFadeBound) return;
     el.__edgeFadeBound = true;
     el.addEventListener('scroll', () => updateOverflow(el), { passive: true });
-    updateOverflow(el);
     bindDrag(el);
   }
   // Mouse drag-to-scroll. Touch + trackpad already scroll natively; this only
@@ -223,7 +223,10 @@ function initNav(activePageId) {
     pending = true;
     requestAnimationFrame(() => {
       pending = false;
-      document.querySelectorAll('.data-table-wrapper').forEach(el => { bind(el); updateOverflow(el); });
+      // Read every size before the first write, so that the page is laid out only once.
+      const wrappers = [...document.querySelectorAll('.data-table-wrapper')];
+      const sizes = wrappers.map(measure);
+      wrappers.forEach((el, i) => { bind(el); updateOverflow(el, sizes[i]); });
     });
   }
   if (document.readyState === 'loading') {

@@ -3,29 +3,31 @@
   "source": "output/pred3d_field/transolver/drivaerml_3d_2d_surface/pwss_coupled/pressure/XL_00.bin",
   "sha256": "6425cdfe4b85f515a94b966f389eb2ed9973821f33e2f25ae7d31f4f653c726e",
   "files": {
-   "hero-2200.webp": "d020ee4257ef121c96e9e42a39ba257c325cd4ee274ceb8542c0aec9b80825e9",
-   "hero-1100.webp": "365db5f8a99ea26c221c0a1045f8e78f70dfc169067badf9b408e7cd8bc1b0c7"
+   "hero-1240.avif": "892ad3f0d118478cad8f437aa04d0ecbbe71eff6f5cea09cb920b931d7d0c58a",
+   "hero-1640.avif": "1653bc8734cc10add63de86473e1925f798269cd8c2d3507929855ade3cc07ca",
+   "hero-2200.avif": "bf5d460cf6752a1fc3e0da7f326a50fd69810b28e95313d603f8b125c30d5d88",
+   "hero-1640.webp": "64ce763d46360d2d1044515013cb0b9dce600714fecdf65e8bcc3187188c93cd"
   }
  },
  "preview-stress": {
   "source": "output/pred3d_field/hno/deepjeb_3d_2d_vertical/vertical/stress/XL_00.bin",
   "sha256": "530831df7f2860487744128eaf87a56abbfe13efa75937a6ccdb1873a5887b2b",
   "files": {
-   "preview-stress.webp": "73f039f518ae2beb533134642786148c3bdcd174f693cbd2c3843ef3a30a1cac"
+   "preview-stress.webp": "eaec258b23ef4b5c34a30028045a96d3822292d4db9bc75f4cab890345aa9074"
   }
  },
  "preview-pressure": {
   "source": "output/pred3d_field/hno/hiliftaeroml_3d_2d_surface/cpcf_coupled/pressure_coeff/XL_00.bin",
   "sha256": "7506eb751d23e6da37e98da0465edd48cf6387403c3cd1238758d0be87d8440f",
   "files": {
-   "preview-pressure.webp": "db1dc4cf4866dbb1aebbd7d6201dc3f04512c52365530c64d7c409bf4a86f6ae"
+   "preview-pressure.webp": "03130c68437380c7e29f0ade7ce9af5146eebe5581a70189fe1580915ab0a49b"
   }
  },
  "preview-wheel": {
-  "source": "output/gen3d/pointflow/deepwheel_3d_3d/200/sample_00000.bin",
-  "sha256": "f653e753765b3349701532da73cbe85d3723f13872353437030793a2251e533d",
+  "source": "output/gen3d/deepsdf/deepwheel_3d_3d/200/sample_00012.bin",
+  "sha256": "597c443ef7448793f472c1d052ac64c2667c9d2a58bb6ba5dd3b3a9868aa8796",
   "files": {
-   "preview-wheel.webp": "de929ea512e942c4c090788bfbebaeb159ec298f635626c5d556bf9a6ce9bbff"
+   "preview-wheel.webp": "0173e097c3ec37448075ee10e8de3052f72a430c40918366d6fc1a3334787d42"
   }
  }
 }

@@ -444,9 +444,9 @@ function getHeatmapColor(normalized) {
   } else {
     // red → yellow (0.0 → 0.5)
     const t = normalized * 2; // 0→1
-    r = Math.round(239 * (1 - t) + 234 * t);  // 239→234
-    g = Math.round(68 * (1 - t) + 179 * t);   // 68→179
-    b = Math.round(68 * (1 - t) + 8 * t);     // 68→8
+    r = Math.round(242 * (1 - t) + 234 * t);  // 242→234
+    g = Math.round(85 * (1 - t) + 179 * t);   // 85→179
+    b = Math.round(85 * (1 - t) + 8 * t);     // 85→8
   }
   return `rgb(${r}, ${g}, ${b})`;
 }
@@ -1084,7 +1084,7 @@ const CATEGORY_COLORS = {
 const CATEGORY_TEXT_COLORS = {
   'Efficiency':           '#38bdf8',
   'Fidelity':             '#34d399',
-  'Diversity':            '#9961FF',
+  'Diversity':            '#a879ff',
   'Structural Quality':   '#14b8a6',
   'Absolute Error':       '#f87171',
   'Relative Error':       '#fb923c',

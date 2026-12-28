@@ -104,6 +104,12 @@ const ViewerControls = (() => {
     touch(controls.domElement, false);
   }
 
+  // Models turn until the visitor stops one, and the ones opened after that start still.
+  // A flat cut stays still, because it would be seen edge-on twice a turn.
+  let choice = null;
+  const startsTurning = (dataset = '') => (choice ?? !reduced()) && !dataset.includes('centerplane');
+  const choseTurning = on => { choice = on; };
+
   // A drag stops the rotation. OrbitControls also starts when a finger lands to
   // scroll the page. The browser then cancels that touch and the model turns on.
   function stopOnDrag(controls, isTurning, turn) {
@@ -234,7 +240,7 @@ const ViewerControls = (() => {
     root.querySelector('.viewer-tools').after(bar);
   }
 
-  function comparison(root, previous = {}) {
+  function comparison(root, previous = {}, turning = startsTurning()) {
     const panels = new Set();
     let linked = previous.linked ?? true;
     let rotating = false, leader = null, updating = false;
@@ -243,12 +249,16 @@ const ViewerControls = (() => {
     root.querySelector('.viewer-tools').insertAdjacentHTML('afterend', hint());
     buttons.link.setAttribute('aria-pressed', String(linked));
     if (root.querySelector('.cmp-pred-viewer')) fieldTabs(root);
-    function rotate(active) {
+    function show(active) {
       rotating = active;
       buttons.rotate.setAttribute('aria-pressed', String(active));
       buttons.rotate.textContent = active ? 'Pause' : 'Rotate';
     }
-    rotate(false);
+    function rotate(active) {
+      choseTurning(active);
+      show(active);
+    }
+    show(turning);
     function publish(src) {
       if (updating || !src.home) return;
       const value = pose(src);
@@ -457,5 +467,5 @@ const ViewerControls = (() => {
     }
   }
   return { scalarCamera, thumbnailMotion, genCamera, pointSize, fieldCamera, legend, framing, fitDistance, resize, pose, apply, preset,
-    touch, thumbnail, stopOnDrag, hint, toolbar, toolbarHeight, comparison, reduced, render, inspect };
+    touch, thumbnail, startsTurning, choseTurning, stopOnDrag, hint, toolbar, toolbarHeight, comparison, reduced, render, inspect };
 })();

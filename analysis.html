@@ -50,8 +50,8 @@
 <link rel="preload" href="shared/lib/fonts/D2Coding.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/lib/fonts/pretendard.css">
 <link rel="stylesheet" href="shared/lib/fonts/d2coding.css">
-<link rel="stylesheet" href="shared/style.css?v=74a02e87">
-<link rel="stylesheet" href="shared/mobile.css?v=0baf47b8">
+<link rel="stylesheet" href="shared/style.css?v=a2c7603c">
+<link rel="stylesheet" href="shared/mobile.css?v=8780d42a">
 <!-- defer: download in parallel during parse, execute after parse (non-render-blocking).
      papaparse is only used inside loadCSV(); chart.js only in post-DOMContentLoaded
      render paths — so neither needs to run before first paint. (Chart.defaults is set
@@ -99,7 +99,7 @@
   .cmp-metric-table tbody tr[onclick]:active { background: rgba(101,34,225,0.16); }
   .diff-better { color: #34d399; }
   .diff-worse  { color: #f87171; }
-  .diff-tie    { color: rgba(255,255,255,0.3); }
+  .diff-tie    { color: var(--text-muted); }
   .cmp-bar-wrap { position: relative; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.04); overflow: hidden; }
   .cmp-bar-a { position: absolute; left: 0; top: 0; height: 100%; border-radius: 4px 0 0 4px; background: rgba(56,189,248,0.4); transition: width 0.3s; }
   .cmp-bar-b { position: absolute; right: 0; top: 0; height: 100%; border-radius: 0 4px 4px 0; background: rgba(244,114,182,0.4); transition: width 0.3s; }
@@ -254,7 +254,7 @@
   .analysis-tab.active .analysis-tab-sub { color: rgba(196,181,253,0.85); }
   .analysis-tab.soon { opacity: 0.45; }
   .analysis-tab.soon:hover { color: rgba(255,255,255,0.6); background: transparent; border-color: transparent; }
-  .analysis-tab.soon .analysis-tab-sub { color: rgba(255,255,255,0.3); font-style: italic; }
+  .analysis-tab.soon .analysis-tab-sub { color: var(--text-muted); font-style: italic; }
 
   @media (max-width: 900px) {
     .analysis-tab-sub { display: none; }
@@ -332,15 +332,15 @@
 <div class="glow1"></div>
 <div class="glow2"></div>
 
-<script src="shared/nav.js?v=eca90d02"></script>
+<script src="shared/nav.js?v=fb985beb"></script>
 <script>initNav('analysis');</script>
-<script src="shared/data-loader.js?v=e5c703c9"></script>
-<script src="shared/viz-common.js?v=a2ed065b"></script>
+<script src="shared/data-loader.js?v=1644679a"></script>
+<script src="shared/viz-common.js?v=0b0945a5"></script>
 <script src="shared/url-state.js?v=8015eabd"></script>
 <script src="shared/filter-state.js?v=e912472e"></script>
-<script src="shared/asset-paths.js?v=ac1fe81d"></script>
-<script src="shared/field-manifest.js?v=343b0340"></script>
-<script src="shared/viewer-controls.js?v=570343c4"></script>
+<script src="shared/asset-paths.js?v=505e2de8"></script>
+<script src="shared/field-manifest.js?v=a6bb4392"></script>
+<script src="shared/viewer-controls.js?v=071d42d5"></script>
 <script src="shared/metric-utils.js?v=097a2f70"></script>
 <script src="shared/field-scale.js?v=7a4818e2"></script>
 
@@ -488,7 +488,7 @@
       <div style="font-size:12px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#38bdf8; margin-bottom:7px;">Model A</div>
       <div id="cmp-model-a-pills" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
     </div>
-    <div style="display:flex; align-items:center; font-size:18px; font-weight:900; color:rgba(255,255,255,0.18); min-width:34px; justify-content:center; letter-spacing:2px;">VS</div>
+    <div style="display:flex; align-items:center; font-size:18px; font-weight:900; color:var(--text-muted); min-width:34px; justify-content:center; letter-spacing:2px;">VS</div>
     <div style="flex:1; min-width:0; border-radius:0; padding:11px 14px; border:1px solid rgba(244,114,182,0.25); background:rgba(244,114,182,0.03);">
       <div style="font-size:12px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#f472b6; margin-bottom:7px;">Model B</div>
       <div id="cmp-model-b-pills" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
@@ -869,7 +869,7 @@ window.initPointCloudViewer = async function(model, size, dataset) {
   root.innerHTML = `
     <div class="pc-viewer-container">
       <div id="pc-canvas-wrap">
-        <div id="pc-loading" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.4); font-size:14px;">
+        <div id="pc-loading" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:14px;">
           Loading point cloud...
         </div>
       </div>
@@ -890,7 +890,7 @@ window.initPointCloudViewer = async function(model, size, dataset) {
         </div>
       </div>
     </div>
-    <div style="margin-top:8px; font-size:10px; color:rgba(255,255,255,0.25); text-align:center;">
+    <div style="margin-top:8px; font-size:10px; color:var(--text-muted); text-align:center;">
       Drag to rotate · Scroll to zoom · Right-drag to pan
     </div>
   `;
@@ -1324,13 +1324,13 @@ window.renderDetailScalarGallery = async function(targetKey) {
   const root = document.getElementById('scalar-gallery-content');
   const ctx = window._detailScalarCtx;
   if (!root || !ctx) return;
-  root.innerHTML = '<div style="text-align:center;padding:16px;color:rgba(255,255,255,0.4);font-size:12px;">Loading shapes…</div>';
+  root.innerHTML = '<div style="text-align:center;padding:16px;color:var(--text-muted);font-size:12px;">Loading shapes…</div>';
   const [manifest, predJson] = await Promise.all([
     loadScalarShapeManifest(ctx.dataset),
     loadScalarPredJson(ctx.model, ctx.size, ctx.dataset),
   ]);
   if (!manifest) {
-    root.innerHTML = `<div style="padding:14px;color:rgba(255,255,255,0.4);font-size:12px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
+    root.innerHTML = `<div style="padding:14px;color:var(--text-muted);font-size:12px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
       The shapes of this dataset could not be loaded. Reload the page to try again.
     </div>`;
     return;
@@ -1345,7 +1345,7 @@ window.renderDetailScalarGallery = async function(targetKey) {
     return scalarBuildCard(slot, scalarBuildShapeHTML(ctx.dataset, slot), gtVal, predVal, range, '#9961FF');
   }).join('');
   root.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:10px;">${cards}</div>
-    <div style="margin-top:10px;font-size:10px;color:rgba(255,255,255,0.3);text-align:center;">
+    <div style="margin-top:10px;font-size:10px;color:var(--text-muted);text-align:center;">
       Axis spans the dataset's 5–95th percentile of ${targetKey}. Hollow ring = GT, filled dot = prediction.
     </div>`;
   initScalarShape3DCells(root);
@@ -1446,7 +1446,7 @@ function drawScalarScatter(targetKey) {
   ];
   const chips = fields
     .filter(([k]) => m[k] !== undefined && m[k] !== null)
-    .map(([k, label, fmt]) => `<span style="display:inline-block; margin-right:10px;"><span style="color:rgba(255,255,255,0.4);">${label}:</span> <strong>${fmt(m[k])}</strong></span>`)
+    .map(([k, label, fmt]) => `<span style="display:inline-block; margin-right:10px;"><span style="color:var(--text-muted);">${label}:</span> <strong>${fmt(m[k])}</strong></span>`)
     .join('');
   document.getElementById('scalar-metrics-row').innerHTML = chips;
 }
@@ -1489,7 +1489,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
         <div class="pred3d-stats" id="pred3d-stats">—</div>
       </div>
     </div>
-    <div style="margin-top:6px; font-size:10px; color:rgba(255,255,255,0.25); text-align:center;">
+    <div style="margin-top:6px; font-size:10px; color:var(--text-muted); text-align:center;">
       Drag to rotate (synced) · Scroll to zoom · Right-drag to pan
     </div>
   `;
@@ -1606,7 +1606,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
       if (existing) existing.remove();
       const el = document.createElement('div');
       el.className = 'pred3d-loading';
-      el.style.cssText = 'position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.4); font-size:13px; z-index:5;';
+      el.style.cssText = 'position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:13px; z-index:5;';
       el.textContent = 'Loading...';
       p.container.appendChild(el);
     });
@@ -1724,7 +1724,7 @@ window.initCmpPCViewer = function(el, model, size, dataset, sampleIdx, side) {
   el.innerHTML = `
     <div class="pc-viewer-container" style="height:${viewerHeight}px;">
       <div id="${id}-canvas" style="width:100%; height:100%; position:relative;">
-        <div id="${id}-ld" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);font-size:13px;">Loading...</div>
+        <div id="${id}-ld" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:13px;">Loading...</div>
       </div>
     </div>`;
 
@@ -1852,7 +1852,7 @@ window.initCmpPCViewer = function(el, model, size, dataset, sampleIdx, side) {
       ViewerControls.genCamera(panel, c, radius, dataset);
       rig.register(panel, side, radius);
     } catch {
-      if (ld) ld.innerHTML = `<div style="text-align:center;color:rgba(255,255,255,0.4);font-size:11px;">Sample ${idx} N/A</div>`;
+      if (ld) ld.innerHTML = `<div style="text-align:center;color:var(--text-muted);font-size:11px;">Sample ${idx} N/A</div>`;
     }
   }
   loadSample(sampleIdx);
@@ -1876,7 +1876,7 @@ window.initCmpEvalViewer = async function(el) {
   const root = el.closest('#cmp-visual-content');
   const rig = root._rig;
   const side = el.dataset.side;
-  if (!channels.length) { el.innerHTML='<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.3);font-size:11px;">No channels</div>'; return; }
+  if (!channels.length) { el.innerHTML='<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:11px;">No channels</div>'; return; }
 
   const rowStyle = isVertical
     ? `display:flex;flex-direction:column;gap:4px;`
@@ -2081,7 +2081,7 @@ window.initCmpEvalViewer = async function(el) {
       const st=document.getElementById(`${id}-stats`);if(st)st.textContent=`MAE: ${formatSci(mae)}  RMSE: ${formatSci(rmse)}`;
     } catch(e) {
       if (disposed) return;
-      [gtW,prW,erW].forEach(c=>{c.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100%;color:rgba(255,255,255,0.4);font-size:12px;">This sample could not be loaded</div>`;});
+      [gtW,prW,erW].forEach(c=>{c.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:12px;">This sample could not be loaded</div>`;});
     }
   }
   load();
@@ -2230,7 +2230,7 @@ window.initScalarShapeViewer3D = function(el, dataset, slot) {
       ViewerControls.scalarCamera(geom, camera, controls, isDeepWheel);
     })
     .catch(() => {
-      el.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.35);font-size:10px;text-align:center;padding:8px;">Shape N/A</div>';
+      el.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:10px;text-align:center;padding:8px;">Shape N/A</div>';
     });
 };
 </script>
@@ -2447,16 +2447,16 @@ function scalarBuildCard(slot, shapeHTML, gtVal, predVal, range, accentColor) {
     <div class="scalar-card-info">
       <div class="scalar-card-header">
         <span class="scalar-card-slot">#${slot}</span>
-        <span class="scalar-card-delta" style="color:${okPred ? errColor : 'rgba(255,255,255,0.4)'};">${deltaDisplay}</span>
+        <span class="scalar-card-delta" style="color:${okPred ? errColor : 'var(--text-muted)'};">${deltaDisplay}</span>
       </div>
       <div class="scalar-card-values">
         <div class="scalar-tile scalar-tile-gt">
           <div class="scalar-tile-label">GT</div>
           <div class="scalar-tile-num">${_scalarFmt(gtVal)}</div>
         </div>
-        <div class="scalar-tile scalar-tile-pred" style="border-color:${accentColor}55;background:${accentColor}10;">
-          <div class="scalar-tile-label" style="color:${accentColor};">PRED</div>
-          <div class="scalar-tile-num" style="color:${accentColor};">${predDisplay}</div>
+        <div class="scalar-tile scalar-tile-pred" style="border-color:${accentColor}55;background:${accentColor}10;color:color-mix(in srgb, ${accentColor} 85%, white);">
+          <div class="scalar-tile-label">PRED</div>
+          <div class="scalar-tile-num">${predDisplay}</div>
         </div>
       </div>
       <div class="scalar-card-axis">${scalarBuildAxisSVG(gtVal, isFinite(predVal) ? predVal : gtVal, lo, hi, accentColor)}</div>
@@ -2473,7 +2473,7 @@ function scalarBuildShapeHTML(dataset, slot) {
   if (is3D) {
     const id = `scalar-shape-${dataset}-${slot}-${Math.random().toString(36).slice(2, 7)}`;
     return `<div id="${id}" class="scalar-shape-3d" data-dataset="${dataset}" data-slot="${slot}">
-      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.25);font-size:11px;">…</div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:11px;">…</div>
     </div>`;
   }
   const url = `output/pred2d_scalar/_shapes/${dataset}/img_${String(slot).padStart(2, '0')}.png?t=${PAGE_CACHE_BUST}`;
@@ -3327,7 +3327,7 @@ function cmpRenderSummary(rowA, rowB, metrics) {
   const nA = displayModelName(cmpState.modelA), nB = displayModelName(cmpState.modelB);
   document.getElementById('cmp-summary-cards').innerHTML = `
     <div class="cmp-card" style="border-color:rgba(56,189,248,0.2);"><div class="cmp-card-value" style="color:#38bdf8;">${wA}</div><div class="cmp-card-label">${nA} Wins</div></div>
-    <div class="cmp-card"><div class="cmp-card-value" style="color:rgba(255,255,255,0.3);">${ties}</div><div class="cmp-card-label">Tie</div></div>
+    <div class="cmp-card"><div class="cmp-card-value" style="color:var(--text-muted);">${ties}</div><div class="cmp-card-label">Tie</div></div>
     <div class="cmp-card" style="border-color:rgba(244,114,182,0.2);"><div class="cmp-card-value" style="color:#f472b6;">${wB}</div><div class="cmp-card-label">${nB} Wins</div></div>
     <div class="cmp-card"><div class="cmp-card-value" style="color:rgba(255,255,255,0.6);">${wA + wB + ties}</div><div class="cmp-card-label">Total Metrics</div></div>
   `;
@@ -3601,7 +3601,7 @@ async function cmpRenderScalar(container) {
   ]);
   if (revision !== container._revision) return;
   if (!manifest) {
-    container.innerHTML = `<div style="padding:20px;color:rgba(255,255,255,0.4);font-size:13px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
+    container.innerHTML = `<div style="padding:20px;color:var(--text-muted);font-size:13px;background:rgba(255,255,255,0.025);border:1px dashed rgba(255,255,255,0.12);border-radius:0;text-align:center;">
       The shapes of this dataset could not be loaded. Reload the page to try again.
     </div>`;
     return;
@@ -3737,7 +3737,7 @@ function cmpRender3DGen(container) {
   for (let i=0;i<count;i++) {
     const s = cmpState.sampleIndex + i;
     html += `<div id="cmp-pc-a-s${s}" class="cmp-pc-viewer" data-model="${cmpState.modelA}" data-size="${sA}" data-dataset="${ds}" data-sample="${s}" data-side="a" style="width:100%;min-height:200px;background:var(--bg-deep);border-radius:0;display:flex;align-items:center;justify-content:center;">
-      <div style="text-align:center;color:rgba(255,255,255,0.3);font-size:13px;">Loading...</div></div>`;
+      <div style="text-align:center;color:var(--text-muted);font-size:13px;">Loading...</div></div>`;
   }
   html += '</div></div>';
   // Model B
@@ -3745,11 +3745,11 @@ function cmpRender3DGen(container) {
   for (let i=0;i<count;i++) {
     const s = cmpState.sampleIndex + i;
     html += `<div id="cmp-pc-b-s${s}" class="cmp-pc-viewer" data-model="${cmpState.modelB}" data-size="${sB}" data-dataset="${ds}" data-sample="${s}" data-side="b" style="width:100%;min-height:200px;background:var(--bg-deep);border-radius:0;display:flex;align-items:center;justify-content:center;">
-      <div style="text-align:center;color:rgba(255,255,255,0.3);font-size:13px;">Loading...</div></div>`;
+      <div style="text-align:center;color:var(--text-muted);font-size:13px;">Loading...</div></div>`;
   }
   html += '</div></div></div>';
   container.innerHTML = html;
-  container._rig = ViewerControls.comparison(container, container._previousCamera);
+  container._rig = ViewerControls.comparison(container, container._previousCamera, ViewerControls.startsTurning(ds));
 
   // Lazy init
   if (window._cmpPcObs) window._cmpPcObs.disconnect();
@@ -3837,18 +3837,18 @@ function cmpRender3DPred(container) {
   const vA = `cmp-pred-a-s${s}`;
   html += `<div class="cmp-half"><div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:8px;">${nA}</div>
     <div id="${vA}" class="cmp-pred-viewer" data-model="${cmpState.modelA}" data-size="${dataSize}" data-size-code="${sizeCode}" data-dataset="${ds}" data-target-key="${binTk}" data-channels='${JSON.stringify(channels)}' data-init-channel="${chIdx}" data-sample="${s}" data-side="a" data-layout="vertical">
-      <div style="text-align:center;padding:30px;color:rgba(255,255,255,0.3);font-size:13px;">Loading...</div></div></div>`;
+      <div style="text-align:center;padding:30px;color:var(--text-muted);font-size:13px;">Loading...</div></div></div>`;
 
   // Model B
   const vB = `cmp-pred-b-s${s}`;
   html += `<div class="cmp-half"><div style="font-size:12px;font-weight:700;color:#f472b6;margin-bottom:8px;">${nB}</div>
     <div id="${vB}" class="cmp-pred-viewer" data-model="${cmpState.modelB}" data-size="${dataSize}" data-size-code="${sizeCode}" data-dataset="${ds}" data-target-key="${binTk}" data-channels='${JSON.stringify(channels)}' data-init-channel="${chIdx}" data-sample="${s}" data-side="b" data-layout="vertical">
-      <div style="text-align:center;padding:30px;color:rgba(255,255,255,0.3);font-size:13px;">Loading...</div></div></div>`;
+      <div style="text-align:center;padding:30px;color:var(--text-muted);font-size:13px;">Loading...</div></div></div>`;
 
   html += '</div>';
 
   container.innerHTML = html;
-  container._rig = ViewerControls.comparison(container, container._previousCamera);
+  container._rig = ViewerControls.comparison(container, container._previousCamera, ViewerControls.startsTurning(ds));
   const caption = container.querySelector('.cmp-sample-source');
   const slotLabel = 'Slot #' + s + ' · ' + tk + ' · ' + (channels[chIdx] || '');
   caption.textContent = slotLabel;
@@ -4361,7 +4361,7 @@ const _SKETCH_DISAGREEMENT = `<svg viewBox="0 0 200 120" xmlns="http://www.w3.or
     const y = 18 + i*16;
     const d = [85, 70, 55, 40, 28, 18][i];
     return `<rect x="20" y="${y-5}" width="${d}" height="10" fill="rgba(251,191,36,0.55)" rx="2"/>
-            <text x="${28+d}" y="${y+3}" font-family="Arial" font-size="9" fill="rgba(255,255,255,0.4)">#${i}</text>`;
+            <text x="${28+d}" y="${y+3}" font-family="Arial" font-size="9" fill="#999999">#${i}</text>`;
   }).join('')}
 </svg>`;
 const _SKETCH_FRONTIER = `<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
@@ -4387,7 +4387,7 @@ const _SKETCH_QUALITATIVE = `<svg viewBox="0 0 200 120" xmlns="http://www.w3.org
   <rect x="80" y="20" width="55" height="55" fill="rgba(244,114,182,0.18)" stroke="rgba(244,114,182,0.5)" stroke-width="1.5" rx="4"/>
   <text x="47" y="52" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#38bdf8">A</text>
   <text x="107" y="52" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#f472b6">B</text>
-  <text x="155" y="52" font-family="Arial" font-size="9" fill="rgba(255,255,255,0.4)">sample 0</text>
+  <text x="155" y="52" font-family="Arial" font-size="9" fill="#999999">sample 0</text>
   <rect x="20" y="85" width="55" height="20" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.3)" stroke-width="1" rx="3"/>
   <rect x="80" y="85" width="55" height="20" fill="rgba(244,114,182,0.1)" stroke="rgba(244,114,182,0.3)" stroke-width="1" rx="3"/>
 </svg>`;
@@ -4512,11 +4512,11 @@ function analysisRenderTrajectory() {
   // granularity here — the component mean is the right altitude.)
   const _getAt = (rows, size, col) => meanMetric(rows.filter(r => +r['Data Size'] === size), col);
   function _improvementCell(start, end, col) {
-    if (start == null || end == null || start === 0) return `<td style="text-align:right; color:rgba(255,255,255,0.3);">n/a</td>`;
+    if (start == null || end == null || start === 0) return `<td style="text-align:right; color:var(--text-muted);">n/a</td>`;
     const hb = isHigherBetter(col);
     const rawPct = (end - start) / Math.abs(start) * 100;
     const signedImprove = hb ? rawPct : -rawPct;  // positive = better
-    const color = Math.abs(signedImprove) < 0.5 ? 'rgba(255,255,255,0.4)' : (signedImprove > 0 ? '#34d399' : '#f87171');
+    const color = Math.abs(signedImprove) < 0.5 ? '#999999' : (signedImprove > 0 ? '#34d399' : '#f87171');
     const sign = rawPct >= 0 ? '+' : '';
     return `<td style="text-align:right; color:${color}; font-variant-numeric: tabular-nums;">${sign}${rawPct.toFixed(1)}%</td>`;
   }
@@ -4960,7 +4960,7 @@ async function analysisRenderDisagreement() {
     function _winnerCell(s) {
       if (s.errA < s.errB) return `<td style="color:#38bdf8; font-weight:700; text-align:center;" title="Model A closer to GT by ${(s.errB-s.errA).toFixed(3)}">A</td>`;
       if (s.errB < s.errA) return `<td style="color:#f472b6; font-weight:700; text-align:center;" title="Model B closer to GT by ${(s.errA-s.errB).toFixed(3)}">B</td>`;
-      return `<td style="color:rgba(255,255,255,0.3); text-align:center;" title="tie">=</td>`;
+      return `<td style="color:var(--text-muted); text-align:center;" title="tie">=</td>`;
     }
     function table(title, list, color) {
       if (!list.length) return `<div style="margin-top:14px; padding:10px 14px; color:var(--text-muted); font-size:12px; background:rgba(255,255,255,0.02); border-radius:0;">No samples match <strong>${title}</strong> (with the median ± MAD threshold).</div>`;
@@ -5105,7 +5105,7 @@ async function _analysisRenderDisagreementField(c) {
     function _winnerCell(s) {
       if (s.errA < s.errB) return `<td style="color:#38bdf8; font-weight:700; text-align:center;" title="Model A closer to GT by ${(s.errB-s.errA).toFixed(4)}">A</td>`;
       if (s.errB < s.errA) return `<td style="color:#f472b6; font-weight:700; text-align:center;" title="Model B closer to GT by ${(s.errA-s.errB).toFixed(4)}">B</td>`;
-      return `<td style="color:rgba(255,255,255,0.3); text-align:center;" title="tie">=</td>`;
+      return `<td style="color:var(--text-muted); text-align:center;" title="tie">=</td>`;
     }
     function table(title, list, color) {
       if (!list.length) return `<div style="margin-top:14px; padding:10px 14px; color:var(--text-muted); font-size:12px; background:rgba(255,255,255,0.02); border-radius:0;">No samples match <strong>${title}</strong>.</div>`;
@@ -5425,7 +5425,7 @@ async function _analysisRenderDisagreementField3D(c) {
     function _winnerCell(s) {
       if (s.errA < s.errB) return `<td style="color:#38bdf8; font-weight:700; text-align:center;" title="Model A closer to GT by ${(s.errB-s.errA).toFixed(4)}">A</td>`;
       if (s.errB < s.errA) return `<td style="color:#f472b6; font-weight:700; text-align:center;" title="Model B closer to GT by ${(s.errA-s.errB).toFixed(4)}">B</td>`;
-      return `<td style="color:rgba(255,255,255,0.3); text-align:center;" title="tie">=</td>`;
+      return `<td style="color:var(--text-muted); text-align:center;" title="tie">=</td>`;
     }
     function table(title, list, color) {
       if (!list.length) return `<div style="margin-top:14px; padding:10px 14px; color:var(--text-muted); font-size:12px; background:rgba(255,255,255,0.02); border-radius:0;">No samples match <strong>${title}</strong> (with the median ± MAD threshold).</div>`;
@@ -5758,8 +5758,8 @@ async function analysisRenderFrontier() {
   function _paretoCountCell(m) {
     const c = _paretoCount[m] || 0;
     const intensity = _maxParetoCount > 0 ? c / _maxParetoCount : 0;
-    const color = c === 0 ? 'rgba(255,255,255,0.3)' :
-      `rgba(153,97,255,${0.45 + intensity*0.45})`;
+    const color = c === 0 ? '#999999' :
+      `rgba(184,148,255,${0.75 + intensity*0.25})`;
     return `<td style="text-align:center; font-weight:800; color:${color}; font-variant-numeric:tabular-nums; padding:5px 8px;">${c}/${metricCols.length}</td>`;
   }
   const tableHTML = `
@@ -6194,7 +6194,7 @@ async function analysisRenderProgression() {
       <span style="display:inline-flex; align-items:center; gap:5px;"><span style="display:inline-block; width:20px; height:2px; background:#f59e0b;"></span>Best-so-far</span>
       <span style="opacity:0.5;">·</span>
       ${families.map(f => `<span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:8px; height:8px; border-radius:50%; background:${_familyColor(f)}; display:inline-block;"></span>${f}</span>`).join('')}
-      <span style="color:rgba(255,255,255,0.4);">· Y up = better</span>
+      <span style="color:var(--text-muted);">· Y up = better</span>
       ${ma ? `<span style="margin-left:auto; color:#38bdf8;">▲ ${displayModelName(ma)}</span>` : ''}
       ${mb ? `<span style="color:#f472b6;">▲ ${displayModelName(mb)}</span>` : ''}
     </div>

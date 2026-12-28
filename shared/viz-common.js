@@ -160,7 +160,7 @@ function buildScalar1DCalib(canvas, opts) {
   });
 
   const grid = opts.gridColor || 'rgba(255,255,255,0.05)';
-  const tick = opts.yTickColor || 'rgba(255,255,255,0.4)';
+  const tick = opts.yTickColor || '#999999';
   const axis = (title) => ({ type: 'linear', min: aMin, max: aMax,
     title: title ? { display: true, text: title, color: 'rgba(255,255,255,0.5)', font: { size: 10 } } : { display: false },
     ticks: { color: tick, maxTicksLimit: 6, font: { size: 9 } }, grid: { color: grid } });
@@ -230,7 +230,7 @@ function buildScalar1DResidualScatter(canvas, opts) {
   }
 
   const grid = opts.gridColor || 'rgba(255,255,255,0.05)';
-  const tick = opts.yTickColor || 'rgba(255,255,255,0.4)';
+  const tick = opts.yTickColor || '#999999';
   const mkTitle = t => t ? { display: true, text: t, color: 'rgba(255,255,255,0.5)', font: { size: 10 } } : { display: false };
 
   return new Chart(canvas.getContext('2d'), {
@@ -280,9 +280,9 @@ function buildScalar1DResidualHist(canvas, opts) {
         tooltip: { callbacks: { title: items => `err ≈ ${items[0].label}`, label: c => `${c.parsed.y} samples` } } },
       scales: {
         x: { title: { display: true, text: opts.xTitle || 'error (pred − GT)', color: 'rgba(255,255,255,0.5)', font: { size: 10 } },
-             ticks: { color: 'rgba(255,255,255,0.4)', maxTicksLimit: 7, font: { size: 8 } }, grid: { display: false } },
+             ticks: { color: '#999999', maxTicksLimit: 7, font: { size: 8 } }, grid: { display: false } },
         y: { title: { display: true, text: opts.yTitle || 'count', color: 'rgba(255,255,255,0.5)', font: { size: 10 } },
-             ticks: { color: 'rgba(255,255,255,0.4)', maxTicksLimit: 4, font: { size: 8 } }, grid: { color: grid } },
+             ticks: { color: '#999999', maxTicksLimit: 4, font: { size: 8 } }, grid: { color: grid } },
       },
     },
   });
@@ -316,9 +316,9 @@ function buildScalar1DErrorByQuantile(canvas, opts) {
         tooltip: { callbacks: { title: items => `GT ${items[0].label}`, label: c => `MAE ${c.parsed.y.toFixed(3)}` } } },
       scales: {
         x: { title: { display: true, text: opts.xTitle || 'ground-truth band', color: 'rgba(255,255,255,0.5)', font: { size: 10 } },
-             ticks: { color: 'rgba(255,255,255,0.4)', font: { size: 8 } }, grid: { display: false } },
+             ticks: { color: '#999999', font: { size: 8 } }, grid: { display: false } },
         y: { beginAtZero: true, title: { display: true, text: opts.yTitle || 'MAE', color: 'rgba(255,255,255,0.5)', font: { size: 10 } },
-             ticks: { color: 'rgba(255,255,255,0.4)', maxTicksLimit: 4, font: { size: 8 } }, grid: { color: grid } },
+             ticks: { color: '#999999', maxTicksLimit: 4, font: { size: 8 } }, grid: { color: grid } },
       },
     },
   });

@@ -1,6 +1,6 @@
 {
   "generated": "2026-06-16T17:30:16.329862",
-  "total_samples": 864,
+  "total_samples": 865,
   "filters": {
     "models": [
       "atlasnet",
@@ -2422,6 +2422,16 @@
       "src": 229,
       "num_points": 8192,
       "path": "deepsdf/deepwheel_3d_3d/200/sample_00011.bin"
+    },
+    {
+      "model": "deepsdf",
+      "train_size": 200,
+      "size": "XL",
+      "dataset": "deepwheel_3d_3d",
+      "sample": 12,
+      "src": 22,
+      "num_points": 8192,
+      "path": "deepsdf/deepwheel_3d_3d/200/sample_00012.bin"
     },
     {
       "model": "deepsdf",

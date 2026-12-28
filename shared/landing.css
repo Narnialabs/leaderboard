@@ -12,6 +12,7 @@
   min-height: clamp(520px, calc(100svh - 190px), 760px);
   padding: 56px 0 72px;
 }
+.hero picture { display: contents; }
 .hero-image {
   position: absolute;
   top: calc(50% - 20px);  /* the caption stays clear of the front wheel */
@@ -167,10 +168,8 @@
 
   .leaders, .leaders tbody { display: block; }
   .leaders thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .leaders tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 20px 0; }
+  .leaders tbody tr { display: grid; gap: 12px 16px; padding: 20px 0; }
   .leaders :is(tbody th, td) { width: auto; padding: 0; }
-  .leaders :is(tbody th, td.overall, td:last-child) { grid-column: 1 / -1; }
-  .leaders td:last-child { text-align: left; }
   .leaders summary { padding: 4px 0; }
   .leaders td::before { display: block; color: var(--text-muted); font-size: 13px; font-weight: 400; line-height: 1.4; }
   .leaders td[data-size]::before { content: attr(data-size); }
@@ -190,7 +189,33 @@
   .champion-scroll td:nth-child(6) a::before { content: 'XL'; }
   .champion-scroll td:nth-child(7)::before { content: 'Geometric mean  '; color: var(--text-tertiary); font-weight: 400; }
 
-  .featured-grid, .method { grid-template-columns: 1fr; gap: 28px; }
   .project { margin-top: 48px; }
   .roadmap small { display: block; margin: 0; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  /* A tablet: the task on the left, its four sizes beside it, the champion and the link below them. */
+  .leaders tbody tr { grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 1fr)); }
+  .leaders tbody th { grid-row: span 2; }
+  .leaders td[data-size] { font-size: 14px; line-height: 1.5; }
+  .leaders :is(td.overall, td:last-child) { grid-column: span 2; }
+  .leaders td:last-child { align-self: end; }
+  .leaders td:last-child, .task-link { font-size: 14px; }
+
+  .featured-grid { gap: 16px; }
+  .featured-card strong { font-size: 16px; }
+  .method { grid-template-columns: 1fr; gap: 24px; }
+  .method li { display: grid; grid-template-columns: 140px 1fr; }
+  .method p { max-width: none; margin-top: 2px; }
+}
+@media (max-width: 640px) {
+  .leaders tbody tr { grid-template-columns: 1fr 1fr; }
+  .leaders :is(tbody th, td.overall, td:last-child) { grid-column: 1 / -1; }
+  .leaders td:last-child { text-align: left; }
+  /* A phone lists the overall champions. Opening a task adds its leader at each size. */
+  @supports selector(:has(a)) {
+    .leaders summary::before { content: 'Leaders at each size · '; }
+    .leaders tr:not(:has(details[open])) td[data-size] { display: none; }
+  }
+
+  .featured-grid, .method { grid-template-columns: 1fr; gap: 28px; }
 }

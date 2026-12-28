@@ -17,20 +17,11 @@ function fieldImagePaths(model, dataset, key, size) {
 
 // A model may have metrics but no published geometry. Only link to a slot
 // if both sides of the comparison have a viewer for the requested channel.
-function representativeSlots(manifest, dataset, target, size, channel, models) {
-  const group = manifest?.representative_samples?.find(g =>
-    g.dataset === dataset && g.target_key === target && g.size === size);
-  if (!group || !channel) return new Map();
-  const slots = new Map();
-  for (const entry of manifest.entries || []) {
-    if (entry.dataset !== dataset || entry.target_key !== target ||
-        entry.size !== size || entry.dimension !== channel || !models.includes(entry.model)) continue;
-    if (!slots.has(entry.sample)) slots.set(entry.sample, new Set());
-    slots.get(entry.sample).add(entry.model);
-  }
-  return new Map(group.samples
-    .filter(s => models.every(m => slots.get(s.slot)?.has(m)))
-    .map(s => [s.sample_index, s.slot]));
+function representativeSlots(index, dataset, target, size, channel, models) {
+  const board = index?.boards?.[[dataset, target, size].join('|')];
+  const published = board?.channels[channel]?.models || [];
+  if (!models.every(m => published.includes(m))) return new Map();
+  return new Map(board.samples.map(([slot, sampleIndex]) => [sampleIndex, slot]));
 }
 
 // Samples counts distinct designs. A vector with Axis All needs a separate
