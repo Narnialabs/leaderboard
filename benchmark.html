@@ -156,6 +156,8 @@
     box-shadow: 1px 0 var(--glass-border);
   }
   #ranking-table .rank-winner .model-cell { background: #192921; }
+  .pooled-text { margin:10px 0 0; max-width:80ch; font-size:13px; line-height:1.55; color:var(--text-secondary); }
+  #pooled-datasets { margin-top:12px; }
   .model-cell a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #9961ff; }
   .model-cell a:hover { color: #c8afff; }
   .metric-choices { display:flex; flex-wrap:wrap; gap:6px 16px; padding:10px 0; }
@@ -312,6 +314,14 @@ window.addEventListener('unhandledrejection', function(e) {
       <tbody id="ranking-body"></tbody>
     </table>
   </div>
+  <p class="pooled-text" id="ranking-note" hidden></p>
+</div>
+
+<!-- ═══ Prediction over all datasets: scores only, then one dataset for its errors ═══ -->
+<div class="glass" style="padding:16px 20px; margin-bottom:16px; display:none;" id="pooled-section">
+  <div class="section-label">Errors and predicted results</div>
+  <p class="pooled-text">Each dataset has its own quantities and units, so errors are not averaged over datasets. Choose one to see its errors and predicted results.</p>
+  <div class="pill-wrap" id="pooled-datasets"></div>
 </div>
 
 <!-- ═══ 2. CHARTS ROW: Weights + Radar ═══ -->
@@ -424,7 +434,8 @@ let state = {
   // source family) + `target` (scenario or channel discriminator). Those resolve
   // to the canonical `dataset` (split id) + `targetKey` used for paths/summary.
   // `target === 'all'` aggregates an umbrella's problems (per-umbrella leaderboard
-  // for scenario-type; dataset-level for channel-type). `axis` (x/y/z) refines the
+  // for scenario-type; dataset-level for channel-type). No umbrella at all is the
+  // view "All", for both tasks. `axis` (x/y/z) refines the
   // per-sample viewer + metrics table only — BenchRank stays per-component.
   umbrella: null,
   target: null,
@@ -573,7 +584,7 @@ async function refreshDetails() {
 // The dataset, target and component of the two views that a plain link opens.
 function openingBoard() {
   if (state.dataScale && state.dataScale !== 'Extra Large') return null;
-  if (state.task === 'generation') return state.umbrella ? null : [null, null, null];
+  if (!state.umbrella) return [null, null, null];
   const { dim, outputType, umbrella, target, dimension, axis } = state;
   return [dim, outputType, umbrella, target, dimension, axis].join() === '3d,field,DeepJEB,vertical,stress,'
     ? ['deepjeb_3d_2d_vertical', 'displacement+stress', 'stress'] : null;
@@ -592,7 +603,7 @@ async function loadAllData() {
   if (_initialLoad) {
     _initialLoad = false;
     const board = openingBoard();
-    if (board) for (const load of [loadLeaderboard, loadMetricsRanking]) {
+    if (board) for (const load of isPooledPrediction() ? [loadLeaderboard] : [loadLeaderboard, loadMetricsRanking]) {
       load(cat, 'XL', ...board, state.branch).catch(() => {});
     }
   }
@@ -643,7 +654,7 @@ function showLoading(show) {
     // retry (Dim/Task/Output pill click → loadAllData again) would otherwise
     // re-show the stale error while the new fetch is in flight.
     el.innerHTML = 'Loading data...';
-    ['ranking-section','chart-section','metrics-section','visual-section','details-section']
+    ['ranking-section','pooled-section','chart-section','metrics-section','visual-section','details-section']
       .forEach(id => document.getElementById(id).style.display = 'none');
   }
 }
@@ -693,29 +704,21 @@ function renderLevel2Filters(opts) {
   //    datasets collapse to one pill; the per-problem discriminator (load case /
   //    region / analysis / channel) moves to the Target row below. ──
   const { order: umbrellas, byUmbrella } = umbrellasInData(allSummaryData);
-  const isPred = state.task === 'prediction';
-  // Prediction: auto-select the first umbrella (no cross-source "All" — that is a
-  // separate generalist concern). Generation: keep the cross-dataset "All".
-  if (isPred) {
-    // Drop a stale umbrella (e.g. from a URL that no longer matches this category).
-    if (state.umbrella && !umbrellas.includes(state.umbrella)) {
-      state.umbrella = null; state.target = null; state.dataset = null; state.targetKey = null;
-    }
-    if (!state.umbrella && umbrellas.length) selectUmbrella(umbrellas[0]);
+  // "All" ranks the models over every dataset. It also replaces a dataset that this
+  // category does not have, for example from an old link.
+  if (state.task !== 'prediction' || !umbrellas.includes(state.umbrella)) {
+    // Re-resolve the selected family after a reload, including old dataset links.
+    selectUmbrella(umbrellas.includes(state.umbrella) ? state.umbrella : 'all');
+  } else if (!state.dataset) {
     // Restored from URL (umbrella set but dataset not yet resolved): resolve the
     // split dataset/targetKey from the saved target, preserving component/axis.
     // (scenario-type Target=All legitimately leaves dataset null — selectTarget
     // re-derives it deterministically, so this stays idempotent.)
-    else if (state.umbrella && !state.dataset) {
-      selectTarget(state.target || 'all', null, true);
-    }
-  } else {
-    // Re-resolve the selected family after a reload, including old dataset links.
-    selectUmbrella(umbrellas.includes(state.umbrella) ? state.umbrella : 'all');
+    selectTarget(state.target || 'all', null, true);
   }
 
-  const allBtn = isPred ? '' : `<button class="filter-pill ${!state.umbrella?'active':''}"
-          onclick="setUmbrella('all',this)">All</button>`;
+  const allBtn = `<button class="filter-pill ${!state.umbrella?'active':''}"
+          onclick="setUmbrella('all',this)">${pooledName()}</button>`;
   document.getElementById('dataset-filter').innerHTML = `
     <span class="filter-label">Dataset</span>
     <span class="pill-wrap">${allBtn}
@@ -750,7 +753,7 @@ function selectUmbrella(u) {
   state.umbrella = (u === 'all') ? null : u;
   state.target = null; state.dataset = null; state.targetKey = null;
   state.dimension = null; state.axis = null;
-  if (!state.umbrella) return;                       // generation cross-dataset "All"
+  if (!state.umbrella) return;                       // cross-dataset "All"
   if (state.task !== 'prediction') {                 // generation: umbrella == one dataset id
     state.dataset = (umbrellasInData(allSummaryData).byUmbrella[u] || [])[0] || null;
     return;
@@ -782,6 +785,64 @@ function selectTarget(key, tgts, preserveSub) {
   state.targetKey = opt.targetKey;
 }
 
+// Prediction with no dataset selected. The errors of two datasets have different units, so
+// this view shows scores only.
+function isPooledPrediction() { return state.task === 'prediction' && !state.umbrella; }
+
+// The datasets that one pooled ranking covers: those that share models with the first one.
+// Only 1D leaves one out. Its time-series models run on CMAPSS alone, so "All" is tabular.
+function pooledUmbrellas() {
+  const { order } = umbrellasInData(allSummaryData);
+  const models = u => new Set(allSummaryData.filter(r => datasetUmbrella(r['Dataset']) === u).map(r => r['Model Name']));
+  const first = models(order[0]);
+  return order.filter(u => [...models(u)].some(model => first.has(model)));
+}
+function pooledName() {
+  return pooledUmbrellas().length < umbrellasInData(allSummaryData).order.length ? 'All tabular' : 'All';
+}
+
+// The board of one dataset over all its targets.
+function loadUmbrellaBoard(cat, size, umbrella) {
+  const ids = umbrellasInData(allSummaryData).byUmbrella[umbrella];
+  const key = ids.length > 1 ? umbrellaLeaderboardKey(allSummaryData, umbrella) : ids[0];
+  return loadLeaderboard(cat, size, key, null, undefined, state.branch);
+}
+
+// The pooled board, reduced to its scores and joined with the score on each dataset. A pooled
+// score is the geometric mean of the model's own boards, so it does not depend on which other
+// models are listed. boards[i] is null when that file could not be read: no column then.
+function pooledBoard(rows, umbrellas, boards) {
+  const models = new Set(filteredSummary.map(row => row['Model Name']));
+  return rows.filter(row => models.has(row.Model)).map((row, i) => {
+    const scores = { Rank: i + 1, Model: row.Model, 'Total Score': row['Total Score'] };
+    umbrellas.forEach((u, k) => {
+      if (boards[k]) scores[u + ' Score'] = boards[k].find(r => r.Model === row.Model)?.['Total Score'] ?? null;
+    });
+    return scores;
+  });
+}
+
+function renderPooledSection(data) {
+  const pooled = isPooledPrediction() && data.length > 0;
+  document.getElementById('pooled-section').style.display = pooled ? 'block' : 'none';
+  const note = document.getElementById('ranking-note');
+  note.hidden = !pooled;
+  if (!pooled) return;
+  const { order } = umbrellasInData(allSummaryData);
+  const apart = order.filter(u => !pooledUmbrellas().includes(u));
+  note.textContent = 'The total score is the geometric mean over every target, component and axis, so a dataset with more of them counts more.'
+    + (data.some(row => Object.values(row).includes(null)) ? ' A dash marks a dataset that the model was not run on.' : '')
+    + (apart.length ? ` Time-series models share no dataset with these, so ${apart.join(', ')} has its own ranking.` : '');
+  document.getElementById('pooled-datasets').innerHTML = order.map(u =>
+    `<button class="filter-pill" onclick="pickDataset('${u}')">${u}</button>`).join('');
+}
+
+function pickDataset(u) {
+  const pill = [...document.querySelectorAll('#dataset-filter .filter-pill')].find(b => b.textContent.trim() === u);
+  setUmbrella(u, pill);
+  pill.focus({ preventScroll: true });
+}
+
 function setUmbrella(u, btn) {
   selectUmbrella(u);
   if (btn) { btn.parentElement.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active')); btn.classList.add('active'); }
@@ -790,9 +851,9 @@ function setUmbrella(u, btn) {
   applyFilters();
 }
 
-// Level3 (Target / Component) shows for every prediction task; the Target row is
-// the per-umbrella discriminator (scenario or channel). Generation has neither.
-function hasLevel3Filter() { return state.task === 'prediction'; }
+// Level3 (Target / Component) shows for every dataset of a prediction task; the Target row
+// is the per-umbrella discriminator (scenario or channel). Generation has neither.
+function hasLevel3Filter() { return state.task === 'prediction' && !!state.umbrella; }
 
 // Component drill-down exists when the current (dataset, targetKey) carries ≥2
 // physical quantities (data-driven — covers 3D field displacement/stress AND
@@ -951,6 +1012,8 @@ async function applyFilters() {
     }
   }
   filteredSummary = filterSummaryData(allSummaryData, filters);
+  const pooled = isPooledPrediction() ? pooledUmbrellas() : null;
+  if (pooled) filteredSummary = filteredSummary.filter(row => pooled.includes(datasetUmbrella(row['Dataset'])));
   document.getElementById('filters-summary').textContent = filterSummary();
 
   // Load BenchRank leaderboard + metrics CSV (per-size, per-dataset, per-targetkey when available).
@@ -969,10 +1032,16 @@ async function applyFilters() {
   let leaderboardData = [], metricsData = [];
   try {
     const lbP = loadLeaderboard(cat, sc, pathDataset, state.targetKey, compForPath || undefined, state.branch, axisForPath || undefined);
-    const mrP = loadMetricsRanking(cat, sc, pathDataset, state.targetKey, compForPath || undefined, state.branch, axisForPath || undefined);
-    const [lb, mr] = await Promise.all([lbP, mrP]);
-    leaderboardData = lb || [];
-    metricsData = mr || [];
+    if (pooled) {
+      const [lb, ...boards] = await Promise.all([lbP,
+        ...pooled.map(u => loadUmbrellaBoard(cat, sc, u).catch(() => null))]);
+      if (myToken === _applyFiltersToken) leaderboardData = pooledBoard(lb, pooled, boards);
+    } else {
+      const mrP = loadMetricsRanking(cat, sc, pathDataset, state.targetKey, compForPath || undefined, state.branch, axisForPath || undefined);
+      const [lb, mr] = await Promise.all([lbP, mrP]);
+      leaderboardData = lb || [];
+      metricsData = mr || [];
+    }
   } catch(e) { console.warn('Leaderboard CSV load failed:', e); }
 
   // Stale-response bail-out: a newer applyFilters has started.  Skip render
@@ -987,12 +1056,16 @@ async function applyFilters() {
 
   // 1) BenchRank Rankings
   renderRankingTable(leaderboardData);
+  renderPooledSection(leaderboardData);
   // 2) Charts
   renderWeightsChart(metricsData);
-  renderRadarChart(leaderboardData);
+  renderRadarChart(pooled ? [] : leaderboardData);
   // 3) Summary Metrics (sorted by BenchRank ranking)
-  const sortedSummary = sortByRankOrder(filteredSummary, rankOrder, 'Model Name');
-  renderMetricsTable(sortedSummary);
+  const sortedSummary = pooled ? [] : sortByRankOrder(filteredSummary, rankOrder, 'Model Name');
+  if (pooled) {
+    document.getElementById('metrics-section').style.display = 'none';
+    updateSampleCountVisibility();   // no gallery to do it: keep the count valid for the link
+  } else renderMetricsTable(sortedSummary);
   // 4) Visual Inference (sorted by BenchRank ranking)
   renderVisualSection(sortedSummary, rankOrder);
   // 5) BenchRank Details
@@ -1019,7 +1092,7 @@ function comparisonPrompt() {
 
 function boardScopeLabel() {
   const { dataset, umbrella, task, target, targetKey, dimension, axis } = state;
-  if (!dataset) return umbrella ? umbrella + ' · All scenarios' : 'All datasets';
+  if (!dataset) return umbrella ? umbrella + ' · All scenarios' : pooledName() + ' datasets';
   const parts = [displayDataset(dataset)];
   if (task === 'prediction') {
     const scenario = datasetScenarioToken(dataset);
@@ -1050,6 +1123,9 @@ function renderRankingTable(data) {
   if (data.length) groups = groups
     .map(g => ({ ...g, metrics: g.metrics.filter(m => data.some(r => !isNaN(parseFloat(r[m])))) }))
     .filter(g => g.metrics.length);
+  const scoreCols = isPooledPrediction() ? headers.filter(h => h.endsWith(' Score') && h !== 'Total Score') : [];
+  if (scoreCols.length) groups = [{ category: 'Score on each dataset', color: 'rgb(255 255 255 / 4%)',
+    textColor: 'rgba(255,255,255,0.55)', metrics: scoreCols }];
   const infoCols = ['Rank', 'Model', 'Total Score'];
   // Ordered column list: info + grouped metrics
   const orderedCols = [...infoCols];
@@ -1071,7 +1147,7 @@ function renderRankingTable(data) {
   compare.setAttribute?.('aria-disabled', 'true');
   compare.textContent = prompt || 'Select 2 to compare';
   let colRow = orderedCols.map((h,i) => {
-    const short = shortMetricLabel(h);
+    const short = scoreCols.includes(h) ? h.replace(/ Score$/, '') : shortMetricLabel(h);
     const dir = h.includes('↑') ? ' ↑' : h.includes('↓') ? ' ↓' : '';
     const isMetric = allMetrics.includes(h);
     const cls = h === 'Rank' ? ' text-align:center;' : isMetric ? ' text-align:right;' : '';
@@ -1101,6 +1177,10 @@ function renderRankingTable(data) {
           ${parseFloat(val).toFixed(1)}
           <span class="score-bar" style="width:${pct*0.32}px; background:${getScoreColor(val)};"></span>
         </td>`;
+      }
+      if (scoreCols.includes(h)) {
+        return val == null ? '<td class="metric-cell">-</td>'
+          : `<td class="metric-cell" style="color:${getScoreColor(val)};">${val.toFixed(1)}</td>`;
       }
       if (allMetrics.includes(h) && typeof val === 'number' && !isNaN(val)) {
         return `<td class="metric-cell" style="color:${getHeatmapColor(normalizeMetric(val,ranges[h]))};">${formatMetricValue(val,h,ranges[h])}</td>`;
@@ -2990,7 +3070,7 @@ function compareCells(a, b, ascending) {
 function sortTable(id, col) {
   const state = sortState[id];
   const key = state.columns[col];
-  state.asc = state.col === col ? !state.asc : !/↑|^(Total|Unified) Score$/.test(key);
+  state.asc = state.col === col ? !state.asc : !/↑| Score$/.test(key);
   state.col = col;
   const tbody = document.getElementById(id === 'details' ? 'details-body-table' : id + '-body');
   const header = document.getElementById(id + '-head').querySelector('tr:last-child');

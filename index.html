@@ -79,7 +79,7 @@
             <details><summary>11 models</summary>GeoFLARE, GeoTransolver, HNO, Transolver-3, DoMINO, Transolver, Transolver++, RegDGCNN, LinearNO, GeoFNO, PointNet</details></th>
           <td data-size="S" class="is-champion">GeoFLARE</td><td data-size="M" class="is-champion">GeoFLARE</td><td data-size="L">HNO</td><td data-size="XL">HNO</td>
           <td class="overall">GeoFLARE</td>
-          <td><a class="task-link" href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=field&amp;u=DeepJEB&amp;t=all&amp;scale=Extra+Large">XL ranking, DeepJEB only →</a></td>
+          <td><a class="task-link" href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=field&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
         </tr>
         <tr>
           <th scope="row">3D generation
@@ -95,7 +95,7 @@
             <details><summary>10 models</summary>PointNet, DGCNN, PointNet++, PointNet++ Lite, PCT, PCT-Small, Point Transformer, Point Transformer-Small, PointMLP, PointMLP-Elite</details></th>
           <td data-size="S" class="is-champion">Point Transformer-Small</td><td data-size="M">PointNet</td><td data-size="L" class="is-champion">Point Transformer-Small</td><td data-size="XL" class="is-champion">Point Transformer-Small</td>
           <td class="overall">Point Transformer-Small</td>
-          <td><a class="task-link" href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=scalar&amp;u=DeepJEB&amp;t=all&amp;scale=Extra+Large">XL ranking, DeepJEB only →</a></td>
+          <td><a class="task-link" href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=scalar&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
         </tr>
         <tr>
           <th scope="row">2D field prediction
@@ -103,7 +103,7 @@
             <details><summary>8 models</summary>U-Net, ResNet-UNet, Attention U-Net, U-Net++, SegFormer-B0, FPN (ResNet-18), GLPN, DPT-Hybrid</details></th>
           <td data-size="S">U-Net++</td><td data-size="M">U-Net++, Attention U-Net</td><td data-size="L">U-Net++</td><td data-size="XL" class="is-champion">FPN (ResNet-18)</td>
           <td class="overall">FPN (ResNet-18)</td>
-          <td><a class="task-link" href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=field&amp;u=DeepJEB&amp;t=all&amp;scale=Extra+Large">XL ranking, DeepJEB only →</a></td>
+          <td><a class="task-link" href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=field&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
         </tr>
         <tr>
           <th scope="row">2D generation
@@ -119,7 +119,7 @@
             <details><summary>7 models</summary>SimpleCNN, ResNet-18, ResNet-34, EfficientNet-B0, ConvNeXt-Tiny, DenseNet-121, ViT-Tiny</details></th>
           <td data-size="S">SimpleCNN</td><td data-size="M">SimpleCNN</td><td data-size="L" class="is-champion">ConvNeXt-Tiny</td><td data-size="XL" class="is-champion">ConvNeXt-Tiny</td>
           <td class="overall">ConvNeXt-Tiny</td>
-          <td><a class="task-link" href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=scalar&amp;u=DeepJEB&amp;t=all&amp;scale=Extra+Large">XL ranking, DeepJEB only →</a></td>
+          <td><a class="task-link" href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=scalar&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
         </tr>
         <tr>
           <th scope="row">1D scalar prediction, tabular
@@ -127,7 +127,7 @@
             <details><summary>10 models</summary>MLP, FT-Transformer, NODE, TabNet, TabPFN, XGBoost, LightGBM, Random Forest, Gaussian Process, Ridge</details></th>
           <td data-size="S" class="is-champion">TabPFN</td><td data-size="M" class="is-champion">TabPFN</td><td data-size="L" class="is-champion">TabPFN</td><td data-size="XL">NODE</td>
           <td class="overall">TabPFN</td>
-          <td><a class="task-link" href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;u=Airfoil&amp;t=all&amp;scale=Extra+Large">XL ranking, Airfoil only →</a></td>
+          <td><a class="task-link" href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
         </tr>
         <tr>
           <th scope="row">1D scalar prediction, time series
@@ -135,7 +135,7 @@
             <details><summary>6 models</summary>LSTM, BiLSTM, DCNN, TCN, CNN-LSTM, DAST</details></th>
           <td data-size="S">CNN-LSTM</td><td data-size="M" class="is-champion">TCN</td><td data-size="L" class="is-champion">TCN</td><td data-size="XL">DAST</td>
           <td class="overall">TCN</td>
-          <td><a class="task-link" href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;u=CMAPSS&amp;t=all&amp;scale=Extra+Large">XL ranking, CMAPSS only →</a></td>
+          <td><a class="task-link" href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;u=CMAPSS&amp;t=all&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
         </tr>
       </tbody>
     </table>
@@ -146,7 +146,7 @@
       S, M, L and XL carry equal weight. A missing or zero score counts as 0.01. Two names in one cell have the same score to two decimals.</p>
     <p>A score covers the datasets that a model was run on. GeoFLARE, GeoTransolver, GeoFNO and DoMINO were not run on every 3D field dataset.
       The tabular and time-series models of 1D scalar prediction share no dataset, so each group has its own champion.</p>
-    <p>Select a score to open its source CSV. A link that names one dataset opens the ranking for that dataset only, where another model may lead.</p>
+    <p>Select a score to open its source CSV. An XL ranking also lists the score of each model on each dataset.</p>
     <div class="champion-scroll" tabindex="0" role="region" aria-label="Overall champions by task">
       <table>
         <thead><tr><th scope="col">Task</th><th scope="col">Champion</th>
