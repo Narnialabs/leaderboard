@@ -7,8 +7,8 @@
   const CUT = {"handle":[[-0.75,0.4503,0.6516],[-0.65,0.4284,0.5992],[-0.55,0.4068,0.567],[-0.45,0.3854,0.5516],[-0.35,0.3644,0.5411],[-0.25,0.3436,0.5334],[-0.15,0.3231,0.5273],[-0.05,0.3029,0.5223],[0.05,0.2829,0.5176],[0.15,0.2631,0.5133],[0.25,0.2436,0.5101],[0.35,0.2243,0.5083],[0.45,0.2053,0.5091],[0.55,0.1867,0.5144],[0.65,0.1685,0.5351],[0.75,0.1508,0.5735]],"labels":{"cfd":0.6,"ai":-0.63}};
   // Metres across the car: 0 is the middle, positive is the far side, which shows the CFD field.
   const FAR = 0.98, NEAR = -1.02;
-  const SWING = 0.5;      // a quarter of the car's width to each side
-  const PERIOD = 16;      // seconds for one swing there and back
+  const MIDDLE = (FAR + NEAR) / 2, SWING = (FAR - NEAR) / 2;  // from one side to the other
+  const PERIOD = 10;      // seconds for one swing there and back
   const PER_PICTURE = 5;  // metres across the car for a drag over the whole width of the picture
 
   const hero = document.querySelector('.hero');
@@ -21,7 +21,7 @@
     precision highp float;
     uniform sampler2D cfd, first, second, map;
     uniform vec2 view, cells;
-    uniform float cut, size, shown;
+    uniform float cut, size, shown, line;
     // Lateral place of the body at a map cell, in metres. 9 is beside the car.
     float body(vec2 cell) {
       vec4 m = texture2D(map, (cell + .5) / cells);
@@ -49,10 +49,10 @@
       vec4 color = mix(model, truth, smoothstep(-.7, .7, far));
       float thick = view.x / 1640., half_ = max(.8, .95 * thick);
       // Fade the line where the body turns away, because the map is too coarse there.
-      float line = (1. - smoothstep(half_ - .5, half_ + .7, abs(far))) * (1. - smoothstep(.03, .09, length(g))) * shown;
-      float glow = .16 * exp(-abs(far) / (5. * max(1., thick))) * shown;
-      color.rgb = mix(color.rgb, vec3(.93, .89, 1.) * color.a, line);
-      color.rgb += vec3(.6, .38, 1.) * glow * color.a * (1. - line);
+      float core = (1. - smoothstep(half_ - .5, half_ + .7, abs(far))) * (1. - smoothstep(.03, .09, length(g))) * line;
+      float glow = .16 * exp(-abs(far) / (5. * max(1., thick))) * line;
+      color.rgb = mix(color.rgb, vec3(.93, .89, 1.) * color.a, core);
+      color.rgb += vec3(.6, .38, 1.) * glow * color.a * (1. - core);
       gl_FragColor = color;
     }`;
 
@@ -105,7 +105,7 @@
     [truth, first, first, map].forEach((picture, unit) => texture(unit, picture));
     ['cfd', 'first', 'second', 'map'].forEach((name, unit) => gl.uniform1i(gl.getUniformLocation(made, name), unit));
     gl.uniform2f(gl.getUniformLocation(made, 'cells'), map.naturalWidth, map.naturalHeight);
-    uniforms = Object.fromEntries(['view', 'cut', 'size', 'shown'].map(name => [name, gl.getUniformLocation(made, name)]));
+    uniforms = Object.fromEntries(['view', 'cut', 'size', 'shown', 'line'].map(name => [name, gl.getUniformLocation(made, name)]));
     canvas.addEventListener('webglcontextlost', () => {
       cancelAnimationFrame(request);
       gl = null;
@@ -130,6 +130,10 @@
     gl.uniform1f(uniforms.cut, cut);
     gl.uniform1f(uniforms.size, sizeShown);
     gl.uniform1f(uniforms.shown, shown);
+    // The sides of the car are almost parallel to the cut, where a line would break up.
+    const line = Math.max(0, Math.min(1, (cut + 0.78) / 0.08, (0.9 - cut) / 0.08));
+    gl.uniform1f(uniforms.line, shown * line);
+    handle.style.opacity = playing ? line : 1;
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     const [x, y] = place(cut);
     handle.style.left = x * 100 + '%';
@@ -151,7 +155,7 @@
     if (playing) {
       phase += step * 2 * Math.PI / PERIOD;
       offset *= Math.exp(-step / 0.7);
-      cut = SWING * Math.sin(phase) + offset;
+      cut = MIDDLE + SWING * Math.sin(phase) + offset;
     }
     const towards = (from, to) => Math.abs(to - from) < 0.004 ? to : from + (to - from) * (1 - Math.exp(-step / 0.12));
     const changing = playing || shown !== 1 || sizeShown !== size;
@@ -172,8 +176,8 @@
     play.setAttribute('aria-label', on ? 'Stop the moving line' : 'Move the line automatically');
     play.classList.toggle('is-playing', on);
     // Start from the place where the line is now, and ease into the swing.
-    phase = Math.asin(Math.max(-1, Math.min(1, cut / SWING)));
-    offset = cut - SWING * Math.sin(phase);
+    phase = Math.asin(Math.max(-1, Math.min(1, (cut - MIDDLE) / SWING)));
+    offset = cut - MIDDLE - SWING * Math.sin(phase);
     report();
     redraw();
   }
@@ -223,6 +227,7 @@
         // Another size may have been chosen while the picture was loading.
         size = sizes.findIndex(b => b.getAttribute('aria-pressed') === 'true');
         $('.hero-caption a').href = sizes[size].dataset.result;
+        $('.is-ai small').textContent = 'trained on ' + sizes[size].textContent;
         redraw();
       });
     });
