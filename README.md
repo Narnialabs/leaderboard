@@ -93,7 +93,7 @@ Rankings are generated per dataset size (S/M/L/XL), with a switchable quality-on
 
 ## Reading the results
 
-**Overview** shows the leading model of every task at each training size, then three example results. 1D scalar prediction has one row for tabular and one for time-series models, because the two groups share no dataset. The large picture compares a CFD surface-pressure field with a published prediction for one car. Select a picture or its link to open that model and sample in Explorer.
+**Overview** shows the leading model of every task at each training size, then three example results. 1D scalar prediction has one row for tabular and one for time-series models, because the two groups share no dataset. The large picture compares a CFD surface-pressure field with a published prediction for one car. The white line between them moves by itself until you drag it. Choose 20 or 200 training cars to change the prediction. Select a picture or its link to open that model and sample in Explorer.
 
 | Example | Model | Output |
 |---|---|---|

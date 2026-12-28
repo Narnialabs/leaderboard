@@ -1,12 +1,34 @@
 {
  "hero": {
+  "source": "output/pred3d_field/hno/drivaerml_3d_2d_surface/pwss_coupled/pressure/S_00.bin",
+  "sha256": "7b6ec2fa964c6fdb2cd296b772e0802f6beef2f57fdc3896c528f98eb70fbc1b",
+  "files": {
+   "hero-1240.avif": "269dbb1d741ef2eeb67e5f406a5a1acf60ac45e2f2c86029220bb999784ad966",
+   "hero-1640.avif": "f4419c66c06a4295ce7597f5153a47e88832bc53800323d0cf3d03aacd14b4be",
+   "hero-2200.avif": "2eb12b088e61e44279fe6ffeaa2fc2371a90b3bbd044efac6ed3e8c17faa0d44",
+   "hero-1640.webp": "499f258ae596e152a3183752b071e4b730f77761b698afaf7edc67cd2662fd5e",
+   "hero-map.webp": "92fe89d4b56252bb2b82479accd14bf38881f7c7f906d5d297d475deeb2a0981"
+  },
+  "cut": "{\"handle\":[[-0.75,0.4503,0.6516],[-0.65,0.4284,0.5992],[-0.55,0.4068,0.567],[-0.45,0.3854,0.5516],[-0.35,0.3644,0.5411],[-0.25,0.3436,0.5334],[-0.15,0.3231,0.5273],[-0.05,0.3029,0.5223],[0.05,0.2829,0.5176],[0.15,0.2631,0.5133],[0.25,0.2436,0.5101],[0.35,0.2243,0.5083],[0.45,0.2053,0.5091],[0.55,0.1867,0.5144],[0.65,0.1685,0.5351],[0.75,0.1508,0.5735]],\"labels\":{\"cfd\":0.6,\"ai\":-0.63}}"
+ },
+ "hero-ai20": {
+  "source": "output/pred3d_field/hno/drivaerml_3d_2d_surface/pwss_coupled/pressure/S_00.bin",
+  "sha256": "7b6ec2fa964c6fdb2cd296b772e0802f6beef2f57fdc3896c528f98eb70fbc1b",
+  "files": {
+   "hero-ai20-1240.avif": "1f49ad85b10242a606f32df3be661adbd20e420f01a576876d942901606956f0",
+   "hero-ai20-1640.avif": "dcfab5c7d12275a5f4604796b7489d09a0e2c0d67759d41b56bf79a6d476185a",
+   "hero-ai20-2200.avif": "681eda916caf155961cb4ee01590f5a15f0b7c7c863f88329e67d77057eda4d1",
+   "hero-ai20-1640.webp": "8fdba5c28a4ef6cbccc85cd03f86b0d700bba2f03f333a54696e7f56edcfcacc"
+  }
+ },
+ "hero-ai200": {
   "source": "output/pred3d_field/hno/drivaerml_3d_2d_surface/pwss_coupled/pressure/XL_00.bin",
   "sha256": "3021342110255f5c001ea9d3867f917a52c654dc394a100db7a7c1b8e6d7b532",
   "files": {
-   "hero-1240.avif": "6487653dd122a5cb0b7eb1089846ae59b30e074f7ec1e8373b1e6d177e380113",
-   "hero-1640.avif": "a58ae5a0da2957ade411e471cf8460768afa8b0f44b28396bd8f8ce6fe9b62aa",
-   "hero-2200.avif": "b349ee53257906f9a0c2b92c94c5abe0547bb5c9d7c3ffd74d96a5661a3a7535",
-   "hero-1640.webp": "5159137e527f8e5b8c8a245603e097c5ad05905536dcbb796fe7cfd978496c76"
+   "hero-ai200-1240.avif": "862e358650cc38617a5db548954401c245848745c4dc6d641a1a2d834fbe05d9",
+   "hero-ai200-1640.avif": "1e62d2021cec06c87172d9599e18b56b7b2394231a8dd35fb14b254d23e8f7dc",
+   "hero-ai200-2200.avif": "a50231e99538dabe094260ca1bcba0eb71ea651ec2272cb6f027b2773a635db7",
+   "hero-ai200-1640.webp": "f50cc02b4f4d1d3c886f498192ffce690536e8b8b17464c3ddacd244f60f1223"
   }
  },
  "preview-stress": {

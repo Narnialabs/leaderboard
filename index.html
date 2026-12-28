@@ -36,7 +36,8 @@
 <link rel="stylesheet" href="shared/lib/fonts/d2coding.css">
 <link rel="stylesheet" href="shared/style.css?v=a2c7603c">
 <link rel="stylesheet" href="shared/mobile.css?v=8780d42a">
-<link rel="stylesheet" href="shared/landing.css?v=c669e273">
+<link rel="stylesheet" href="shared/landing.css?v=807d4212">
+<script defer src="shared/hero.js?v=879a4068"></script>
 </head>
 <body>
 <script src="shared/nav.js?v=fb985beb"></script>
@@ -45,14 +46,6 @@
 <main class="page-content landing">
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-figure">
-    <picture>
-      <source type="image/avif" srcset="shared/hero-1240.avif 1240w, shared/hero-1640.avif 1640w, shared/hero-2200.avif 2200w" sizes="(max-width: 900px) 135vw, 1180px">
-      <img class="hero-image" alt="" width="2200" height="1100" fetchpriority="high" src="shared/hero-1640.webp">
-    </picture>
-    <span class="hero-label is-cfd" aria-hidden="true">CFD simulation</span>
-    <span class="hero-label is-ai" aria-hidden="true">AI prediction</span>
-  </div>
   <div class="hero-copy">
     <h1 id="hero-title">Engineering AI Leaderboard</h1>
     <p><strong>PhysicsBench</strong> ranks 67 generative and predictive models for engineering design and simulation, on seven tasks and ten datasets. On each dataset, the models train on the same small sets of samples and are scored on the same held-out test data.</p>
@@ -62,8 +55,28 @@
       <a href="explorer.html">Explore results</a>
     </div>
   </div>
-  <p class="hero-caption"><span>Surface pressure on a DrivAerML test car, where lighter is higher.</span> <span>The white line separates the CFD simulation from HNO’s prediction after training on 200 cars.</span> <span>Both sides are interpolated from the same 8,192 points.</span>
-    <a href="explorer.html#view=detail&amp;exp=3d-pred-field%7Chno%7C200%7Cdrivaerml_3d_2d_surface&amp;variant=pwss_coupled&amp;channel=pressure&amp;at=viewer">Open this result in 3D →</a></p>
+  <div class="hero-figure">
+    <picture>
+      <source type="image/avif" srcset="shared/hero-1240.avif 1240w, shared/hero-1640.avif 1640w, shared/hero-2200.avif 2200w" sizes="(max-width: 900px) 135vw, 1180px">
+      <img class="hero-image" alt="" width="2200" height="1100" fetchpriority="high" src="shared/hero-1640.webp">
+    </picture>
+    <div class="hero-stage"></div>
+    <span class="hero-label is-cfd" aria-hidden="true">CFD simulation</span>
+    <span class="hero-label is-ai hero-live" aria-hidden="true">AI prediction</span>
+    <div class="hero-handle hero-live" role="slider" tabindex="0" aria-label="Share of the car that shows the CFD simulation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="49"></div>
+  </div>
+  <div class="hero-note">
+    <div class="hero-controls hero-live">
+      <span id="hero-sizes">HNO trained on</span>
+      <div class="hero-sizes" role="group" aria-labelledby="hero-sizes">
+        <button type="button" class="hero-size" aria-pressed="true" data-result="explorer.html#view=detail&amp;exp=3d-pred-field%7Chno%7C20%7Cdrivaerml_3d_2d_surface&amp;variant=pwss_coupled&amp;channel=pressure&amp;at=viewer">20 cars</button>
+        <button type="button" class="hero-size" aria-pressed="false" data-result="explorer.html#view=detail&amp;exp=3d-pred-field%7Chno%7C200%7Cdrivaerml_3d_2d_surface&amp;variant=pwss_coupled&amp;channel=pressure&amp;at=viewer">200 cars</button>
+      </div>
+      <button type="button" class="hero-play" aria-label="Move the line automatically"></button>
+    </div>
+    <p class="hero-caption"><span>Surface pressure on a DrivAerML test car, where lighter is higher.</span> <span class="hero-live">The white line separates the CFD simulation from HNO’s prediction.</span> <span class="hero-live">Both are interpolated from the same 8,192 points.</span>
+      <a href="explorer.html#view=detail&amp;exp=3d-pred-field%7Chno%7C20%7Cdrivaerml_3d_2d_surface&amp;variant=pwss_coupled&amp;channel=pressure&amp;at=viewer">Open this result in 3D →</a></p>
+  </div>
 </section>
 
 <section aria-labelledby="leaders-title">
