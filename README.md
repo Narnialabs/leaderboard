@@ -99,11 +99,11 @@ Rankings are generated per dataset size (S/M/L/XL), with a switchable quality-on
 |---|---|---|
 | DeepJEB | HNO | Stress under vertical loading |
 | HiLiftAeroML | HNO | Surface pressure on a high-lift aircraft |
-| DeepWheel | PointFlow | Generated 3D wheel |
+| DeepWheel | DeepSDF | Generated 3D wheel, chosen from 500 |
 
-Each **overall champion** has the highest geometric mean of the four domain-wide Quality Total Scores. All sizes carry equal weight. Each score has a floor of 0.01, including a missing model score. If any size has no usable board, the champion is unavailable. Expand **How the overall champions are chosen, with their scores** to inspect the scores and open the four source CSVs. The calculation uses unrounded CSV values. At a single size, models whose scores agree to two decimals share the lead.
+The table **Who leads at each training size** names the model with the highest Quality Total Score for each task at S, M, L and XL. The scores pool the datasets of the task. Models that score less than 1 point below the best share the cell. Bold marks a change of leader from the next smaller size. Select a name to open the ranking at that size.
 
-Each **XL ranking** link opens a single-size board. Its label names the dataset scope. Generation opens all datasets, 2D and 3D prediction open DeepJEB, and the two 1D rows open Airfoil and CMAPSS. The leader of that board can differ from the leader over all datasets.
+Scores are relative to the other models at the same size, so they cannot be compared or averaged across sizes. The site therefore names no overall winner.
 
 ### Benchmark
 

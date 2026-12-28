@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="shared/lib/fonts/d2coding.css">
 <link rel="stylesheet" href="shared/style.css?v=a2c7603c">
 <link rel="stylesheet" href="shared/mobile.css?v=8780d42a">
-<link rel="stylesheet" href="shared/landing.css?v=670d4653">
+<link rel="stylesheet" href="shared/landing.css?v=c669e273">
 </head>
 <body>
 <script src="shared/nav.js?v=fb985beb"></script>
@@ -45,126 +45,117 @@
 <main class="page-content landing">
 
 <section class="hero" aria-labelledby="hero-title">
-  <picture>
-    <source type="image/avif" srcset="shared/hero-1240.avif 1240w, shared/hero-1640.avif 1640w, shared/hero-2200.avif 2200w" sizes="(max-width: 900px) 135vw, 1180px">
-    <img class="hero-image" alt="" width="2200" height="1100" fetchpriority="high" src="shared/hero-1640.webp">
-  </picture>
+  <div class="hero-figure">
+    <picture>
+      <source type="image/avif" srcset="shared/hero-1240.avif 1240w, shared/hero-1640.avif 1640w, shared/hero-2200.avif 2200w" sizes="(max-width: 900px) 135vw, 1180px">
+      <img class="hero-image" alt="" width="2200" height="1100" fetchpriority="high" src="shared/hero-1640.webp">
+    </picture>
+    <span class="hero-label is-cfd" aria-hidden="true">CFD simulation</span>
+    <span class="hero-label is-ai" aria-hidden="true">AI prediction</span>
+  </div>
   <div class="hero-copy">
     <h1 id="hero-title">Engineering AI Leaderboard</h1>
     <p><strong>PhysicsBench</strong> ranks 67 generative and predictive models for engineering design and simulation, on seven tasks and ten datasets. On each dataset, the models train on the same small sets of samples and are scored on the same held-out test data.</p>
     <div class="overview-actions">
-      <a href="benchmark.html">View rankings</a>
+      <a href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=field&amp;scale=Extra+Large">View rankings</a>
       <a href="analysis.html#cat=qualitative">Compare models</a>
       <a href="explorer.html">Explore results</a>
     </div>
   </div>
-  <p class="hero-caption"><span>Surface pressure on a DrivAerML test car, where lighter is higher.</span> <span>Left: CFD. Right: Transolver’s prediction after training on 200 cars.</span> <span>Both are interpolated from the same 8,192 points.</span>
-    <a href="explorer.html#view=detail&amp;exp=3d-pred-field%7Ctransolver%7C200%7Cdrivaerml_3d_2d_surface&amp;variant=pwss_coupled&amp;channel=pressure&amp;at=viewer">Open this result in 3D →</a></p>
+  <p class="hero-caption"><span>Surface pressure on a DrivAerML test car, where lighter is higher.</span> <span>The white line separates the CFD simulation from HNO’s prediction after training on 200 cars.</span> <span>Both sides are interpolated from the same 8,192 points.</span>
+    <a href="explorer.html#view=detail&amp;exp=3d-pred-field%7Chno%7C200%7Cdrivaerml_3d_2d_surface&amp;variant=pwss_coupled&amp;channel=pressure&amp;at=viewer">Open this result in 3D →</a></p>
 </section>
 
 <section aria-labelledby="leaders-title">
   <h2 id="leaders-title" class="overview-title">Who leads at each training size</h2>
   <div class="overview-lead">
-    <p>The best model changes with the task and with the amount of data. Field prediction gives a value at every point, such as stress or pressure. Scalar prediction gives one value per sample, such as mass or drag.</p>
-    <p>S, M, L and XL are 20, 50, 100 and 200 training samples, or 50, 100, 200 and 500 for 2D generation. <strong>Bold</strong> marks the sizes that the overall champion leads.</p>
+    <p>In every task, the leading model changes as the training data grow. <strong>Bold</strong> marks a change of leader from the smaller size. Select a name to open the ranking at that size.</p>
+    <p>S, M, L and XL are 20, 50, 100 and 200 training samples, or 50, 100, 200 and 500 for 2D generation. Field prediction gives a value at every point, such as stress or pressure. Scalar prediction gives one value per sample, such as mass or drag.</p>
   </div>
   <div class="leaders-scroll" tabindex="0" role="region" aria-label="Leading model by task and training size">
     <table class="leaders" id="leaders">
-      <thead><tr><th scope="col">Task</th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th><th scope="col">XL</th>
-        <th scope="col">Overall champion</th><th scope="col"><span class="visually-hidden">Rankings</span></th></tr></thead>
+      <thead><tr><th scope="col">Task</th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th><th scope="col">XL</th></tr></thead>
       <tbody>
         <tr>
           <th scope="row">3D field prediction
             <small>DeepJEB, DrivAerNet, DrivAerML, HiLiftAeroML</small>
             <details><summary>11 models</summary>GeoFLARE, GeoTransolver, HNO, Transolver-3, DoMINO, Transolver, Transolver++, RegDGCNN, LinearNO, GeoFNO, PointNet</details></th>
-          <td data-size="S" class="is-champion">GeoFLARE</td><td data-size="M" class="is-champion">GeoFLARE</td><td data-size="L">HNO</td><td data-size="XL">HNO</td>
-          <td class="overall">GeoFLARE</td>
-          <td><a class="task-link" href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=field&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
+          <td data-size="S"><a href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=field&amp;scale=Small" aria-label="GeoFLARE, 3D field prediction ranking at S">GeoFLARE</a></td>
+          <td data-size="M"><a href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=field&amp;scale=Medium" aria-label="GeoFLARE, 3D field prediction ranking at M">GeoFLARE</a></td>
+          <td data-size="L" class="is-new"><a href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=field&amp;scale=Large" aria-label="HNO, 3D field prediction ranking at L">HNO</a></td>
+          <td data-size="XL"><a href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=field&amp;scale=Extra+Large" aria-label="HNO, 3D field prediction ranking at XL">HNO</a></td>
         </tr>
         <tr>
           <th scope="row">3D generation
             <small>DeepJEB, DeepWheel, DrivAerNet</small>
             <details><summary>6 models</summary>3D-GAN, DeepSDF, PointFlow, ShapeGF, AtlasNet, Diffusion3D</details></th>
-          <td data-size="S" class="is-champion">DeepSDF</td><td data-size="M">PointFlow</td><td data-size="L" class="is-champion">DeepSDF</td><td data-size="XL">PointFlow</td>
-          <td class="overall">DeepSDF</td>
-          <td><a class="task-link" href="benchmark.html#dim=3d&amp;task=generation&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
+          <td data-size="S"><a href="benchmark.html#dim=3d&amp;task=generation&amp;scale=Small" aria-label="DeepSDF, 3D generation ranking at S">DeepSDF</a></td>
+          <td data-size="M"><a href="benchmark.html#dim=3d&amp;task=generation&amp;scale=Medium" aria-label="PointFlow, DeepSDF, 3D generation ranking at M">PointFlow, DeepSDF</a></td>
+          <td data-size="L"><a href="benchmark.html#dim=3d&amp;task=generation&amp;scale=Large" aria-label="DeepSDF, 3D generation ranking at L">DeepSDF</a></td>
+          <td data-size="XL" class="is-new"><a href="benchmark.html#dim=3d&amp;task=generation&amp;scale=Extra+Large" aria-label="PointFlow, 3D generation ranking at XL">PointFlow</a></td>
         </tr>
         <tr>
           <th scope="row">3D scalar prediction
             <small>DeepJEB, DeepWheel, HiLiftAeroML</small>
             <details><summary>10 models</summary>PointNet, DGCNN, PointNet++, PointNet++ Lite, PCT, PCT-Small, Point Transformer, Point Transformer-Small, PointMLP, PointMLP-Elite</details></th>
-          <td data-size="S" class="is-champion">Point Transformer-Small</td><td data-size="M">PointNet</td><td data-size="L" class="is-champion">Point Transformer-Small</td><td data-size="XL" class="is-champion">Point Transformer-Small</td>
-          <td class="overall">Point Transformer-Small</td>
-          <td><a class="task-link" href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=scalar&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
+          <td data-size="S"><a href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=scalar&amp;scale=Small" aria-label="Point Transformer-Small, 3D scalar prediction ranking at S">Point Transformer-Small</a></td>
+          <td data-size="M" class="is-new"><a href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=scalar&amp;scale=Medium" aria-label="PointNet, 3D scalar prediction ranking at M">PointNet</a></td>
+          <td data-size="L" class="is-new"><a href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=scalar&amp;scale=Large" aria-label="Point Transformer-Small, 3D scalar prediction ranking at L">Point Transformer-Small</a></td>
+          <td data-size="XL"><a href="benchmark.html#dim=3d&amp;task=prediction&amp;ot=scalar&amp;scale=Extra+Large" aria-label="Point Transformer-Small, 3D scalar prediction ranking at XL">Point Transformer-Small</a></td>
         </tr>
         <tr>
           <th scope="row">2D field prediction
             <small>DeepJEB, DeepWheel, AirfRANS, PDEBench-Darcy</small>
             <details><summary>8 models</summary>U-Net, ResNet-UNet, Attention U-Net, U-Net++, SegFormer-B0, FPN (ResNet-18), GLPN, DPT-Hybrid</details></th>
-          <td data-size="S">U-Net++</td><td data-size="M">U-Net++, Attention U-Net</td><td data-size="L">U-Net++</td><td data-size="XL" class="is-champion">FPN (ResNet-18)</td>
-          <td class="overall">FPN (ResNet-18)</td>
-          <td><a class="task-link" href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=field&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
+          <td data-size="S"><a href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=field&amp;scale=Small" aria-label="U-Net++, 2D field prediction ranking at S">U-Net++</a></td>
+          <td data-size="M"><a href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=field&amp;scale=Medium" aria-label="U-Net++, Attention U-Net, 2D field prediction ranking at M">U-Net++, Attention U-Net</a></td>
+          <td data-size="L"><a href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=field&amp;scale=Large" aria-label="U-Net++, Attention U-Net, 2D field prediction ranking at L">U-Net++, Attention U-Net</a></td>
+          <td data-size="XL" class="is-new"><a href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=field&amp;scale=Extra+Large" aria-label="FPN (ResNet-18), 2D field prediction ranking at XL">FPN (ResNet-18)</a></td>
         </tr>
         <tr>
           <th scope="row">2D generation
             <small>DeepJEB, DeepWheel, DrivAerNet</small>
             <details><summary>9 models</summary>GAN (Basic), VAE (Basic), DCGAN, LSGAN, WGAN-CP, WGAN-GP, R1GAN, DDPM, VQVAE</details></th>
-          <td data-size="S">VAE (Basic)</td><td data-size="M" class="is-champion">DDPM</td><td data-size="L" class="is-champion">DDPM</td><td data-size="XL" class="is-champion">DDPM</td>
-          <td class="overall">DDPM</td>
-          <td><a class="task-link" href="benchmark.html#dim=2d&amp;task=generation&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
+          <td data-size="S"><a href="benchmark.html#dim=2d&amp;task=generation&amp;scale=Small" aria-label="VAE (Basic), 2D generation ranking at S">VAE (Basic)</a></td>
+          <td data-size="M" class="is-new"><a href="benchmark.html#dim=2d&amp;task=generation&amp;scale=Medium" aria-label="DDPM, 2D generation ranking at M">DDPM</a></td>
+          <td data-size="L"><a href="benchmark.html#dim=2d&amp;task=generation&amp;scale=Large" aria-label="DDPM, 2D generation ranking at L">DDPM</a></td>
+          <td data-size="XL"><a href="benchmark.html#dim=2d&amp;task=generation&amp;scale=Extra+Large" aria-label="DDPM, 2D generation ranking at XL">DDPM</a></td>
         </tr>
         <tr>
           <th scope="row">2D scalar prediction
             <small>DeepJEB, DeepWheel</small>
             <details><summary>7 models</summary>SimpleCNN, ResNet-18, ResNet-34, EfficientNet-B0, ConvNeXt-Tiny, DenseNet-121, ViT-Tiny</details></th>
-          <td data-size="S">SimpleCNN</td><td data-size="M">SimpleCNN</td><td data-size="L" class="is-champion">ConvNeXt-Tiny</td><td data-size="XL" class="is-champion">ConvNeXt-Tiny</td>
-          <td class="overall">ConvNeXt-Tiny</td>
-          <td><a class="task-link" href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=scalar&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
+          <td data-size="S"><a href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=scalar&amp;scale=Small" aria-label="SimpleCNN, 2D scalar prediction ranking at S">SimpleCNN</a></td>
+          <td data-size="M"><a href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=scalar&amp;scale=Medium" aria-label="SimpleCNN, 2D scalar prediction ranking at M">SimpleCNN</a></td>
+          <td data-size="L" class="is-new"><a href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=scalar&amp;scale=Large" aria-label="ConvNeXt-Tiny, 2D scalar prediction ranking at L">ConvNeXt-Tiny</a></td>
+          <td data-size="XL"><a href="benchmark.html#dim=2d&amp;task=prediction&amp;ot=scalar&amp;scale=Extra+Large" aria-label="ConvNeXt-Tiny, 2D scalar prediction ranking at XL">ConvNeXt-Tiny</a></td>
         </tr>
         <tr>
           <th scope="row">1D scalar prediction, tabular
             <small>Airfoil, Concrete</small>
             <details><summary>10 models</summary>MLP, FT-Transformer, NODE, TabNet, TabPFN, XGBoost, LightGBM, Random Forest, Gaussian Process, Ridge</details></th>
-          <td data-size="S" class="is-champion">TabPFN</td><td data-size="M" class="is-champion">TabPFN</td><td data-size="L" class="is-champion">TabPFN</td><td data-size="XL">NODE</td>
-          <td class="overall">TabPFN</td>
-          <td><a class="task-link" href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
+          <td data-size="S"><a href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;scale=Small" aria-label="TabPFN, 1D scalar prediction, tabular ranking at S">TabPFN</a></td>
+          <td data-size="M"><a href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;scale=Medium" aria-label="TabPFN, 1D scalar prediction, tabular ranking at M">TabPFN</a></td>
+          <td data-size="L"><a href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;scale=Large" aria-label="TabPFN, 1D scalar prediction, tabular ranking at L">TabPFN</a></td>
+          <td data-size="XL" class="is-new"><a href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;scale=Extra+Large" aria-label="NODE, 1D scalar prediction, tabular ranking at XL">NODE</a></td>
         </tr>
         <tr>
           <th scope="row">1D scalar prediction, time series
             <small>CMAPSS</small>
             <details><summary>6 models</summary>LSTM, BiLSTM, DCNN, TCN, CNN-LSTM, DAST</details></th>
-          <td data-size="S">CNN-LSTM</td><td data-size="M" class="is-champion">TCN</td><td data-size="L" class="is-champion">TCN</td><td data-size="XL">DAST</td>
-          <td class="overall">TCN</td>
-          <td><a class="task-link" href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;u=CMAPSS&amp;t=all&amp;scale=Extra+Large">XL ranking, all datasets →</a></td>
+          <td data-size="S"><a href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;u=CMAPSS&amp;t=all&amp;scale=Small" aria-label="CNN-LSTM, 1D scalar prediction, time series ranking at S">CNN-LSTM</a></td>
+          <td data-size="M" class="is-new"><a href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;u=CMAPSS&amp;t=all&amp;scale=Medium" aria-label="TCN, 1D scalar prediction, time series ranking at M">TCN</a></td>
+          <td data-size="L"><a href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;u=CMAPSS&amp;t=all&amp;scale=Large" aria-label="TCN, 1D scalar prediction, time series ranking at L">TCN</a></td>
+          <td data-size="XL" class="is-new"><a href="benchmark.html#dim=1d&amp;task=prediction&amp;ot=scalar&amp;u=CMAPSS&amp;t=all&amp;scale=Extra+Large" aria-label="DAST, 1D scalar prediction, time series ranking at XL">DAST</a></td>
         </tr>
       </tbody>
     </table>
   </div>
-  <details class="champion-details">
-    <summary>How the overall champions are chosen, with their scores</summary>
-    <p>Leaders come from the Quality rankings, which pool the datasets of a task. An overall champion has the highest geometric mean of its four Quality scores, so it may lead at fewer sizes than another model.
-      S, M, L and XL carry equal weight. A missing or zero score counts as 0.01. Two names in one cell have the same score to two decimals.</p>
+  <div class="leaders-note">
+    <p>Leaders come from the Quality rankings, which pool the datasets of a task. A cell names every model that scores less than 1 point below the best, and it is bold when none of them leads at the next smaller size. A score is relative to the other models at the same size, so scores cannot be compared across sizes.</p>
     <p>A score covers the datasets that a model was run on. GeoFLARE, GeoTransolver, GeoFNO and DoMINO were not run on every 3D field dataset.
-      The tabular and time-series models of 1D scalar prediction share no dataset, so each group has its own champion.</p>
-    <p>Select a score to open its source CSV. An XL ranking also lists the score of each model on each dataset.</p>
-    <div class="champion-scroll" tabindex="0" role="region" aria-label="Overall champions by task">
-      <table>
-        <thead><tr><th scope="col">Task</th><th scope="col">Champion</th>
-          <th scope="col">S</th><th scope="col">M</th><th scope="col">L</th><th scope="col">XL</th>
-          <th scope="col">Geometric mean</th></tr></thead>
-        <tbody id="champion-scores">
-          <tr><th scope="row">3D field prediction</th><td>GeoFLARE</td><td><a href="output/data/leaderboard/dimension_3d/prediction/field/quality/Quality_Leaderboard_S.csv" aria-label="3D field prediction, S score 80.95, source CSV">80.95</a></td><td><a href="output/data/leaderboard/dimension_3d/prediction/field/quality/Quality_Leaderboard_M.csv" aria-label="3D field prediction, M score 66.46, source CSV">66.46</a></td><td><a href="output/data/leaderboard/dimension_3d/prediction/field/quality/Quality_Leaderboard_L.csv" aria-label="3D field prediction, L score 61.62, source CSV">61.62</a></td><td><a href="output/data/leaderboard/dimension_3d/prediction/field/quality/Quality_Leaderboard_XL.csv" aria-label="3D field prediction, XL score 61.72, source CSV">61.72</a></td><td>67.26</td></tr>
-          <tr><th scope="row">3D generation</th><td>DeepSDF</td><td><a href="output/data/leaderboard/dimension_3d/generation/quality/Quality_Leaderboard_S.csv" aria-label="3D generation, S score 100.00, source CSV">100.00</a></td><td><a href="output/data/leaderboard/dimension_3d/generation/quality/Quality_Leaderboard_M.csv" aria-label="3D generation, M score 73.06, source CSV">73.06</a></td><td><a href="output/data/leaderboard/dimension_3d/generation/quality/Quality_Leaderboard_L.csv" aria-label="3D generation, L score 84.92, source CSV">84.92</a></td><td><a href="output/data/leaderboard/dimension_3d/generation/quality/Quality_Leaderboard_XL.csv" aria-label="3D generation, XL score 60.37, source CSV">60.37</a></td><td>78.23</td></tr>
-          <tr><th scope="row">3D scalar prediction</th><td>Point Transformer-Small</td><td><a href="output/data/leaderboard/dimension_3d/prediction/scalar/quality/Quality_Leaderboard_S.csv" aria-label="3D scalar prediction, S score 69.60, source CSV">69.60</a></td><td><a href="output/data/leaderboard/dimension_3d/prediction/scalar/quality/Quality_Leaderboard_M.csv" aria-label="3D scalar prediction, M score 51.77, source CSV">51.77</a></td><td><a href="output/data/leaderboard/dimension_3d/prediction/scalar/quality/Quality_Leaderboard_L.csv" aria-label="3D scalar prediction, L score 95.09, source CSV">95.09</a></td><td><a href="output/data/leaderboard/dimension_3d/prediction/scalar/quality/Quality_Leaderboard_XL.csv" aria-label="3D scalar prediction, XL score 90.93, source CSV">90.93</a></td><td>74.71</td></tr>
-          <tr><th scope="row">2D field prediction</th><td>FPN (ResNet-18)</td><td><a href="output/data/leaderboard/dimension_2d/prediction/field/quality/Quality_Leaderboard_S.csv" aria-label="2D field prediction, S score 67.02, source CSV">67.02</a></td><td><a href="output/data/leaderboard/dimension_2d/prediction/field/quality/Quality_Leaderboard_M.csv" aria-label="2D field prediction, M score 64.58, source CSV">64.58</a></td><td><a href="output/data/leaderboard/dimension_2d/prediction/field/quality/Quality_Leaderboard_L.csv" aria-label="2D field prediction, L score 59.80, source CSV">59.80</a></td><td><a href="output/data/leaderboard/dimension_2d/prediction/field/quality/Quality_Leaderboard_XL.csv" aria-label="2D field prediction, XL score 81.51, source CSV">81.51</a></td><td>67.77</td></tr>
-          <tr><th scope="row">2D generation</th><td>DDPM</td><td><a href="output/data/leaderboard/dimension_2d/generation/quality/Quality_Leaderboard_S.csv" aria-label="2D generation, S score 50.38, source CSV">50.38</a></td><td><a href="output/data/leaderboard/dimension_2d/generation/quality/Quality_Leaderboard_M.csv" aria-label="2D generation, M score 100.00, source CSV">100.00</a></td><td><a href="output/data/leaderboard/dimension_2d/generation/quality/Quality_Leaderboard_L.csv" aria-label="2D generation, L score 100.00, source CSV">100.00</a></td><td><a href="output/data/leaderboard/dimension_2d/generation/quality/Quality_Leaderboard_XL.csv" aria-label="2D generation, XL score 100.00, source CSV">100.00</a></td><td>84.25</td></tr>
-          <tr><th scope="row">2D scalar prediction</th><td>ConvNeXt-Tiny</td><td><a href="output/data/leaderboard/dimension_2d/prediction/scalar/quality/Quality_Leaderboard_S.csv" aria-label="2D scalar prediction, S score 61.76, source CSV">61.76</a></td><td><a href="output/data/leaderboard/dimension_2d/prediction/scalar/quality/Quality_Leaderboard_M.csv" aria-label="2D scalar prediction, M score 44.48, source CSV">44.48</a></td><td><a href="output/data/leaderboard/dimension_2d/prediction/scalar/quality/Quality_Leaderboard_L.csv" aria-label="2D scalar prediction, L score 71.55, source CSV">71.55</a></td><td><a href="output/data/leaderboard/dimension_2d/prediction/scalar/quality/Quality_Leaderboard_XL.csv" aria-label="2D scalar prediction, XL score 94.45, source CSV">94.45</a></td><td>65.64</td></tr>
-          <tr><th scope="row">1D scalar prediction, tabular</th><td>TabPFN</td><td><a href="output/data/leaderboard/dimension_1d/prediction/scalar/quality/Quality_Leaderboard_S.csv" aria-label="1D scalar prediction, tabular, S score 73.56, source CSV">73.56</a></td><td><a href="output/data/leaderboard/dimension_1d/prediction/scalar/quality/Quality_Leaderboard_M.csv" aria-label="1D scalar prediction, tabular, M score 100.00, source CSV">100.00</a></td><td><a href="output/data/leaderboard/dimension_1d/prediction/scalar/quality/Quality_Leaderboard_L.csv" aria-label="1D scalar prediction, tabular, L score 79.92, source CSV">79.92</a></td><td><a href="output/data/leaderboard/dimension_1d/prediction/scalar/quality/Quality_Leaderboard_XL.csv" aria-label="1D scalar prediction, tabular, XL score 48.95, source CSV">48.95</a></td><td>73.24</td></tr>
-          <tr><th scope="row">1D scalar prediction, time series</th><td>TCN</td><td><a href="output/data/leaderboard/dimension_1d/prediction/scalar/quality/Quality_Leaderboard_S.csv" aria-label="1D scalar prediction, time series, S score 38.67, source CSV">38.67</a></td><td><a href="output/data/leaderboard/dimension_1d/prediction/scalar/quality/Quality_Leaderboard_M.csv" aria-label="1D scalar prediction, time series, M score 100.00, source CSV">100.00</a></td><td><a href="output/data/leaderboard/dimension_1d/prediction/scalar/quality/Quality_Leaderboard_L.csv" aria-label="1D scalar prediction, time series, L score 100.00, source CSV">100.00</a></td><td><a href="output/data/leaderboard/dimension_1d/prediction/scalar/quality/Quality_Leaderboard_XL.csv" aria-label="1D scalar prediction, time series, XL score 44.77, source CSV">44.77</a></td><td>64.50</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </details>
+      The tabular and time-series models of 1D scalar prediction share no dataset, so each group has its own ranking.</p>
+  </div>
 </section>
 
 <section aria-labelledby="featured-title">
@@ -173,11 +164,11 @@
   <div class="featured-grid">
     <a class="featured-card" href="explorer.html#view=detail&amp;exp=3d-pred-field%7Chno%7C200%7Cdeepjeb_3d_2d_vertical&amp;variant=vertical&amp;channel=stress&amp;at=viewer">
       <img width="960" height="600" loading="lazy" src="shared/preview-stress.webp" alt="">
-      <span><strong>Stress in a jet-engine bracket</strong>DeepJEB · HNO · 200 training samples</span>
+      <span><strong>Predicted stress in a jet-engine bracket</strong>DeepJEB · HNO · 200 training samples</span>
     </a>
     <a class="featured-card" href="explorer.html#view=detail&amp;exp=3d-pred-field%7Chno%7C200%7Chiliftaeroml_3d_2d_surface&amp;variant=cpcf_coupled&amp;channel=pressure_coeff&amp;at=viewer">
       <img width="960" height="600" loading="lazy" src="shared/preview-pressure.webp" alt="">
-      <span><strong>Pressure on a high-lift aircraft</strong>HiLiftAeroML · HNO · 200 training samples</span>
+      <span><strong>Predicted pressure on a high-lift aircraft</strong>HiLiftAeroML (half model) · HNO · 200 training samples</span>
     </a>
     <a class="featured-card" href="explorer.html#view=detail&amp;exp=3d-gen%7Cdeepsdf%7C200%7Cdeepwheel_3d_3d&amp;sample=12&amp;at=viewer">
       <img width="960" height="600" loading="lazy" src="shared/preview-wheel.webp" alt="">

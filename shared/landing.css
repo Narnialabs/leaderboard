@@ -12,16 +12,41 @@
   min-height: clamp(520px, calc(100svh - 190px), 760px);
   padding: 56px 0 72px;
 }
-.hero picture { display: contents; }
-.hero-image {
+.hero-figure {
   position: absolute;
   top: calc(50% - 20px);  /* the caption stays clear of the front wheel */
   right: -7%;
   width: min(1180px, 80%);
-  height: auto;
   transform: translateY(-50%);
   pointer-events: none;
 }
+.hero-image { display: block; width: 100%; height: auto; }
+/* A label stands above the roof, and its line ends on the half of the car that it names. */
+.hero-label {
+  position: absolute;
+  bottom: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 15%;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.hero-label::after {
+  content: '';
+  flex: 1;
+  width: 7px;
+  background:
+    radial-gradient(circle, #fff 2.5px, transparent 3px) bottom / 7px 7px no-repeat,
+    linear-gradient(#cbb4ff, #cbb4ff) top / 1px 100% no-repeat;
+}
+.hero-label.is-cfd { left: 40%; }
+.hero-label.is-ai { left: 63%; }
 .hero-copy { position: relative; max-width: 620px; }
 .hero h1 {
   font-size: clamp(42px, 5.5vw, 84px);
@@ -70,41 +95,29 @@
 .overview-lead strong { color: #fff; font-weight: 600; }
 
 /* ── Leaders ── */
-/* Both tables fit at the usual text size. If the text is enlarged they scroll,
+/* The table fits at the usual text size. If the text is enlarged it scrolls,
    because the page itself clips. The 4px keep focus outlines whole. */
-.leaders-scroll, .champion-scroll { margin: 0 -4px; padding: 0 4px; overflow-x: auto; }
+.leaders-scroll { margin: 0 -4px; padding: 0 4px; overflow-x: auto; }
 .leaders { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .leaders :is(th, td) { padding: 18px 16px 18px 0; text-align: left; vertical-align: top; }
 .leaders thead th { padding: 0 16px 12px 0; color: var(--text-tertiary); font-size: 14px; font-weight: 500; }
+.leaders thead th:first-child { width: 32%; }
 .leaders tbody tr { border-top: 1px solid var(--grid-line); }
-/* Task, four sizes, champion, link. */
-.leaders thead th { width: 11%; }
-.leaders thead th:first-child { width: 23%; }
-.leaders thead th:nth-child(6) { width: 15%; }
-.leaders thead th:last-child { width: 18%; }
 .leaders tbody th { color: #fff; font-size: 18px; font-weight: 600; line-height: 1.4; }
 .leaders small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 13px; font-weight: 400; }
 .leaders details { margin-top: 4px; color: var(--text-tertiary); font-size: 13px; font-weight: 400; line-height: 1.55; }
 .leaders summary { width: max-content; cursor: pointer; }
 .leaders summary:hover { color: #fff; }
 .leaders details[open] summary { margin-bottom: 4px; }
-.leaders td { color: #aeacb8; font-size: 15px; line-height: 1.68; }
-.leaders td.is-champion { color: #fff; font-weight: 600; }
-.leaders td.overall { color: #fff; font-size: 17px; font-weight: 600; line-height: 1.5; }
-.leaders td:last-child { padding-right: 0; text-align: right; white-space: nowrap; }
-.task-link { text-decoration: none; font-size: 14px; }
-.landing .task-link:hover, .landing .hero-caption a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-
-.champion-details { padding-top: 4px; border-top: 1px solid var(--grid-line); color: var(--text-tertiary); font-size: 14px; }
-.champion-details > summary, .project > summary { padding: 16px 0; color: #dcd9e4; font-weight: 500; cursor: pointer; }
-:is(.champion-details, .project) > summary:hover { color: #fff; }
-.champion-details p { max-width: 86ch; margin-bottom: 8px; line-height: 1.6; }
-.champion-scroll { padding-top: 8px; }
-.champion-scroll table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.champion-scroll :is(th, td) { padding: 10px; border-bottom: 1px solid var(--grid-line); text-align: right; white-space: nowrap; }
-.champion-scroll tr > :nth-child(-n+2) { padding-left: 0; text-align: left; }
-.champion-scroll a { text-underline-offset: 3px; }
-.champion-scroll td:last-child { color: #fff; font-weight: 600; }
+.leaders td { position: relative; font-size: 16px; line-height: 1.6; }
+.landing .leaders td a { color: #b9b7c3; text-decoration-color: #6d4bb0; text-underline-offset: 5px; }
+.landing .leaders td.is-new a { color: #fff; font-weight: 700; }
+.landing .leaders td a:hover { color: #fff; text-decoration-color: currentColor; }
+.leaders td a::after { content: ''; position: absolute; inset: 0; }  /* the whole cell opens the ranking */
+.leaders-note { padding-top: 16px; border-top: 1px solid var(--grid-line); color: var(--text-tertiary); font-size: 14px; line-height: 1.6; }
+.leaders-note p { max-width: 100ch; }
+.leaders-note p + p { margin-top: 8px; }
+.landing .hero-caption a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ── Examples ── */
 .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -133,28 +146,19 @@
 
 /* Smaller screens: the car starts where the text ends. */
 @media (max-width: 1400px) {
-  .hero-image { right: -11%; }
-}
-@media (max-width: 1260px) {
-  /* The link takes two lines, so that model names get the width. */
-  .leaders :is(th, td) { padding-right: 10px; }
-  .leaders thead th { width: 12%; }
-  .leaders thead th:nth-child(6) { width: 15%; }
-  .leaders thead th:last-child { width: 14%; }
-  .leaders td:last-child { white-space: normal; text-wrap: balance; }
-  .task-link { font-size: 13px; }
+  .hero-figure { right: -11%; }
 }
 @media (max-width: 1240px) {
-  .hero-image { right: -16%; width: 76%; }
+  .hero-figure { right: -16%; width: 76%; }
 }
 @media (min-width: 901px) and (max-width: 1100px) {
-  .hero-image { right: -14%; width: 64%; }
+  .hero-figure { right: -14%; width: 64%; }
   .hero h1 { max-width: 11em; }  /* two lines, short of the car */
 }
 @media (max-width: 900px) {
   /* The picture follows the text and bleeds past both edges of the screen. */
   .hero { display: flex; flex-direction: column; min-height: 0; padding: 36px 0 28px; }
-  .hero-image { position: static; order: 1; align-self: center; width: 135vw; max-width: none; margin: 4px 0 -4px; transform: none; }
+  .hero-figure { position: relative; inset: auto; order: 1; align-self: center; width: 135vw; margin: 4px 0 -4px; transform: none; }
   .hero-caption { position: static; order: 2; text-align: left; text-wrap: pretty; }
   .hero-caption span, .hero-caption a { display: block; margin: 0; }
   .hero-caption a { padding: 6px 0; }
@@ -171,35 +175,15 @@
   .leaders tbody tr { display: grid; gap: 12px 16px; padding: 20px 0; }
   .leaders :is(tbody th, td) { width: auto; padding: 0; }
   .leaders summary { padding: 4px 0; }
-  .leaders td::before { display: block; color: var(--text-muted); font-size: 13px; font-weight: 400; line-height: 1.4; }
-  .leaders td[data-size]::before { content: attr(data-size); }
-  .leaders td.overall::before { content: 'Overall champion'; }
-  .task-link { display: inline-block; padding: 6px 0; font-size: 15px; }
-
-  .champion-scroll table, .champion-scroll tbody { display: block; }
-  .champion-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .champion-scroll tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 12px 0; border-top: 1px solid var(--grid-line); }
-  .champion-scroll :is(td, th) { padding: 4px 0; border: 0; text-align: left; white-space: normal; }
-  .champion-scroll tr > :is(th, td:nth-child(2), td:last-child) { grid-column: 1 / -1; }
-  .champion-scroll td a { display: block; padding: 5px 0; }
-  .champion-scroll td a::before { display: block; margin-bottom: 4px; color: var(--text-tertiary); }
-  .champion-scroll td:nth-child(3) a::before { content: 'S'; }
-  .champion-scroll td:nth-child(4) a::before { content: 'M'; }
-  .champion-scroll td:nth-child(5) a::before { content: 'L'; }
-  .champion-scroll td:nth-child(6) a::before { content: 'XL'; }
-  .champion-scroll td:nth-child(7)::before { content: 'Geometric mean  '; color: var(--text-tertiary); font-weight: 400; }
+  .leaders td::before { content: attr(data-size); display: block; color: var(--text-muted); font-size: 13px; line-height: 1.4; }
 
   .project { margin-top: 48px; }
   .roadmap small { display: block; margin: 0; }
 }
 @media (min-width: 641px) and (max-width: 900px) {
-  /* A tablet: the task on the left, its four sizes beside it, the champion and the link below them. */
+  /* A tablet: the task on the left, its four sizes beside it. */
   .leaders tbody tr { grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 1fr)); }
-  .leaders tbody th { grid-row: span 2; }
-  .leaders td[data-size] { font-size: 14px; line-height: 1.5; }
-  .leaders :is(td.overall, td:last-child) { grid-column: span 2; }
-  .leaders td:last-child { align-self: end; }
-  .leaders td:last-child, .task-link { font-size: 14px; }
+  .leaders td { font-size: 14px; line-height: 1.5; }
 
   .featured-grid { gap: 16px; }
   .featured-card strong { font-size: 16px; }
@@ -208,14 +192,16 @@
   .method p { max-width: none; margin-top: 2px; }
 }
 @media (max-width: 640px) {
-  .leaders tbody tr { grid-template-columns: 1fr 1fr; }
-  .leaders :is(tbody th, td.overall, td:last-child) { grid-column: 1 / -1; }
-  .leaders td:last-child { text-align: left; }
-  /* A phone lists the overall champions. Opening a task adds its leader at each size. */
-  @supports selector(:has(a)) {
-    .leaders summary::before { content: 'Leaders at each size · '; }
-    .leaders tr:not(:has(details[open])) td[data-size] { display: none; }
-  }
+  /* A phone: the four sizes in one line under the task. A long name takes room from a short one. */
+  .leaders tbody tr { gap: 10px 8px; grid-template-columns: repeat(4, 1fr); }
+  .leaders tbody th { grid-column: 1 / -1; }
+  .leaders td { min-height: 48px; font-size: 13px; line-height: 1.45; letter-spacing: -0.02em; }
+  .landing .leaders td a { text-underline-offset: 3px; }
+  .hero-label { font-size: 13px; gap: 4px; }
 
   .featured-grid, .method { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 380px) {
+  /* Too narrow for four long model names. */
+  .leaders tbody tr { grid-template-columns: 1fr 1fr; }
 }
