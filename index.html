@@ -69,7 +69,7 @@
 <section aria-labelledby="leaders-title">
   <h2 id="leaders-title" class="overview-title">Who leads at each training size</h2>
   <div class="overview-lead">
-    <p>In every task, the leading model changes as the training data grow. <strong>Bold</strong> marks a change of leader from the smaller size. Select a name to open the ranking at that size.</p>
+    <p>In every task, the leading model changes at least once across the four sizes. <strong>Bold</strong> marks a change of leader from the smaller size. Select a name to open the ranking at that size.</p>
     <p>S, M, L and XL are 20, 50, 100 and 200 training samples, or 50, 100, 200 and 500 for 2D generation. Field prediction gives a value at every point, such as stress or pressure. Scalar prediction gives one value per sample, such as mass or drag.</p>
   </div>
   <div class="leaders-scroll" tabindex="0" role="region" aria-label="Leading model by task and training size">
@@ -153,6 +153,7 @@
   </div>
   <div class="leaders-note">
     <p>Leaders come from the Quality rankings, which pool the datasets of a task. A cell names every model that scores less than 1 point below the best, and it is bold when none of them leads at the next smaller size. A score is relative to the other models at the same size, so scores cannot be compared across sizes.</p>
+    <p>Leaders come from the mean of three training runs. A single run can have another leader, even where the score gap is large.</p>
     <p>A score covers the datasets that a model was run on. GeoFLARE, GeoTransolver, GeoFNO and DoMINO were not run on every 3D field dataset.
       The tabular and time-series models of 1D scalar prediction share no dataset, so each group has its own ranking.</p>
   </div>
