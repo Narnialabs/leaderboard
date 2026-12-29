@@ -1,15 +1,15 @@
 /* The car on Overview. Two pictures from one camera, the CFD field and a prediction, meet at
-   a plane through the car. hero-map.webp says how far each pixel of the body lies from the
-   symmetry plane, so the cut follows the body although nothing here is a 3D model.
+   an upright plane through the car. It turns about an axis behind the car, like a page, so
+   that it also crosses the doors. hero-map.webp says when it reaches each pixel of the body,
+   so the cut follows the body although nothing here is a 3D model.
    The page shows the CFD picture first. Without WebGL it keeps that picture. */
 (function () {
   // Written by scripts/render_overview.py. check_site.cjs compares it with renders.json.
-  const CUT = {"handle":[[-0.75,0.4503,0.6516],[-0.65,0.4284,0.5992],[-0.55,0.4068,0.567],[-0.45,0.3854,0.5516],[-0.35,0.3644,0.5411],[-0.25,0.3436,0.5334],[-0.15,0.3231,0.5273],[-0.05,0.3029,0.5223],[0.05,0.2829,0.5176],[0.15,0.2631,0.5133],[0.25,0.2436,0.5101],[0.35,0.2243,0.5083],[0.45,0.2053,0.5091],[0.55,0.1867,0.5144],[0.65,0.1685,0.5351],[0.75,0.1508,0.5735]],"labels":{"cfd":0.6,"ai":-0.63}};
-  // Metres across the car: 0 is the middle, positive is the far side, which shows the CFD field.
-  const FAR = 0.98, NEAR = -1.02;
-  const MIDDLE = (FAR + NEAR) / 2, SWING = (FAR - NEAR) / 2;  // from one side to the other
-  const PERIOD = 10;      // seconds for one swing there and back
-  const PER_PICTURE = 5;  // metres across the car for a drag over the whole width of the picture
+  const CUT = {"handle":[[-0.97,0.8003,0.3334],[-0.932,0.7874,0.345],[-0.889,0.773,0.3569],[-0.849,0.7594,0.3695],[-0.806,0.7452,0.3827],[-0.758,0.7286,0.3961],[-0.706,0.7108,0.41],[-0.65,0.6916,0.4244],[-0.591,0.6712,0.4394],[-0.528,0.6494,0.455],[-0.461,0.626,0.4712],[-0.388,0.6006,0.488],[-0.31,0.5731,0.5054],[-0.225,0.5431,0.5234],[-0.13,0.5091,0.5416],[-0.014,0.4673,0.5594],[0.135,0.413,0.5754],[0.258,0.3707,0.5439],[0.35,0.3375,0.5314],[0.439,0.3049,0.5228],[0.526,0.273,0.5154],[0.612,0.2417,0.5098],[0.695,0.211,0.5086],[0.778,0.1812,0.5197],[0.881,0.1525,0.5685],[0.95,0.1388,0.6111]],"labels":{"cfd":0.95,"ai":-0.4},"middle":0.472};
+  // The cut runs from 1, where all of the car shows the prediction, to -1, where all of it
+  // shows the CFD field.
+  const PERIOD = 10;        // seconds for one swing there and back
+  const PER_PICTURE = 2.9;  // for a drag over the whole width of the picture: the handle follows
 
   const hero = document.querySelector('.hero');
   const $ = selector => hero.querySelector(selector);
@@ -22,14 +22,13 @@
     uniform sampler2D cfd, first, second, map;
     uniform vec2 view, cells;
     uniform float cut, size, shown, line;
-    // Lateral place of the body at a map cell, in metres. 9 is beside the car.
+    // When the cut reaches the body at a map cell. 9 is beside the car.
     float body(vec2 cell) {
       vec4 m = texture2D(map, (cell + .5) / cells);
       float code = floor(m.r * 255. + .5) * 16. + floor(m.g * 15. + .5);
       return code < .5 ? 9. : (code - 1.) / 4094. * 2.04 - 1.02;
     }
     // The slope towards the nearer neighbour, because the other may lie on a part in front.
-    // The roof falls away from the camera by up to a quarter of a metre a cell.
     float slope(float before, float after) {
       float s = abs(before) < abs(after) ? before : after;
       return abs(s) > .3 ? 0. : s;
@@ -57,8 +56,8 @@
     }`;
 
   let gl, canvas, uniforms, second;  // second: the picture for 200 cars, once it is wanted
-  let cut = 0, size = 0, sizeShown = 0, shown = 0;
-  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, phase = 0, offset = 0;
+  let cut = CUT.middle, size = 0, sizeShown = 0, shown = 0;
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, phase = 0;
   let inView = false, request = 0, before = 0, frames = 0;
 
   const load = src => new Promise((resolve, reject) => {
@@ -114,7 +113,7 @@
     });
   }
 
-  // The handle rides over the bonnet along the cut.
+  // The handle rides along the cut, over the bonnet and then the doors.
   function place(cut) {
     const path = CUT.handle;
     const next = path.findIndex(point => point[0] > cut);
@@ -130,8 +129,8 @@
     gl.uniform1f(uniforms.cut, cut);
     gl.uniform1f(uniforms.size, sizeShown);
     gl.uniform1f(uniforms.shown, shown);
-    // The sides of the car are almost parallel to the cut, where a line would break up.
-    const line = Math.max(0, Math.min(1, (cut + 0.78) / 0.08, (0.9 - cut) / 0.08));
+    // At both ends the cut leaves the car.
+    const line = Math.min(1, (1 - Math.abs(cut)) / 0.03);
     gl.uniform1f(uniforms.line, shown * line);
     handle.style.opacity = playing ? line : 1;
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -154,8 +153,7 @@
     before = now;
     if (playing) {
       phase += step * 2 * Math.PI / PERIOD;
-      offset *= Math.exp(-step / 0.7);
-      cut = MIDDLE + SWING * Math.sin(phase) + offset;
+      cut = Math.sin(phase);
     }
     const towards = (from, to) => Math.abs(to - from) < 0.004 ? to : from + (to - from) * (1 - Math.exp(-step / 0.12));
     const changing = playing || shown !== 1 || sizeShown !== size;
@@ -167,7 +165,7 @@
   }
 
   function report() {
-    const share = Math.round(100 * (FAR - cut) / (FAR - NEAR));
+    const share = Math.round(50 * (1 - cut));
     handle.setAttribute('aria-valuenow', share);
     handle.setAttribute('aria-valuetext', share + '% CFD simulation');
   }
@@ -175,15 +173,14 @@
     playing = on;
     play.setAttribute('aria-label', on ? 'Stop the moving line' : 'Move the line automatically');
     play.classList.toggle('is-playing', on);
-    // Start from the place where the line is now, and ease into the swing.
-    phase = Math.asin(Math.max(-1, Math.min(1, (cut - MIDDLE) / SWING)));
-    offset = cut - MIDDLE - SWING * Math.sin(phase);
+    // Start from the place where the line is now.
+    phase = Math.asin(cut);
     report();
     redraw();
   }
   function moveTo(place) {
     if (playing) run(false);
-    cut = Math.max(NEAR, Math.min(FAR, place));
+    cut = Math.max(-1, Math.min(1, place));
     report();
     redraw();
   }
@@ -209,7 +206,7 @@
     handle.addEventListener('focus', report);
     handle.addEventListener('keydown', event => {
       const to = { ArrowRight: cut - 0.04, ArrowUp: cut - 0.04, ArrowLeft: cut + 0.04, ArrowDown: cut + 0.04,
-        PageUp: cut - 0.2, PageDown: cut + 0.2, Home: FAR, End: NEAR }[event.key];
+        PageUp: cut - 0.2, PageDown: cut + 0.2, Home: 1, End: -1 }[event.key];
       if (to === undefined) return;
       event.preventDefault();
       moveTo(to);

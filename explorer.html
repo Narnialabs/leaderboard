@@ -1284,7 +1284,7 @@ async function selectExperiment(key, selection) {
   const channel = channels?.includes(selection?.channel) ? selection.channel : null;
   // Not named "sample": a switch of model or size passes this object on as the
   // selection, and must start at sample 0 again.
-  const openSample = treeId === '3d-gen' && /^\d{1,5}$/.test(selection?.sample) ? Number(selection.sample) : 0;
+  const openSample = ['3d-gen', '3d-pred-field'].includes(treeId) && /^\d{1,5}$/.test(selection?.sample) ? Number(selection.sample) : 0;
   const ctx = { treeId, model, size, dataset, sizeCode, variant, channel, openSample };
   window._detailPerfCtx = ctx;
   ieSync();
@@ -3059,13 +3059,15 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
   ).join('');
 
   // Sample buttons
+  const ctx = window._detailPerfCtx;
+  if (ctx.openSample >= sampleCount) ctx.openSample = 0;
   const sampleStrip = document.getElementById('pred3d-sample-strip');
   sampleStrip.innerHTML = representativeSamples.map((sample, slot) =>
-    `<button class="pc-sample-btn ${slot === 0 ? 'active' : ''}" onclick="window._evalLoadSample(${slot}, this)" title="Sample ${slot}">${slot}</button>`
+    `<button class="pc-sample-btn ${slot === ctx.openSample ? 'active' : ''}" onclick="window._evalLoadSample(${slot}, this)" title="Sample ${slot}">${slot}</button>`
   ).join('');
 
   // State
-  let currentSampleIdx = 0;
+  let currentSampleIdx = ctx.openSample;
 
   // Load sample
   window._evalLoadSample = async function(idx, btn) {
@@ -3073,6 +3075,8 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
     if (btn) {
       sampleStrip.querySelectorAll('.pc-sample-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      ctx.openSample = idx;
+      ieSync();
     }
     // Camera/controls intentionally left untouched on sample switch — only
     // the field data swaps. Same rationale as `_pcLoadSample`: the user
@@ -3197,7 +3201,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
   }
 
   // Auto-load first sample
-  if (sampleCount > 0) window._evalLoadSample(0, null);
+  if (sampleCount > 0) window._evalLoadSample(currentSampleIdx, null);
 };
 
 // ══════════════════════════════════════════════════════════════════════

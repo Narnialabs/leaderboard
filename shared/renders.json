@@ -3,13 +3,13 @@
   "source": "output/pred3d_field/hno/drivaerml_3d_2d_surface/pwss_coupled/pressure/S_00.bin",
   "sha256": "7b6ec2fa964c6fdb2cd296b772e0802f6beef2f57fdc3896c528f98eb70fbc1b",
   "files": {
-   "hero-1240.avif": "3012dd57e8b91145933c6129086339b151f6c3bf658026cccd5116db80c61864",
-   "hero-1640.avif": "6173f81ee0743fb030e83f8ebc66e9f2dee5f66b551a80e4079ba7d281b73a77",
-   "hero-2200.avif": "78e27944a654bdd567490cf1c9a2ecac6afab821312b28424118fdfe22e4bbe2",
-   "hero-1640.webp": "69cdd262149b7973354fce77a1f49dffb10872e7132916f91b5bb744d060d365",
-   "hero-map.webp": "92fe89d4b56252bb2b82479accd14bf38881f7c7f906d5d297d475deeb2a0981"
+   "hero-1240.avif": "3694138ef404e44cbd5f96a91e69b780ce6a90b19eeabfcf6b64b7232576197d",
+   "hero-1640.avif": "a76e0bba7a2f768f491d2f0a612f5c1e02622645516af69bfbde8ebac6727b46",
+   "hero-2200.avif": "f33205b2de556b2c290b6bcc25c17f7548f5573aec3093e01e0df4cf8b774af8",
+   "hero-1640.webp": "a5a04b5de6dfcf2a908b63f4b98b898c205704fc162f46cd4fe9fb692bcdd0f4",
+   "hero-map.webp": "b122477fb007b8bf7bb04016c703b0a79ff01801e7b2f91c8fb7181f05aa3819"
   },
-  "cut": "{\"handle\":[[-0.75,0.4503,0.6516],[-0.65,0.4284,0.5992],[-0.55,0.4068,0.567],[-0.45,0.3854,0.5516],[-0.35,0.3644,0.5411],[-0.25,0.3436,0.5334],[-0.15,0.3231,0.5273],[-0.05,0.3029,0.5223],[0.05,0.2829,0.5176],[0.15,0.2631,0.5133],[0.25,0.2436,0.5101],[0.35,0.2243,0.5083],[0.45,0.2053,0.5091],[0.55,0.1867,0.5144],[0.65,0.1685,0.5351],[0.75,0.1508,0.5735]],\"labels\":{\"cfd\":0.6,\"ai\":-0.63}}"
+  "cut": "{\"handle\":[[-0.97,0.8003,0.3334],[-0.932,0.7874,0.345],[-0.889,0.773,0.3569],[-0.849,0.7594,0.3695],[-0.806,0.7452,0.3827],[-0.758,0.7286,0.3961],[-0.706,0.7108,0.41],[-0.65,0.6916,0.4244],[-0.591,0.6712,0.4394],[-0.528,0.6494,0.455],[-0.461,0.626,0.4712],[-0.388,0.6006,0.488],[-0.31,0.5731,0.5054],[-0.225,0.5431,0.5234],[-0.13,0.5091,0.5416],[-0.014,0.4673,0.5594],[0.135,0.413,0.5754],[0.258,0.3707,0.5439],[0.35,0.3375,0.5314],[0.439,0.3049,0.5228],[0.526,0.273,0.5154],[0.612,0.2417,0.5098],[0.695,0.211,0.5086],[0.778,0.1812,0.5197],[0.881,0.1525,0.5685],[0.95,0.1388,0.6111]],\"labels\":{\"cfd\":0.95,\"ai\":-0.4},\"middle\":0.472}"
  },
  "hero-ai20": {
   "source": "output/pred3d_field/hno/drivaerml_3d_2d_surface/pwss_coupled/pressure/S_00.bin",
@@ -31,18 +31,18 @@
    "hero-ai200-1640.webp": "eb39167460f439da38a65a22ddee73ff1e966741339c08a6687814d4cfb95498"
   }
  },
- "preview-stress": {
-  "source": "output/pred3d_field/hno/deepjeb_3d_2d_vertical/vertical/stress/XL_00.bin",
-  "sha256": "530831df7f2860487744128eaf87a56abbfe13efa75937a6ccdb1873a5887b2b",
+ "preview-displacement": {
+  "source": "output/pred3d_field/hno/deepjeb_3d_2d_vertical/vertical/displacement_z/XL_04.bin",
+  "sha256": "8c5334e3a8032a04312f04c6889981c634130b56ea9ecf0c23b496c5d61ff4fb",
   "files": {
-   "preview-stress.webp": "eaec258b23ef4b5c34a30028045a96d3822292d4db9bc75f4cab890345aa9074"
+   "preview-displacement.webp": "a1d683295cca2225c7f1b8a49bded0a0120efc19ef24901fadf780f16ce1e5eb"
   }
  },
  "preview-pressure": {
   "source": "output/pred3d_field/hno/hiliftaeroml_3d_2d_surface/cpcf_coupled/pressure_coeff/XL_00.bin",
   "sha256": "7506eb751d23e6da37e98da0465edd48cf6387403c3cd1238758d0be87d8440f",
   "files": {
-   "preview-pressure.webp": "03130c68437380c7e29f0ade7ce9af5146eebe5581a70189fe1580915ab0a49b"
+   "preview-pressure.webp": "80a4a60783d2a7fa76fecf94ab124d41999dad7287422ae7b808702957197a96"
   }
  },
  "preview-wheel": {
