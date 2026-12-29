@@ -4,7 +4,7 @@
  */
 
 const DATA_BASE = 'output/data';
-const DATA_BUILD = '20261230-1';
+const DATA_BUILD = '20261230-2';
 
 /**
  * Display labels and metadata for target keys, keyed by dataset.
