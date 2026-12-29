@@ -136,7 +136,7 @@
     handle.style.opacity = playing ? line : 1;
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     const [x, y] = place(cut);
-    handle.style.left = x * 100 + '%';
+    handle.style.setProperty('--x', x * 100 + '%');
     handle.style.top = y * 100 + '%';
     // A label whose place on the car has changed sides would be wrong.
     $('.is-cfd').classList.toggle('is-off', cut > CUT.labels.cfd - 0.01);

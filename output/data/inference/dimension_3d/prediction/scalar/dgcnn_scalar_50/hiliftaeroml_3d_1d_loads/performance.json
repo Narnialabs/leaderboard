@@ -1,7 +1,7 @@
 {
     "model_parameters": 1800579,
-    "training_time_sec": 766.8189196586609,
-    "inference_time_sec": 6.320548057556152,
+    "training_time_sec": 679.208954334259,
+    "inference_time_sec": 6.898525953292847,
     "total_generated": 360,
     "max_epochs": 500,
     "run_config": {
@@ -37,21 +37,20 @@
             "cuda_visible_devices": "0",
             "torch": "2.11.0+cu128",
             "lightning": "2.5.6",
-            "slurm_job_id": "80573",
-            "slurm_array_job_id": "54860",
-            "slurm_array_task_id": "53"
+            "slurm_job_id": "255952",
+            "slurm_array_job_id": "255513",
+            "slurm_array_task_id": "37"
         },
         "epochs_completed": 500,
         "resumed_from_epoch": null,
-        "batches_seen": 3500,
+        "batches_seen": 3000,
         "batch_size_counts": {
-            "2": 500,
             "8": 3000
         },
-        "optimizer_updates": 3500,
-        "optimizer_step_attempts": 3500,
+        "optimizer_updates": 3000,
+        "optimizer_step_attempts": 3000,
         "amp_skipped_steps": 0,
-        "peak_gpu_mem_bytes": 11168030720,
+        "peak_gpu_mem_bytes": 11166982144,
         "trainer_deterministic": true,
         "epoch_patterns": [
             {
@@ -62,11 +61,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.0009999901402976406
             },
@@ -78,11 +76,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.0009999605615798064
             },
@@ -94,11 +91,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.0009999112650142142
             },
@@ -110,11 +106,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.0009998422525470084
             },
@@ -126,11 +121,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.000999753526902683
             },
@@ -142,11 +136,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.0009996450915839745
             },
@@ -158,11 +151,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.0009995169508717236
             },
@@ -174,11 +166,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 1e-06
             }
@@ -690,8 +681,8 @@
             "accumulate_grad_batches": 1,
             "precision": "32-true",
             "gradient_clip_val": null,
-            "num_training_batches": 7,
-            "global_step": 3500,
+            "num_training_batches": 6,
+            "global_step": 3000,
             "early_stopping_triggered": false
         },
         "optimizers": [
@@ -711,19 +702,19 @@
         "deployed_checkpoint": {
             "selection": "best_validation",
             "path": "experiments/inference/dimension_3d/prediction/scalar/dgcnn_scalar_50/hiliftaeroml_3d_1d_loads/checkpoints/best_val.ckpt",
-            "epoch": 410,
+            "epoch": 260,
             "metric": {
-                "val_mse": 0.32878106285648573
+                "val_mse": 0.33869652471005307
             },
-            "lr_at_epoch": 7.875820121174337e-05,
-            "sha256": "7173be7ed3fb5ac26fdcbe5ae311bda24b7eeec1aa4f8258b9d274970fb5433b",
-            "size_bytes": 21675403
+            "lr_at_epoch": 0.00046913613549510753,
+            "sha256": "462117b3e5fe9856f9f46f0473d4b4f2980a2e5c15b203e6a5377415e93793c3",
+            "size_bytes": 21672075
         },
         "time": {
-            "training_time_sec": 766.8189196586609,
-            "total_training_time_sec": 922.3912334442139,
-            "validation_time_sec": 131.24796628952026,
-            "wall_time_sec": 1053.6391997337341
+            "training_time_sec": 679.208954334259,
+            "total_training_time_sec": 1297.0112941265106,
+            "validation_time_sec": 131.8031632900238,
+            "wall_time_sec": 1428.8144574165344
         },
         "eval_split": "test",
         "config_hash": "12cc61f01d"

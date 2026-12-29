@@ -93,7 +93,7 @@ Rankings are generated per dataset size (S/M/L/XL), with a switchable quality-on
 
 ## Reading the results
 
-**Overview** shows the leading model of every task at each training size, then three example results. 1D scalar prediction has one row for tabular and one for time-series models, because the two groups share no dataset. The large picture compares a CFD surface-pressure field with a published prediction for one car. The white line between them moves from one side of the car to the other by itself until you drag it. Choose 20 or 200 training cars to change the prediction. Select a picture or its link to open that model and sample in Explorer.
+**Overview** shows the leading model of every task at each training size, then three example results. 1D scalar prediction has one row for tabular and one for time-series models, because the two groups share no dataset. The large picture compares a CFD surface-pressure field, in blue, with a published prediction for the same car, in violet. Equal pressure has equal brightness on both sides. The white line between them moves from one side of the car to the other by itself until you drag it. Choose 20 or 200 training cars to change the prediction. Select a picture or its link to open that model and sample in Explorer.
 
 | Example | Model | Output |
 |---|---|---|
@@ -101,7 +101,9 @@ Rankings are generated per dataset size (S/M/L/XL), with a switchable quality-on
 | HiLiftAeroML | HNO | Surface pressure on a high-lift aircraft |
 | DeepWheel | DeepSDF | Generated 3D wheel, chosen from 500 |
 
-The table **Who leads at each training size** names the model with the highest Quality Total Score for each task at S, M, L and XL. The scores pool the datasets of the task. A bar spans the neighbouring sizes at which one model leads, so a new bar marks a change of leader. Models that score less than 1 point below the best count as equal, and then the leader of the smaller size keeps its place. A star marks these sizes, and the note below the table gives the scores. Select a number of samples to open the ranking at that size.
+The table **Who leads at each training size** names the model with the highest Quality Total Score for each task at S, M, L and XL. The scores pool the datasets of the task. A bar spans the neighbouring sizes at which one model leads, so a new bar marks a change of leader. The colors only tell the models of one task apart. Models that score less than 1 point below the best count as equal, and then the leader of the smaller size keeps its place. Select a number of samples to open the ranking at that size, which shows every score.
+
+The scores use the mean of three training runs. A single run can have another leader, even where the score gap is large. A score covers the datasets that a model was run on. GeoFLARE, GeoTransolver, GeoFNO and DoMINO were not run on every 3D field dataset.
 
 Scores are relative to the other models at the same size, so they cannot be compared or averaged across sizes. The site therefore names no overall winner.
 

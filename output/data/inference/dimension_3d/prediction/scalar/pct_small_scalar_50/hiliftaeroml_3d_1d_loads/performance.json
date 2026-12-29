@@ -1,7 +1,7 @@
 {
     "model_parameters": 357187,
-    "training_time_sec": 468.23493480682373,
-    "inference_time_sec": 3.447476863861084,
+    "training_time_sec": 574.1146740913391,
+    "inference_time_sec": 3.4427332878112793,
     "total_generated": 360,
     "max_epochs": 500,
     "run_config": {
@@ -37,19 +37,18 @@
             "cuda_visible_devices": "0",
             "torch": "2.11.0+cu128",
             "lightning": "2.5.6",
-            "slurm_job_id": "79248",
-            "slurm_array_job_id": "54861",
-            "slurm_array_task_id": "313"
+            "slurm_job_id": "256127",
+            "slurm_array_job_id": "255513",
+            "slurm_array_task_id": "49"
         },
         "epochs_completed": 500,
         "resumed_from_epoch": null,
-        "batches_seen": 3500,
+        "batches_seen": 3000,
         "batch_size_counts": {
-            "2": 500,
             "8": 3000
         },
-        "optimizer_updates": 3500,
-        "optimizer_step_attempts": 3500,
+        "optimizer_updates": 3000,
+        "optimizer_step_attempts": 3000,
         "amp_skipped_steps": 0,
         "peak_gpu_mem_bytes": 16633026048,
         "trainer_deterministic": true,
@@ -62,11 +61,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.0009999901402976406
             },
@@ -78,11 +76,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.0009999605615798064
             },
@@ -94,11 +91,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.0009999112650142142
             },
@@ -110,11 +106,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.0009998422525470084
             },
@@ -126,11 +121,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.000999753526902683
             },
@@ -142,11 +136,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.0009996450915839745
             },
@@ -158,11 +151,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 0.0009995169508717236
             },
@@ -174,11 +166,10 @@
                     8,
                     8,
                     8,
-                    8,
-                    2
+                    8
                 ],
-                "steps": 7,
-                "updates": 7,
+                "steps": 6,
+                "updates": 6,
                 "amp_skipped": 0,
                 "lr": 1e-06
             }
@@ -690,8 +681,8 @@
             "accumulate_grad_batches": 1,
             "precision": "32-true",
             "gradient_clip_val": null,
-            "num_training_batches": 7,
-            "global_step": 3500,
+            "num_training_batches": 6,
+            "global_step": 3000,
             "early_stopping_triggered": false
         },
         "optimizers": [
@@ -711,19 +702,19 @@
         "deployed_checkpoint": {
             "selection": "best_validation",
             "path": "experiments/inference/dimension_3d/prediction/scalar/pct_small_scalar_50/hiliftaeroml_3d_1d_loads/checkpoints/best_val.ckpt",
-            "epoch": 310,
+            "epoch": 290,
             "metric": {
-                "val_mse": 0.37007982340012646
+                "val_mse": 0.2592167111227213
             },
-            "lr_at_epoch": 0.00031662178593400294,
-            "sha256": "43a0e76b4200af8e399c96d28a886303755cd78e63e315220c7ac17b84bc3323",
-            "size_bytes": 4368683
+            "lr_at_epoch": 0.00037627940136115463,
+            "sha256": "25c49a059770551f1feffd9de1112484b9bf7441abbd3ae729c18c756b7b1574",
+            "size_bytes": 4368235
         },
         "time": {
-            "training_time_sec": 468.23493480682373,
-            "total_training_time_sec": 742.578804731369,
-            "validation_time_sec": 67.54135918617249,
-            "wall_time_sec": 810.1201639175415
+            "training_time_sec": 574.1146740913391,
+            "total_training_time_sec": 969.7280249595642,
+            "validation_time_sec": 68.10802865028381,
+            "wall_time_sec": 1037.836053609848
         },
         "eval_split": "test",
         "config_hash": "12cc61f01d"

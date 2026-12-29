@@ -55,14 +55,16 @@
     radial-gradient(circle, #fff 1.8px, transparent 2.3px) bottom / 5px 5px no-repeat,
     linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)) top / 1px 100% no-repeat;
 }
-.hero-label.is-cfd { left: 37%; }
-.hero-label.is-ai { left: 65%; }
+/* Each name has the colour of its side. */
+.hero-label.is-cfd { left: 37%; color: #9dc0ff; }
+.hero-label.is-ai { left: 65%; color: #cbb4ff; }
 /* The side that this label names is not on the screen now. */
 .hero-label.is-off, .hero-label.is-off small { color: #999; }
 .hero-label.is-off::after { opacity: 0; }
 /* A dot on the line between two arrows. The target around it is 44px. */
 .hero-handle {
   position: absolute;
+  left: var(--x);
   width: 44px;
   height: 44px;
   margin: -22px 0 0 -22px;
@@ -155,32 +157,36 @@
 /* The table fits at the usual text size. If the text is enlarged it scrolls,
    because the page itself clips. The 4px keep focus outlines whole. */
 .leaders-scroll { margin: 0 -4px; padding: 0 4px; overflow-x: auto; }
-.leaders { width: 100%; border-collapse: collapse; table-layout: fixed; }
+/* The names set the height of the bars' row, and a long task text runs on below it, so
+   every number stays close to its name. The roles in the HTML keep this a table for
+   screen readers, because some browsers drop that with another display value. */
+.leaders, .leaders :is(thead, tbody) { display: block; }
+.leaders tr { display: grid; grid-template: auto 1fr / 32% repeat(4, minmax(0, 1fr)); }
 .leaders :is(th, td) { padding: 18px 16px 18px 0; text-align: left; vertical-align: top; }
 .leaders thead th { padding: 0 16px 12px 0; color: var(--text-tertiary); font-size: 14px; font-weight: 500; }
-.leaders thead th:first-child { width: 32%; }
+.leaders thead th + th { padding-left: 12px; }
 .leaders tbody tr { border-top: 1px solid var(--grid-line); }
-.leaders tbody th { color: #fff; font-size: 18px; font-weight: 600; line-height: 1.4; }
+.leaders tbody th { grid-area: 1 / 1 / span 2; color: #fff; font-size: 18px; font-weight: 600; line-height: 1.4; }
 .leaders small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 13px; font-weight: 400; }
 .leaders details { margin-top: 4px; color: var(--text-tertiary); font-size: 13px; font-weight: 400; line-height: 1.55; }
 .leaders summary { width: max-content; cursor: pointer; }
 .leaders summary:hover { color: #fff; }
 .leaders details[open] summary { margin-bottom: 4px; }
-/* A bar spans the sizes at which one model leads. Every bar has one colour, because no
-   leader is better than another. A gap and a new name mark the change. */
-.leaders td { --sizes: 1; position: relative; padding: 20px 14px 46px 0; }
+/* A bar spans the sizes at which one model leads. The colours only tell the models of a
+   task apart. All four are equally bright, because a brighter bar looks like a better model. */
+.leaders td { --sizes: 1; --bar: 90 126 243; --inset: 12px; grid-row: 1; grid-column: span var(--sizes); position: relative; isolation: isolate; padding: 20px 14px 46px 0; }
+.leaders .lead-2 { --bar: 160 103 241; }
+.leaders .lead-3 { --bar: 212 84 176; }
+.leaders .lead-4 { --bar: 0 149 150; }
 .leaders td[colspan="2"] { --sizes: 2; }
 .leaders td[colspan="3"] { --sizes: 3; }
 .leaders td[colspan="4"] { --sizes: 4; }
-.leaders td::before { content: ''; display: block; margin-bottom: 12px; border-top: 4px solid #7c3cf5; }
-.leaders td strong { display: block; color: #fff; font-size: 17px; font-weight: 500; line-height: 1.4; }
-/* Each size opens its ranking, and its target is the whole height of the row. */
+.leaders td::before { content: ''; position: absolute; z-index: -1; inset: 20px 14px 12px 0; border-top: 4px solid rgb(var(--bar)); background: linear-gradient(rgb(var(--bar) / 0.22), transparent); }
+.leaders td strong { display: block; padding: 14px 4px 0 var(--inset); color: #fff; font-size: 17px; font-weight: 500; line-height: 1.4; }
+/* Each size opens its ranking, and its target is the whole height of the bar's cell. */
 .leaders-sizes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--sizes), 1fr); }
-.landing .leaders-sizes a { display: flex; align-items: flex-end; padding-bottom: 18px; color: #b9b7c3; font-size: 14px; line-height: 1.6; text-decoration-color: #6d4bb0; text-underline-offset: 4px; }
+.landing .leaders-sizes a { display: flex; align-items: flex-end; padding: 0 0 18px var(--inset); outline-offset: -2px; color: #b9b7c3; font-size: 14px; line-height: 1.6; text-decoration-color: rgb(var(--bar)); text-underline-offset: 4px; }
 .landing .leaders-sizes a:hover { color: #fff; text-decoration-color: currentColor; }
-.leaders-note { padding-top: 16px; border-top: 1px solid var(--grid-line); color: var(--text-tertiary); font-size: 14px; line-height: 1.6; }
-.leaders-note p { max-width: 100ch; }
-.leaders-note p + p { margin-top: 8px; }
 .landing .hero-caption a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ── Examples ── */
@@ -223,6 +229,7 @@
   /* The picture follows the text and bleeds past both edges of the screen. */
   .hero { display: flex; flex-direction: column; min-height: 0; padding: 36px 0 28px; }
   .hero-figure { position: relative; inset: auto; align-self: center; width: 135vw; margin: 20px 0 -4px; transform: none; }
+  .hero-handle { left: max(var(--x), 17.5vw + 22px); }  /* whole on the screen, although the picture is not */
   .hero-note { position: static; text-align: left; }
   .hero-controls { flex-wrap: wrap; margin: 4px 0 12px; }
   .hero-controls button { height: 40px; padding: 0 14px; }
@@ -239,13 +246,12 @@
   .landing > section + section:not(:nth-child(2)) { margin-top: 48px; }
   .overview-lead { margin-bottom: 24px; }
 
-  .leaders, .leaders tbody { display: block; }
   .leaders thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .leaders tbody tr { display: grid; row-gap: 12px; padding: 20px 0; }
-  .leaders tbody th { width: auto; padding: 0 16px 0 0; }
-  .leaders td { grid-column: span var(--sizes); padding: 6px 8px 32px 0; }
-  .leaders td::before { margin-bottom: 8px; }
-  .leaders td strong { font-size: 15px; }
+  .leaders tbody tr { padding: 20px 0; }
+  .leaders tbody th { padding: 0 16px 0 0; }
+  .leaders td { padding: 6px 8px 32px 0; }
+  .leaders td::before { inset: 6px 8px 0 0; }
+  .leaders td strong { padding-top: 12px; font-size: 15px; }
   .landing .leaders-sizes a { padding-bottom: 6px; }
   .leaders summary { padding: 4px 0; }
 
@@ -254,7 +260,7 @@
 }
 @media (min-width: 641px) and (max-width: 900px) {
   /* A tablet: the task on the left, its four sizes beside it. */
-  .leaders tbody tr { grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 1fr)); }
+  .leaders tr { grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 1fr)); }
 
   .featured-grid { gap: 16px; }
   .featured-card strong { font-size: 16px; }
@@ -264,8 +270,9 @@
 }
 @media (max-width: 640px) {
   /* A phone: the four sizes in one line under the task. A long name takes room from a short one. */
-  .leaders tbody tr { grid-template-columns: repeat(4, 1fr); }
-  .leaders tbody th { grid-column: 1 / -1; }
+  .leaders tr { grid-template: auto auto / repeat(4, 1fr); row-gap: 12px; }
+  .leaders tbody th { grid-area: 1 / 1 / auto / -1; }
+  .leaders td { --inset: 8px; grid-row: 2; }
   .leaders td strong { font-size: 14px; letter-spacing: -0.02em; }
 
   .featured-grid, .method { grid-template-columns: 1fr; gap: 28px; }
