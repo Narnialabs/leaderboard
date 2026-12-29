@@ -22,7 +22,10 @@
 }
 .hero-image { display: block; width: 100%; height: auto; }
 /* hero.js draws over the picture, and shows everything that belongs to the comparison. */
-.hero:not(.is-live) .hero-live { visibility: hidden; }
+/* The two are partly transparent, so one over the other would brighten the floor. */
+.is-live .hero-image { visibility: hidden; }
+.hero-live:not(.hero-handle) { transition: opacity 0.6s, color 0.25s; }
+.hero:not(.is-live) .hero-live { opacity: 0; visibility: hidden; }
 .hero.is-plain .hero-live { display: none; }
 @media (scripting: none) { .hero .hero-live { display: none; } }
 .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

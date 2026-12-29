@@ -2,7 +2,8 @@
    an upright plane through the car. It turns about an axis behind the car, like a page, so
    that it also crosses the doors. hero-map.webp says when it reaches each pixel of the body,
    so the cut follows the body although nothing here is a 3D model.
-   The page shows the CFD picture first. Without WebGL it keeps that picture. */
+   The page shows the CFD picture first, and the cut then comes in from the end where the
+   whole car is that picture. Without WebGL the page keeps the picture. */
 (function () {
   // Written by scripts/render_overview.py. check_site.cjs compares it with renders.json.
   const CUT = {"handle":[[-0.97,0.8003,0.3334],[-0.932,0.7874,0.345],[-0.889,0.773,0.3569],[-0.849,0.7594,0.3695],[-0.806,0.7452,0.3827],[-0.758,0.7286,0.3961],[-0.706,0.7108,0.41],[-0.65,0.6916,0.4244],[-0.591,0.6712,0.4394],[-0.528,0.6494,0.455],[-0.461,0.626,0.4712],[-0.388,0.6006,0.488],[-0.31,0.5731,0.5054],[-0.225,0.5431,0.5234],[-0.13,0.5091,0.5416],[-0.014,0.4673,0.5594],[0.135,0.413,0.5754],[0.258,0.3707,0.5439],[0.35,0.3375,0.5314],[0.439,0.3049,0.5228],[0.526,0.273,0.5154],[0.612,0.2417,0.5098],[0.695,0.211,0.5086],[0.778,0.1812,0.5197],[0.881,0.1525,0.5685],[0.95,0.1388,0.6111]],"labels":{"cfd":0.95,"ai":-0.4},"middle":0.472};
@@ -56,8 +57,9 @@
     }`;
 
   let gl, canvas, uniforms, second;  // second: the picture for 200 cars, once it is wanted
-  let cut = CUT.middle, size = 0, sizeShown = 0, shown = 0;
   let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, phase = 0;
+  // A line that does not move stands in the middle, and the prediction fades in beside it.
+  let cut = playing ? -1 : CUT.middle, shown = playing ? 1 : 0, size = 0, sizeShown = 0;
   let inView = false, request = 0, before = 0, frames = 0;
 
   const load = src => new Promise((resolve, reject) => {
@@ -236,6 +238,11 @@
     hero.classList.add('is-plain');
   }
 
+  function fit() {
+    canvas.width = Math.min(2200, Math.round(figure.clientWidth * Math.min(2, devicePixelRatio)));
+    canvas.height = Math.round(canvas.width / 2);
+  }
+
   async function start() {
     canvas = document.createElement('canvas');
     canvas.className = 'hero-canvas';
@@ -244,18 +251,16 @@
     if (!gl) throw new Error('No WebGL');
     setUp(await Promise.all([image.currentSrc, like('hero-ai20'), 'shared/hero-map.webp'].map(load)));
     figure.insertBefore(canvas, $('.hero-stage'));
-    if (!playing) shown = 1;
     listen();
-    new ResizeObserver(() => {
-      canvas.width = Math.min(2200, Math.round(figure.clientWidth * Math.min(2, devicePixelRatio)));
-      canvas.height = Math.round(canvas.width / 2);
-      redraw();
-    }).observe(figure);
+    // A new size empties the canvas, so it is filled again before the browser shows it.
+    new ResizeObserver(() => { if (gl) { fit(); draw(); redraw(); } }).observe(figure);
     new IntersectionObserver(entries => {
       inView = entries[entries.length - 1].isIntersecting;
       if (inView) redraw();
     }).observe(figure);
     run(playing);
+    fit();
+    draw();  // the handle has its place before it can be seen
     hero.classList.add('is-live');
   }
   // The rest of the page comes first.
