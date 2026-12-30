@@ -934,11 +934,6 @@ button.collapsible-header { width:100%; border:0; background: transparent; }
 .footer-contacts { margin-top: 0; font-size: 12px; display: inline-flex; gap: 12px; }
 .footer-sep { color: rgba(255,255,255,0.3); }
 .footer-sep-mid { margin: 0 12px; font-size: 12px; vertical-align: middle; }
-.contact-copy {
-  cursor: pointer;
-  color: #b794ff;
-}
-.contact-copy:hover { color: #fff; }
 .contact-copy.copied { color: #34d399; }
 
 /* ── Scalar prediction rows (leaderboard visual section) ──
