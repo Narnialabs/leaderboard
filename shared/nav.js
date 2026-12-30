@@ -82,11 +82,7 @@ function initNav(activePageId) {
   const nav = document.createElement('nav');
   nav.className = 'nav-bar';
   nav.innerHTML = `
-    <a href="index.html" class="nav-brand">
-      <div>
-        <div class="nav-brand-text">Narnia Labs</div>
-      </div>
-    </a>
+    <a href="index.html" class="nav-brand"><img src="shared/logo.svg" alt="Narnia Labs" width="198" height="20"></a>
     <button class="nav-hamburger" aria-label="Menu" aria-controls="site-nav-links" aria-expanded="false">&#9776;</button>
     <div class="nav-links" id="site-nav-links">
       ${NAV_PAGES.map(p => `

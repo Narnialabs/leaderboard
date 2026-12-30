@@ -211,21 +211,11 @@
 .featured-card strong { display: block; color: #fff; font-size: 18px; font-weight: 600; }
 
 /* ── Method ── */
-.method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 32px; list-style: none; counter-reset: step; }
+.method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 32px 0 72px; list-style: none; counter-reset: step; }
 .method li { counter-increment: step; }
 .method h3 { font-size: 20px; font-weight: 600; }
 .method h3::before { content: counter(step) '  '; color: #9961ff; white-space: pre; }
 .method p { max-width: 48ch; margin-top: 10px; color: var(--text-tertiary); font-size: 15px; line-height: 1.65; }
-
-/* ── Project ── */
-.project { margin: 72px 0 40px; border: solid var(--grid-line); border-width: 1px 0; font-size: 15px; }
-.project-body { max-width: 860px; padding: 8px 0 28px; color: var(--text-tertiary); line-height: 1.65; }
-.project-body p + p { margin-top: 12px; }
-.roadmap { width: 100%; margin-top: 20px; border-collapse: collapse; }
-.roadmap :is(th, td) { padding: 10px 16px 10px 0; border-top: 1px solid var(--grid-line); text-align: left; font-weight: 400; }
-.roadmap tbody th { color: #fff; font-weight: 600; white-space: nowrap; }
-.roadmap small { margin-left: 8px; color: var(--text-muted); font-size: 13px; font-weight: 400; }
-.rm-status { white-space: nowrap; }
 
 /* Smaller screens: the car starts where the text ends. */
 @media (max-width: 1400px) {
@@ -267,9 +257,6 @@
   .leaders td strong { padding-top: 12px; font-size: 15px; }
   .landing .leaders-sizes a { padding-bottom: 6px; }
   .leaders summary { padding: 4px 0; }
-
-  .project { margin-top: 48px; }
-  .roadmap small { display: block; margin: 0; }
 }
 @media (min-width: 641px) and (max-width: 900px) {
   /* A tablet: the task on the left, its four sizes beside it. */

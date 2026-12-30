@@ -171,29 +171,7 @@ body {
           backdrop-filter: blur(14px);
   pointer-events: none;
 }
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-.nav-brand-text {
-  /* 18px reads as a logo line (matching the page-header weight on Benchmark)
-     while staying clearly subordinate to the page title below. Without the
-     dropped sub-text, line-height: 1 was leaving the brand sitting too high
-     in the nav-bar — `normal` re-centres it vertically. */
-  font-size: 18px;
-  font-weight: 900;
-  color: var(--text-primary);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.nav-brand-sub {
-  font-size: 12px;
-  color: var(--text-tertiary);
-  letter-spacing: 0.5px;
-  margin-top: 3px;
-}
+.nav-brand img { display: block; }
 .nav-links {
   display: flex;
   gap: 4px;
@@ -835,7 +813,7 @@ button.collapsible-header { width:100%; border:0; background: transparent; }
 .collapsible-header:hover .collapsible-toggle {
   color: var(--purple-400);
 }
-/* max-height 천장은 가장 긴 collapsible 콘텐츠(roadmap details, leaderboard sections)를
+/* max-height 천장은 가장 긴 collapsible 콘텐츠(leaderboard sections)를
    넉넉히 덮을 만큼 크게. cubic-bezier(0.16, 1, 0.3, 1) 곡선이 끝부분에서 길게 감속하므로
    콘텐츠 크기보다 천장이 커도 실제 펼치는 시간은 비슷하게 느껴진다.
    Adds a subtle translateY so the body slides down as it expands, layered on
@@ -853,9 +831,7 @@ button.collapsible-header { width:100%; border:0; background: transparent; }
               transform 0.5s var(--ease-snappy);
 }
 .collapsible-body.expanded {
-  /* Top padding leaves room for badges that sit above their container (e.g.
-     the roadmap NOW tag at top:-7px) — without it, the parent's overflow
-     hidden clips the badge to its top edge. */
+  /* Top padding leaves room for badges that sit above their container. */
   padding: 10px 20px 16px;
   max-height: 2000px;
   opacity: 1;
