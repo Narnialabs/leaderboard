@@ -237,3 +237,23 @@ function initNav(activePageId) {
   mo.observe(document.body || document.documentElement, { childList: true, subtree: true });
   window.addEventListener('resize', schedule, { passive: true });
 })();
+
+// The names in the footer copy an e-mail address. A mail link would open the
+// default mail app, which asks for a login when the visitor reads mail in the browser.
+async function copyEmail(button) {
+  const name = button.dataset.name ||= button.textContent;
+  button.style.minWidth = `${button.getBoundingClientRect().width}px`;
+  try {
+    await navigator.clipboard.writeText(button.dataset.email);
+  } catch {
+    button.textContent = button.dataset.email; // Without the clipboard, show the address.
+    return;
+  }
+  button.textContent = 'Email copied';
+  button.classList.add('copied');
+  clearTimeout(button.restore);
+  button.restore = setTimeout(() => {
+    button.textContent = name;
+    button.classList.remove('copied');
+  }, 1500);
+}

@@ -34,13 +34,13 @@
       imagesrcset="shared/hero-1240.avif 1240w, shared/hero-1640.avif 1640w, shared/hero-2200.avif 2200w" imagesizes="(max-width: 900px) 135vw, 1180px">
 <link rel="stylesheet" href="shared/lib/fonts/pretendard.css">
 <link rel="stylesheet" href="shared/lib/fonts/d2coding.css">
-<link rel="stylesheet" href="shared/style.css?v=74329b4f">
+<link rel="stylesheet" href="shared/style.css?v=2a558af0">
 <link rel="stylesheet" href="shared/mobile.css?v=8780d42a">
-<link rel="stylesheet" href="shared/landing.css?v=839368c0">
+<link rel="stylesheet" href="shared/landing.css?v=8ef8e9b0">
 <script defer src="shared/hero.js?v=29d032e6"></script>
 </head>
 <body>
-<script src="shared/nav.js?v=0f811bf0"></script>
+<script src="shared/nav.js?v=32a80704"></script>
 <script>initNav('overview');</script>
 
 <main class="page-content landing">
@@ -208,22 +208,13 @@
     <span class="footer-sep">|</span>
     <a href="https://github.com/Narnialabs/leaderboard" target="_blank" class="footer-link">GitHub</a>
   </div><span class="footer-sep footer-sep-mid">|</span><div class="footer-contacts">
-    <a class="footer-link contact-copy" href="mailto:simon.lee@narnia.ai" title="simon.lee@narnia.ai" onclick="copyEmail(this)" data-email="simon.lee@narnia.ai">Simon Sang Won Lee</a>
+    <button type="button" class="footer-link contact-copy" title="Copy simon.lee@narnia.ai" data-email="simon.lee@narnia.ai" onclick="copyEmail(this)">Simon Sang Won Lee</button>
     <span class="footer-sep">|</span>
-    <a class="footer-link contact-copy" href="mailto:paul.jeong@narnia.ai" title="paul.jeong@narnia.ai" onclick="copyEmail(this)" data-email="paul.jeong@narnia.ai">Paul Hyogu Jeong</a>
+    <button type="button" class="footer-link contact-copy" title="Copy paul.jeong@narnia.ai" data-email="paul.jeong@narnia.ai" onclick="copyEmail(this)">Paul Hyogu Jeong</button>
   </div>
 </div>
 
 </main>
-
-<script>
-function copyEmail(el) {
-  navigator.clipboard.writeText(el.dataset.email).then(() => {
-    el.classList.add('copied');
-    setTimeout(() => el.classList.remove('copied'), 1200);
-  });
-}
-</script>
 
 </body>
 </html>

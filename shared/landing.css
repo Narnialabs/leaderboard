@@ -2,7 +2,7 @@
    separate the parts, so nothing needs a box of its own. */
 .landing { padding-top: 0; }
 .landing > * { animation: none; }
-.landing a { color: #cbb4ff; }
+.landing a, :where(.landing) .contact-copy { color: #cbb4ff; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .hero {
