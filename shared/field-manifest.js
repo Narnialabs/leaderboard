@@ -1,24 +1,20 @@
 // A single request per page supplies the available model/dataset pairs,
-// original sample IDs and common colour scales to every 3D field viewer.
+// original sample IDs and shared error caps to every 3D field viewer.
 // scripts/build_derived.cjs makes this index from the far larger manifest.json.
 let fieldManifestRequest = null;
 let fieldIndex = null;
 
 function indexFieldManifest({ boards }) {
-  const geometry = new Set(), groups = new Map(), errors = new Map(), ranges = new Map();
+  const geometry = new Set(), groups = new Map(), caps = new Map();
   for (const [board, { samples, channels }] of Object.entries(boards)) {
     const [dataset, target, size] = board.split('|');
     groups.set(board, samples.map(([slot, sample_index, source_file]) => ({ slot, sample_index, source_file })));
-    for (const [channel, { models, scales }] of Object.entries(channels)) {
+    for (const [channel, { models, errors }] of Object.entries(channels)) {
       for (const model of models) geometry.add(model + '|' + dataset);
-      for (const [slot, [maxError, vmin, vmax]] of Object.entries(scales)) {
-        const key = [dataset, target, channel, size, slot].join('|');
-        if (Number.isFinite(maxError)) errors.set(key, maxError);
-        if (Number.isFinite(vmin) && Number.isFinite(vmax)) ranges.set(key, { vmin, vmax });
-      }
+      for (const [slot, [cap]] of Object.entries(errors)) caps.set([dataset, target, channel, size, slot].join('|'), cap);
     }
   }
-  return { geometry, groups, errors, ranges };
+  return { geometry, groups, caps };
 }
 
 function ensureEval3DManifestData() {
@@ -57,10 +53,6 @@ function getEval3DRepresentativeSample(dataset, target, size, slot) {
     || { slot, sample_index: slot, source_file: '' };
 }
 
-function getEval3DGlobalErrorMax(dataset, target, channel, size, slot) {
-  return fieldIndex?.errors.get([dataset, target, channel, size, slot].join('|')) ?? null;
-}
-
-function getEval3DGlobalValueRange(dataset, target, channel, size, slot) {
-  return fieldIndex?.ranges.get([dataset, target, channel, size, slot].join('|')) ?? null;
+function getEval3DErrorCap(dataset, target, channel, size, slot) {
+  return fieldIndex?.caps.get([dataset, target, channel, size, slot].join('|')) || null;
 }

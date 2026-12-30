@@ -359,10 +359,10 @@ const ViewerControls = (() => {
   function legend(host, lo, hi, cap, common) {
     if (!host) return;
     const number = v => Number.isFinite(v) ? Number(v.toPrecision(4)).toString() : '–';
-    host.innerHTML = '<span>GT / Pred ' + number(lo) + '</span><i class="f2d-legend-turbo"></i><span>' +
-      number(hi) + '</span><span>|Error| 0</span><i class="f2d-legend-turbo"></i><span>' +
+    host.innerHTML = '<span>GT / Pred ≤ ' + number(lo) + '</span><i class="f2d-legend-turbo"></i><span>≥ ' +
+      number(hi) + '</span><span>|Error| 0</span><i class="f2d-legend-turbo"></i><span>≥ ' +
       number(cap) + '</span><small>' + (common ? 'Shared across models' : 'Local error range') +
-      ' · Select a point to inspect its values</small>';
+      ' · Ends include values beyond them · Select a point for its values</small>';
   }
   // Use a render-only orthographic camera. OrbitControls continues to
   // control one pose. The apparent scale at the target plane stays fixed

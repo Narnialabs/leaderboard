@@ -9,8 +9,7 @@
   const CUT = {"handle":[[-0.97,0.8,0.335],[-0.911,0.7916,0.342],[-0.852,0.7818,0.35],[-0.793,0.7705,0.3592],[-0.734,0.7575,0.3695],[-0.675,0.7426,0.381],[-0.616,0.726,0.3936],[-0.557,0.7078,0.407],[-0.497,0.6882,0.421],[-0.438,0.6672,0.4354],[-0.379,0.645,0.4501],[-0.32,0.6219,0.4647],[-0.261,0.598,0.4792],[-0.202,0.5734,0.4934],[-0.143,0.5482,0.5071],[-0.084,0.5229,0.5201],[-0.025,0.4974,0.5324],[0.034,0.4719,0.544],[0.093,0.4465,0.5547],[0.152,0.421,0.5646],[0.211,0.3956,0.5738],[0.27,0.3706,0.582],[0.329,0.3458,0.5894],[0.388,0.3215,0.5959],[0.448,0.2974,0.6017],[0.507,0.2738,0.6066],[0.566,0.2506,0.6108],[0.625,0.2279,0.6143],[0.684,0.2058,0.6171],[0.743,0.1847,0.6192],[0.802,0.165,0.6207],[0.861,0.1485,0.6216],[0.92,0.136,0.622]],"labels":{"cfd":0.96,"ai":-0.28},"middle":0.602};
   // The cut runs from 1, where all of the car shows the prediction, to -1, where all of it
   // shows the CFD field.
-  const PERIOD = 10;        // seconds for one swing there and back
-  const PER_PICTURE = 2.9;  // for a drag over the whole width of the picture: the handle follows
+  const PERIOD = 10;  // seconds for one swing there and back
 
   const hero = document.querySelector('.hero');
   const $ = selector => hero.querySelector(selector);
@@ -61,6 +60,7 @@
   // A line that does not move stands in the middle, and the prediction fades in beside it.
   let cut = playing ? -1 : CUT.middle, shown = playing ? 1 : 0, size = 0, sizeShown = 0;
   let inView = false, request = 0, before = 0, frames = 0;
+  let hold = null;  // the press that may become a drag: where it began, and where the handle was
 
   const load = src => new Promise((resolve, reject) => {
     const picture = new Image();
@@ -115,14 +115,19 @@
     });
   }
 
-  // The handle rides along the cut, over the bonnet and then the doors.
+  // The handle rides along the cut, over the bonnet and then the doors. Each point of its path
+  // holds the cut, x and y. Past an end the last stretch goes on.
+  function along(value, column) {
+    const path = CUT.handle, up = column === 0;  // the cut grows along the path, x falls
+    const next = path.findIndex(point => up ? point[column] > value : point[column] < value);
+    const i = next < 0 ? path.length - 1 : Math.max(1, next);
+    const a = path[i - 1], b = path[i], t = (value - a[column]) / (b[column] - a[column]);
+    return a.map((from, k) => from + (b[k] - from) * t);
+  }
+  // Near an end the line leaves the car, and the handle waits on the body.
   function place(cut) {
     const path = CUT.handle;
-    const next = path.findIndex(point => point[0] > cut);
-    const i = next < 0 ? path.length - 1 : Math.max(1, next);
-    const a = path[i - 1], b = path[i];
-    const t = Math.max(0, Math.min(1, (cut - a[0]) / (b[0] - a[0])));
-    return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+    return along(Math.max(path[0][0], Math.min(path[path.length - 1][0], cut)), 0).slice(1);
   }
 
   function draw() {
@@ -153,7 +158,7 @@
   function frame(now) {
     const step = before ? Math.min(0.1, (now - before) / 1000) : 0;
     before = now;
-    if (playing) {
+    if (playing && !hold) {
       phase += step * 2 * Math.PI / PERIOD;
       cut = Math.sin(phase);
     }
@@ -188,19 +193,20 @@
   }
 
   function listen() {
-    let hold = null;
     for (const target of [$('.hero-stage'), handle]) {
       target.addEventListener('pointerdown', event => {
         if (event.button) return;
-        hold = { x: event.clientX, from: null };
+        hold = { x: event.clientX, from: place(cut)[0], moved: false };
         target.setPointerCapture(event.pointerId);
       });
       target.addEventListener('pointermove', event => {
         if (!hold) return;
         // A tap, or a scroll that starts on the car, leaves the line alone.
-        if (hold.from === null && Math.abs(event.clientX - hold.x) < 4) return;
-        if (hold.from === null) { hold = { x: event.clientX, from: cut }; hero.classList.add('is-held'); }
-        moveTo(hold.from - (event.clientX - hold.x) / figure.clientWidth * PER_PICTURE);
+        if (!hold.moved && Math.abs(event.clientX - hold.x) < 4) return;
+        hold.moved = true;
+        hero.classList.add('is-held');
+        // The path is curved, so look up the cut that keeps the handle at the pointer.
+        moveTo(along(hold.from + (event.clientX - hold.x) / figure.clientWidth, 1)[0]);
       });
       for (const end of ['pointerup', 'pointercancel', 'lostpointercapture'])
         target.addEventListener(end, () => { hold = null; hero.classList.remove('is-held'); });

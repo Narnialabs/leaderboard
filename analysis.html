@@ -338,11 +338,11 @@
 <script src="shared/viz-common.js?v=0b0945a5"></script>
 <script src="shared/url-state.js?v=8015eabd"></script>
 <script src="shared/filter-state.js?v=e912472e"></script>
-<script src="shared/asset-paths.js?v=505e2de8"></script>
-<script src="shared/field-manifest.js?v=a6bb4392"></script>
-<script src="shared/viewer-controls.js?v=071d42d5"></script>
+<script src="shared/asset-paths.js?v=6cc544ae"></script>
+<script src="shared/field-manifest.js?v=0765050b"></script>
+<script src="shared/viewer-controls.js?v=61bb3e54"></script>
 <script src="shared/metric-utils.js?v=98259cb3"></script>
-<script src="shared/field-scale.js?v=7a4818e2"></script>
+<script src="shared/field-scale.js?v=7a776d5e"></script>
 
 <div class="page-content">
 
@@ -1621,39 +1621,16 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
       const { pos, pred, gt } = parseEvalBin(buffer, numPoints);
       const error = computeError(pred, gt);
       const stats = computeStats(pred, gt);
-      let errorMax = 0;
 
-      // Shared color range for pred and gt (cross-model global)
-      const globalValueRange = getEval3DGlobalValueRange(dataset, targetKey, ch, sizeCode, sampleIdx);
-      let vmin, vmax;
-      if (globalValueRange) {
-        vmin = globalValueRange.vmin;
-        vmax = globalValueRange.vmax;
-      } else {
-        // GT-only range so the GT panel colours identically across models even
-        // when the cross-model global range is unavailable. A model's pred over/
-        // undershoot must not recolour the shared ground truth (otherwise the same
-        // GT looks different per model — e.g. geotransolver/domino vorticity, whose
-        // pred slightly exceeds the GT range). Pred saturates against this range if
-        // it exceeds GT; the |error| panel captures the overshoot.
-        vmin = Infinity; vmax = -Infinity;
-        for (let i = 0; i < numPoints; i++) {
-          if (gt[i] < vmin) vmin = gt[i];
-          if (gt[i] > vmax) vmax = gt[i];
-        }
-      }
-      for (let i = 0; i < numPoints; i++) {
-        if (error[i] > errorMax) errorMax = error[i];
-      }
-      const globalErrorMax = getEval3DGlobalErrorMax(dataset, targetKey, ch, sizeCode, sampleIdx);
-      const errorScaleMax = (typeof globalErrorMax === 'number' && globalErrorMax > 0) ? globalErrorMax : errorMax;
+      const { vmin, vmax } = FieldScale.middle(gt);
+      const errorCap = getEval3DErrorCap(dataset, targetKey, ch, sizeCode, sampleIdx) || FieldScale.middle(error).vmax;
 
       setEvalPointCloud(evalPanels[0], pos, gt, vmin, vmax, dataset, undefined, targetKey);
       setEvalPointCloud(evalPanels[1], pos, pred, vmin, vmax, dataset, undefined, targetKey);
       // All three panels share turbo (default) so error reads on the same
       // colour axis as GT/Pred — direct cross-panel comparison.  2D field
       // prediction also uses turbo now (GT/Pred/error), for consistency.
-      setEvalPointCloud(evalPanels[2], pos, error, 0, errorScaleMax, dataset, undefined, targetKey);
+      setEvalPointCloud(evalPanels[2], pos, error, 0, errorCap, dataset, undefined, targetKey);
 
       // Car mesh overlay for DrivAerNet center-plane (skipped for body-surface
       // pressure since pred points already lie on the car surface).
@@ -2021,15 +1998,12 @@ window.initCmpEvalViewer = async function(el) {
       const pos=new Float32Array(nP*3), pred=new Float32Array(nP), gt=new Float32Array(nP);
       pos.set(floats.subarray(0,nP*3)); pred.set(floats.subarray(nP*3,nP*4)); gt.set(floats.subarray(nP*4,nP*5));
       for(let i=0;i<nP;i++){const t=pos[i*3+1];pos[i*3+1]=pos[i*3+2];pos[i*3+2]=t;}
-      const error=new Float32Array(nP);let sAE=0,sSE=0,errMax=0;
+      const error=new Float32Array(nP);let sAE=0,sSE=0;
       for(let i=0;i<nP;i++){const d=Math.abs(pred[i]-gt[i]);error[i]=d;sAE+=d;sSE+=d*d;}
-      for(let i=0;i<nP;i++){if(error[i]>errMax)errMax=error[i];}
       const mae=sAE/nP, rmse=Math.sqrt(sSE/nP);
-      const globalVR = getEval3DGlobalValueRange(ds, tk, ch, sizeCode, sampleIdx);
-      const { vmin, vmax } = globalVR || FieldScale.range(gt);
-      const globalErrorMax = getEval3DGlobalErrorMax(ds, tk, ch, sizeCode, sampleIdx);
-      const commonError = globalErrorMax > 0;
-      const errorScaleMax = commonError ? globalErrorMax : errMax;
+      const { vmin, vmax } = FieldScale.middle(gt);
+      const sharedCap = getEval3DErrorCap(ds, tk, ch, sizeCode, sampleIdx);
+      const errorCap = sharedCap || FieldScale.middle(error).vmax;
 
       function setPtCloud(panel,vals,mn,mx,cmap){
         if(panel.points){panel.scene.remove(panel.points);panel.points.geometry.dispose();panel.points.material.dispose();}
@@ -2056,11 +2030,11 @@ window.initCmpEvalViewer = async function(el) {
       }
       setPtCloud(panels[0], gt, vmin, vmax);
       setPtCloud(panels[1], pred, vmin, vmax);
-      setPtCloud(panels[2], error, 0, errorScaleMax);
+      setPtCloud(panels[2], error, 0, errorCap);
       ViewerControls.inspect(panels, gt, pred);
       // With an incomplete manifest, agree on one cap as soon as both
       // models arrive. The first model remains usable if its peer fails.
-      root._errorMaps[side] = { max: errorScaleMax, paint(cap, shared) {
+      root._errorMaps[side] = { cap: errorCap, paint(cap, shared) {
         if (disposed) return;
         const attr = panels[2].points.geometry.getAttribute('color');
         attr.array.set(colorByField(error, 0, cap));
@@ -2068,8 +2042,8 @@ window.initCmpEvalViewer = async function(el) {
         ViewerControls.legend(el.querySelector('.field-legend'), vmin, vmax, cap, shared);
       }};
       const maps = Object.values(root._errorMaps);
-      const cap = Math.max(...maps.map(map => map.max));
-      maps.forEach(map => map.paint(cap, commonError || maps.length > 1));
+      const cap = Math.max(...maps.map(map => map.cap));
+      maps.forEach(map => map.paint(cap, !!sharedCap || maps.length > 1));
 
       if(profile.hasCarMesh){
         const carPath=`output/pred3d_field/${model}/${ds}/${tk}/_car/${sizeCode}_${String(sampleIdx).padStart(2,'0')}.bin?v=${PAGE_CACHE_BUST}`;

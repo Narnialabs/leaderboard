@@ -144,6 +144,7 @@
     .lb-pred3d-row { flex-direction:column; }
   }
   @media (max-width: 380px) { .lb-pred3d-viewer { min-height:calc(var(--field-height) + 263px); } }
+  @media (max-width: 359px) { .lb-pred3d-viewer { min-height:calc(var(--field-height) + 275px); } }
 
   /* Preserve full model names and precision even when many metrics are available. */
   #ranking-table, #metrics-table { table-layout: auto; width: max-content; min-width: 100%; }
@@ -230,10 +231,10 @@ window.addEventListener('unhandledrejection', function(e) {
 <script src="shared/viz-common.js?v=0b0945a5"></script>
 <script src="shared/url-state.js?v=8015eabd"></script>
 <script src="shared/filter-state.js?v=e912472e"></script>
-<script src="shared/viewer-controls.js?v=071d42d5"></script>
-<script src="shared/asset-paths.js?v=505e2de8"></script>
-<script src="shared/field-manifest.js?v=a6bb4392"></script>
-<script src="shared/field-scale.js?v=7a4818e2"></script>
+<script src="shared/viewer-controls.js?v=61bb3e54"></script>
+<script src="shared/asset-paths.js?v=6cc544ae"></script>
+<script src="shared/field-manifest.js?v=0765050b"></script>
+<script src="shared/field-scale.js?v=7a776d5e"></script>
 
 <div class="page-content">
 
@@ -1235,8 +1236,8 @@ function renderWeightsChart(data) {
   // Drop metrics that carry no weight for the current selection — e.g. depth-only
   // metrics (AbsRel/sqRel/δ<1.25) on a non-depth field dataset. Step C emits them as
   // rows with a blank Weight; rendering them as zero-length bars reads as a glitch.
-  // (0.0-weight rows — resource metrics in the quality branch — are kept intentionally.)
-  const rows = data.filter(r => Number.isFinite(parseFloat(r['Weight'])));
+  // The Quality ranking gives time and size a weight of 0. They appear with Efficiency on.
+  const rows = data.filter(r => parseFloat(r['Weight']) > 0);
   if (!rows.length) { document.getElementById('chart-section').style.display = 'none'; return; }
 
   const metrics = rows.map(r => r['Metric']);
@@ -3976,20 +3977,16 @@ window.initLeaderboardPredViewer = async function(el) {
       }
       const mae = sumAE / numPoints, rmse = Math.sqrt(sumSE / numPoints);
 
-      // Shared color range (cross-model global, local fallback)
-      const globalVR = getEval3DGlobalValueRange(currentDS, currentTK, ch, sizeCode, currentSample);
-      const { vmin, vmax } = globalVR || FieldScale.range(gt);
-      let errorMax = 0;
-      for (let i = 0; i < numPoints; i++) { if (error[i] > errorMax) errorMax = error[i]; }
-      const globalEM = getEval3DGlobalErrorMax(currentDS, currentTK, ch, sizeCode, currentSample);
-      const errorScaleMax = (typeof globalEM === 'number' && globalEM > 0) ? globalEM : errorMax;
-      ViewerControls.legend(el.querySelector('.field-legend'), vmin, vmax, errorScaleMax, globalEM > 0);
+      const { vmin, vmax } = FieldScale.middle(gt);
+      const sharedCap = getEval3DErrorCap(currentDS, currentTK, ch, sizeCode, currentSample);
+      const errorCap = sharedCap || FieldScale.middle(error).vmax;
+      ViewerControls.legend(el.querySelector('.field-legend'), vmin, vmax, errorCap, !!sharedCap);
 
       const driv = isDrivAerNet();
       setEvalPanelCloud(panels[0], pos, gt, vmin, vmax, driv, undefined, currentDS, currentTK);
       setEvalPanelCloud(panels[1], pos, pred, vmin, vmax, driv, undefined, currentDS, currentTK);
       // Magnitudes use their own legend and a separate error cap.
-      setEvalPanelCloud(panels[2], pos, error, 0, errorScaleMax, driv, undefined, currentDS, currentTK);
+      setEvalPanelCloud(panels[2], pos, error, 0, errorCap, driv, undefined, currentDS, currentTK);
       ViewerControls.inspect(panels, gt, pred);
 
       // Car mesh overlay for DrivAerNet center-plane (skipped for body-surface

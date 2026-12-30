@@ -138,7 +138,7 @@ Explorer groups models by input dimension and task, then sorts by architecture f
 - Use **Fit** to frame a cloud, **Reset** to restore the initial view, or **Ortho** for orthographic projection. Drag to rotate, click and then scroll to zoom, and select a field point to inspect its values.
 - On touchscreens, drag sideways to rotate and pinch to zoom. An upward or downward swipe scrolls the page. The small shapes in the scalar galleries only rotate, and a pinch there zooms the page.
 - Analysis links A/B cameras by default.
-- 2D field comparisons use normalized image values and a shared ground-truth range per sample. The error scale uses the pooled 95th percentile, with a maximum-error fallback when the percentile is zero. For 3D fields, the legend identifies shared or local error ranges.
+- 2D field comparisons use normalized image values and a shared ground-truth range per sample. The error scale uses the pooled 95th percentile, with a maximum-error fallback when the percentile is zero. The colours of a 3D field cover the middle 96% of its ground-truth values. The error scale covers 98% of the errors that all models make on that sample. Values beyond an end take the colour of that end, and the legend marks such ends with ≤ and ≥. Metrics always use every value.
 
 On a phone, the filters of Benchmark, Analysis and Explorer fold behind one line that names the current selection. Select **Change** to open them.
 

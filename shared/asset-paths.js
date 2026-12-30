@@ -1,5 +1,5 @@
 // Bump when republishing PNGs, point clouds or prediction JSON at the same paths.
-const PAGE_CACHE_BUST = 'v20261130a';
+const PAGE_CACHE_BUST = 'v20261230a';
 
 // Coupled 2D runs publish a folder per component. AirfRANS uses the
 // target key (u, v, p_over_rho, nu_t), even when the UI also shows an axis.

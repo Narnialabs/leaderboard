@@ -10,6 +10,15 @@ const FieldScale = (() => {
     return { vmin, vmax };
   }
 
+  // The scale of a 3D field covers the middle 96% of its ground truth. A few extreme points,
+  // such as the peaks of a stress field, would leave the other points in a single colour. The
+  // prediction takes no part, so that one ground truth looks the same beside every model.
+  function middle(values) {
+    const sorted = Float32Array.from(values).sort(), last = sorted.length - 1;
+    const vmin = sorted[Math.floor(0.02 * last)], vmax = sorted[Math.ceil(0.98 * last)];
+    return vmin < vmax ? { vmin, vmax } : range(values);
+  }
+
   function errorCap(gt, predictions) {
     // An exact histogram on the original byte lattice avoids a full-size sort.
     const counts = new Uint32Array(256);
@@ -92,5 +101,5 @@ const FieldScale = (() => {
   }
 
   const note = 'Normalized image values · GT range per sample, shared by predictions. Error cap uses the pooled 95th percentile for that sample, or the maximum when p95 is zero.';
-  return { observe, range, errorCap, note };
+  return { observe, middle, errorCap, note };
 })();

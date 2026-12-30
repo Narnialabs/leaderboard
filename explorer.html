@@ -235,10 +235,10 @@
 <script src="shared/viz-common.js?v=0b0945a5"></script>
 <script src="shared/url-state.js?v=8015eabd"></script>
 <script src="shared/filter-state.js?v=e912472e"></script>
-<script src="shared/viewer-controls.js?v=071d42d5"></script>
-<script src="shared/asset-paths.js?v=505e2de8"></script>
-<script src="shared/field-manifest.js?v=a6bb4392"></script>
-<script src="shared/field-scale.js?v=7a4818e2"></script>
+<script src="shared/viewer-controls.js?v=61bb3e54"></script>
+<script src="shared/asset-paths.js?v=6cc544ae"></script>
+<script src="shared/field-manifest.js?v=0765050b"></script>
+<script src="shared/field-scale.js?v=7a776d5e"></script>
 
 <div class="page-content">
 
@@ -3132,23 +3132,17 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
       const { pos, pred, gt } = parseEvalBin(buffer, numPoints);
       const error = computeError(pred, gt);
       const stats = computeStats(pred, gt);
-      let errorMax = 0;
 
-      // Shared color range for pred and gt (cross-model global)
-      const globalValueRange = getEval3DGlobalValueRange(dataset, targetKey, ch, sizeCode, sampleIdx);
-      const { vmin, vmax } = globalValueRange || FieldScale.range(gt);
-      for (let i = 0; i < numPoints; i++) {
-        if (error[i] > errorMax) errorMax = error[i];
-      }
-      const globalErrorMax = getEval3DGlobalErrorMax(dataset, targetKey, ch, sizeCode, sampleIdx);
-      const errorScaleMax = (typeof globalErrorMax === 'number' && globalErrorMax > 0) ? globalErrorMax : errorMax;
+      const { vmin, vmax } = FieldScale.middle(gt);
+      const sharedCap = getEval3DErrorCap(dataset, targetKey, ch, sizeCode, sampleIdx);
+      const errorCap = sharedCap || FieldScale.middle(error).vmax;
       const first = evalPanels[0];
       const retained = first.home ? ViewerControls.pose(first) : null;
       _evalSyncLock = true;
       try {
         setEvalPointCloud(evalPanels[0], pos, gt, vmin, vmax, isDrivAerNet, undefined, dataset, targetKey);
         setEvalPointCloud(evalPanels[1], pos, pred, vmin, vmax, isDrivAerNet, undefined, dataset, targetKey);
-        setEvalPointCloud(evalPanels[2], pos, error, 0, errorScaleMax, isDrivAerNet, undefined, dataset, targetKey);
+        setEvalPointCloud(evalPanels[2], pos, error, 0, errorCap, isDrivAerNet, undefined, dataset, targetKey);
         if (retained) ViewerControls.apply(first, retained);
       } finally { _evalSyncLock = false; }
       syncEvalControls();
@@ -3180,7 +3174,7 @@ window.initEvalViewer = async function(model, size, dataset, targetKey, channels
       // Sync cameras
       syncEvalControls();
 
-      ViewerControls.legend(legend, vmin, vmax, errorScaleMax, globalErrorMax > 0);
+      ViewerControls.legend(legend, vmin, vmax, errorCap, !!sharedCap);
       statsEl.textContent = `MAE: ${formatSci(stats.mae)}  RMSE: ${formatSci(stats.rmse)}`;
       evalPanels.forEach(p => sampleStatus(p.container));
 
