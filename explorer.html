@@ -14,8 +14,8 @@
      in a crowded Phys*Bench namespace, so the name never stands without something adjacent
      that resolves which one it is. In the hero that is the sentence it heads; in the footer
      it is the arXiv link, which resolves it better than any adjective could, so no prose
-     gloss is added there and none should be re-added. No og:image:
-     the text unfurl renders fine without one, and a wrong-sized card is worse than none. -->
+     gloss is added there and none should be re-added. The
+     picture beside a shared link comes from scripts/render_link_card.py. -->
 <link rel="canonical" href="https://leaderboard.narnia.ai/explorer.html">
 <meta name="description" content="Browse per-model PhysicsBench inference results in detail: generated geometry, predicted fields, and scalar predictions against ground truth, at every data scale.">
 <meta property="og:type" content="website">
@@ -24,7 +24,12 @@
 <meta property="og:url" content="https://leaderboard.narnia.ai/explorer.html">
 <meta property="og:title" content="Explorer · Engineering AI Leaderboard">
 <meta property="og:description" content="Browse per-model PhysicsBench inference results in detail: generated geometry, predicted fields, and scalar predictions against ground truth, at every data scale.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://leaderboard.narnia.ai/shared/link-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A car split between a CFD simulation in grey and an AI prediction in violet. Engineering AI Leaderboard: 67 models, seven tasks, ten datasets.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Explorer · Engineering AI Leaderboard">
 <meta name="twitter:description" content="Browse per-model PhysicsBench inference results in detail: generated geometry, predicted fields, and scalar predictions against ground truth, at every data scale.">
 <!-- three.js is self-hosted in shared/lib/ (same-origin, like papaparse/chart.umd).
