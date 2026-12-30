@@ -109,7 +109,7 @@ Scores are relative to the other models at the same size, so they cannot be comp
 
 ### Benchmark
 
-The first visit opens DeepJEB vertical stress at XL with Quality scoring. Select a dataset, target, component and optional axis to refine the results. Where applicable, **All** combines results at that level. Select a concrete problem to open an individual model in Explorer or check two models to compare them in Analysis.
+The first visit opens DeepJEB vertical stress at XL with Quality scoring. Select a dataset, target, component and optional axis to refine the results. Where applicable, **All** combines results at that level. Select a concrete problem to open an individual model in Explorer. To compare two models in Analysis, press **Compare two models**, tick two of them and select **Compare selected**.
 
 For a selected 3D vector component, **Samples** counts distinct designs. With all axes selected, two designs produce six panels of results, one for each design and axis. Pin a single axis to see two. Each panel includes ground truth, prediction and absolute error.
 

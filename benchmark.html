@@ -167,11 +167,17 @@
   #ranking-section > .flex, #ranking-section > .flex > .flex { flex-wrap:wrap; gap:8px; }
   #compare-selected { color:#c8afff; font-size:13px; }
   #compare-selected[aria-disabled="true"] { color:var(--text-tertiary); }
-  .compare-check { width:18px; height:18px; margin-right:8px; vertical-align:middle; cursor:pointer; accent-color:var(--purple-400); }
+  #compare-mode { padding:4px 10px; border:1px solid var(--glass-border); background:none; color:#c8afff; font:inherit; font-size:12px; cursor:pointer; }
+  #compare-mode:hover { border-color:var(--purple-400); color:#fff; }
+  .compare-check { width:18px; height:18px; margin:-4px 8px -4px 0; vertical-align:middle; cursor:pointer; accent-color:var(--purple-400); }
+  .compare-check, .metric-choices input { color-scheme:dark; }
+  /* Rank and name come first. The boxes appear once the visitor wants to compare. */
+  #ranking-table:not(.choosing) .compare-check { display:none; }
   @media (pointer: coarse) {
     .compare-check, .metric-choices input { width:24px; height:24px; vertical-align:middle; }
     #compare-selected, #metrics-options summary { padding:8px 0; }
-    #compare-selected { display:inline-block; }
+    #compare-selected:not([hidden]) { display:inline-block; }
+    #compare-mode { min-height:40px; }
   }
   /* Leave room for a complete metric header alongside the pinned model. */
   @media (max-width: 520px) {
@@ -179,8 +185,8 @@
       white-space:normal; overflow-wrap:anywhere; max-width:min(40vw, 158px);
       line-height:1.35; padding:8px;
     }
-    #ranking-table .model-cell:has(input) { padding-left:40px; }
-    #ranking-table .compare-check { position:absolute; left:8px; top:50%; transform:translateY(-50%); }
+    #ranking-table.choosing .model-cell:has(input) { padding-left:40px; }
+    #ranking-table .compare-check { position:absolute; left:8px; margin:0; top:50%; transform:translateY(-50%); }
     #ranking-table thead th, #metrics-table thead th { padding-inline:7px; }
   }
 
@@ -299,7 +305,8 @@ window.addEventListener('unhandledrejection', function(e) {
     <div class="section-label">BenchRank — Model Rankings</div>
     <div class="flex gap-8 items-center">
       <div id="ranking-info" style="font-size:12px; color:var(--text-muted);"></div>
-      <a id="compare-selected" aria-disabled="true">Select 2 to compare</a>
+      <a id="compare-selected" aria-disabled="true" hidden></a>
+      <button type="button" id="compare-mode" onclick="chooseModels(!choosingModels)" hidden></button>
       <label style="display:flex; min-height:28px; align-items:center; gap:6px; font-size:12px; color:var(--text-muted); cursor:pointer; user-select:none;">
         <span>Efficiency</span>
         <button type="button" role="switch" aria-checked="false" class="toggle-switch" style="border:none;padding:0;" id="efficiency-toggle" onclick="toggleEfficiency(this)">
@@ -1081,6 +1088,31 @@ function comparisonPrompt() {
   return '';
 }
 
+let choosingModels = false;
+function chooseModels(on) {
+  choosingModels = on;
+  if (!on) document.querySelectorAll('#ranking-body .compare-check').forEach(box => { box.checked = false; });
+  showComparison();
+}
+
+function showComparison() {
+  const prompt = comparisonPrompt();
+  const boxes = [...document.querySelectorAll('#ranking-body .compare-check')];
+  const selected = boxes.filter(box => box.checked).map(box => box.value);
+  const ready = selected.length === 2;
+  boxes.forEach(box => { box.disabled = ready && !box.checked; });
+  document.getElementById('ranking-table').classList.toggle('choosing', choosingModels);
+  const mode = document.getElementById('compare-mode');
+  mode.hidden = !boxes.length;
+  mode.textContent = choosingModels ? 'Cancel' : 'Compare two models';
+  const compare = document.getElementById('compare-selected');
+  compare.hidden = !prompt && !(choosingModels && boxes.length);
+  compare.textContent = prompt || (ready ? 'Compare selected →' : `Select ${2 - selected.length} to compare`);
+  compare.setAttribute('aria-disabled', String(!ready));
+  if (ready) compare.href = analysisModelURL(...selected);
+  else compare.removeAttribute('href');
+}
+
 function boardScopeLabel() {
   const { dataset, umbrella, task, target, targetKey, dimension, axis } = state;
   if (!dataset) return umbrella ? umbrella + ' · All scenarios' : pooledName() + ' datasets';
@@ -1132,11 +1164,6 @@ function renderRankingTable(data) {
   const prompt = comparisonPrompt();
   const runs = new Map(filteredSummary.filter(row => !prompt && row.Dataset === state.dataset)
     .map(row => [row['Model Name'], Math.round(row['Data Size'])]));
-  const compare = document.getElementById('compare-selected');
-  compare.hidden = !prompt && !runs.size;
-  compare.removeAttribute?.('href');
-  compare.setAttribute?.('aria-disabled', 'true');
-  compare.textContent = prompt || 'Select 2 to compare';
   let colRow = orderedCols.map((h,i) => {
     const short = scoreCols.includes(h) ? h.replace(/ Score$/, '') : shortMetricLabel(h);
     const dir = h.includes('↑') ? ' ↑' : h.includes('↓') ? ' ↓' : '';
@@ -1179,16 +1206,8 @@ function renderRankingTable(data) {
       return `<td>${val != null ? val : '-'}</td>`;
     }).join('')}</tr>`;
   }).join('');
-  tbody.onchange = () => {
-    const boxes = [...tbody.querySelectorAll('.compare-check')];
-    const selected = boxes.filter(box => box.checked).map(box => box.value);
-    const ready = selected.length === 2;
-    boxes.forEach(box => { box.disabled = ready && !box.checked; });
-    compare.textContent = ready ? 'Compare selected →' : 'Select ' + (2 - selected.length) + ' to compare';
-    compare.setAttribute('aria-disabled', String(!ready));
-    if (ready) compare.href = analysisModelURL(...selected);
-    else compare.removeAttribute('href');
-  };
+  tbody.onchange = showComparison;
+  showComparison();
 
   const rkParts = [state.dim.toUpperCase(), state.task, `Size ${getSizeCode()}`, boardScopeLabel()];
   document.getElementById('ranking-info').textContent =
