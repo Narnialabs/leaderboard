@@ -188,7 +188,7 @@
   }
 
   /* ══════════════════════════════════════════════════════════
-     LEADERBOARD.HTML
+     BENCHMARK.HTML
      ══════════════════════════════════════════════════════════ */
 
   /* Unified filter box — compact like explorer */
@@ -361,7 +361,7 @@
      Three.js rendering at 200 px resolution stretched to 240 px on screen. */
 
   /* ══════════════════════════════════════════════════════════
-     EXPLORER.HTML + ANALYSIS.HTML (renamed from inference-explorer)
+     EXPLORER.HTML + ANALYSIS.HTML
      The sidebar drawer that used to drive navigation was removed when
      explorer.html switched to gallery cards; analysis.html keeps the
      `#comparisons-view` filter card, so all of the `#cmp-*` and

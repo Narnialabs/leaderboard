@@ -4,7 +4,7 @@
 
 **PhysicsBench** is the engineering-design benchmark behind the **Engineering AI Leaderboard** from [Narnia Labs](https://www.narnia.ai/). It evaluates seven tasks covering 3D point clouds, 2D images, tabular data and time series.
 
-> **Live Dashboard:** [http://leaderboard.narnia.ai/](http://leaderboard.narnia.ai/)
+> **Live Dashboard:** [https://leaderboard.narnia.ai/](https://leaderboard.narnia.ai/)
 
 ---
 
@@ -93,13 +93,13 @@ Rankings are generated per dataset size (S/M/L/XL), with a switchable quality-on
 
 ## Reading the results
 
-**Overview** shows the leading model of every task at each training size, then three example results. 1D scalar prediction has one row for tabular and one for time-series models, because the two groups share no dataset. The large picture compares a CFD surface-pressure field, in grey, with a published prediction for the same car, in violet. Equal pressure has equal brightness on both sides. The white line between them moves from one side of the car to the other by itself until you drag it. Choose 20 or 200 training cars to change the prediction. Select a picture or its link to open that model and sample in Explorer.
+**Overview** shows the leading model of every task at each training size, then three example results and how a model is ranked. 1D scalar prediction has one row for tabular and one for time-series models, because the two groups share no dataset. The large picture compares a CFD surface-pressure field, in grey, with a published prediction for the same car, in violet. Equal pressure has equal brightness on both sides. The white line between them moves from one side of the car to the other by itself until you drag it. Choose 20 or 200 training cars to change the prediction. Select a picture or its link to open that model and sample in Explorer.
 
 | Example | Model | Output |
 |---|---|---|
 | HiLiftAeroML | HNO | Surface pressure on a high-lift aircraft, half model shown with its mirror image |
 | DeepJEB | HNO | Vertical displacement under vertical loading |
-| DeepWheel | DeepSDF | Generated 3D wheel, chosen from 500 |
+| DeepWheel | DeepSDF | Generated 3D wheel, chosen from 500 and drawn as the surface that the model made. Explorer shows the 8,192 points drawn from it for scoring |
 
 The table **Who leads at each training size** names the model with the highest Quality Total Score for each task at S, M, L and XL. The scores pool the datasets of the task. A bar spans the neighbouring sizes at which one model leads, so a new bar marks a change of leader. The colors follow the training size, from grey for few samples to violet for many, and do not rate a model. Models that score less than 1 point below the best count as equal, and then the leader of the smaller size keeps its place. Select a number of samples to open the ranking at that size, which shows every score.
 
@@ -183,8 +183,10 @@ Learn more at [narnia.ai](https://www.narnia.ai/).
 
 | Name | Role | Email | LinkedIn |
 |------|------|-------|----------|
-| **Simon Lee** (Sang Won Lee) | AI Research Engineer | simon.lee@narnia.ai | [korsangwonlee](https://www.linkedin.com/in/korsangwonlee/) |
-| **Paul Jeong** (Hyogu Jeong) | AI Research Engineer | paul.jeong@narnia.ai | [pauljeong96](https://www.linkedin.com/in/pauljeong96/) |
+| **Simon Sang Won Lee** | AI Research Engineer | simon.lee@narnia.ai | [korsangwonlee](https://www.linkedin.com/in/korsangwonlee/) |
+| **Paul Hyogu Jeong** | AI Research Engineer | paul.jeong@narnia.ai | [pauljeong96](https://www.linkedin.com/in/pauljeong96/) |
+
+On the site, select a name at the bottom of a page to copy the e-mail address.
 
 ## License
 
